@@ -1,0 +1,229 @@
+15HjBHNzfpM	Lois des grands nombres 3/? : démonstrations de la loi faible avec variance finie et cas général	653
+74zA4NvIzj4	Lois des grands nombres 2/? : différence entre loi faible et loi forte	660
+c7J-oucB1Qc	Lois des grands nombres 1/? : le concept	772
+ww79UwS5U8o	Changement d’échelle d’une loi Gamma (méthode de la fonction test)	382
+CzsVtA9bpp8	Monty Hall : démonstration empirique en python	310
+V8E72wEObmw	Démonstration de l’inégalité de Bienayme -Tchebichev via l’inégalité de Markov	194
+tLpWoHSEGS0	Deux démonstrations de l’inégalité de Markov	362
+SoQvhaSkhac	L’espérance de l’indicatrice d’un événement vaut la probabilité de cet événement	99
+nVv5nmkkzzc	Changement de variables pour calculer la fonction Beta à partir de la fonction Gamma	638
+em1zK7E_ie4	Exercice d’application du théorème de changement de variables sur une intégrale double	486
+iA64QaK9R9s	Parfois une intégrale double est plus facile à calculer qu’une intégrale simple: merci Fubini !	338
+JLm03D-1sY0	Récurrence, convergence et fonction caractéristique : problème corrigé	833
+-D7ZRVvjF_4	Calcul de densité conditionnelle et d’espérance conditionnelle	509
+R39D1rJB4aU	Test de la somme des rangs de Wilcoxon	305
+ISLqUEu7jpk	Test de comparaison de 2 proportions	356
+qrvdnD35pw4	Test de comparaison de 2 moyennes - partie 2 - test de student	425
+Z2WG4CHtISY	Test d’égalité de 2 moyennes - partie 1 - égalité des variances	379
+AibIzbMvq8U	Test de Student pour échantillons appariés	385
+xYyPNhV1uQw	EMV pour une densité à support dépendant du paramètre	676
+jtyDQymGpwQ	Indépendance et espérance conditionnelle	205
+6bgCG23Wd9o	Loi conditionnelle et espérance conditionnelle pour des variables continues	480
+T399966cLWA	Changement de variables autour de lois normales	495
+0BL_nQw8Ypw	2 changements de variables à partir de la fonction de répartition	405
+fV9ouR4vivo	Calcul de fonction de répartition, espérance et variance, changement de variables	652
+bM_HTuSa3b8	Exercice manipulation loi normale, table, fonction de répartition	518
+bjBS-3KcMCY	Calcul de l’espérance de la loi normale (calcul intégral)	416
+NF7bbz6zY8w	Fonction caractéristique d’une loi uniforme quelconque à partir de celle d’une loi uniforme sur 0-1	367
+FSgJTrUVQds	Loi de la somme de 2 binomiales indépendantes à partir des fonctions caractéristiques	142
+WTXmIT0vejY	Loi du minimum d’un n-échantillon - application à la loi uniforme	252
+bjucz6Y6mhY	Loi du maximum d’un n-échantillon - application loi uniforme	236
+5cZwtRZegxU	Lois conditionnelle, jointe et marginale - variables discrètes Poisson et Binomiale	677
+2BjxlLOcRv0	Manipulation d’évènements et de probabilités simples, indépendance, interprétation de l’énoncé	597
+bhqf5o2BdFs	Application pratique de la loi de Poisson	288
+8_j-NOkBP_I	Distributivité de l’union sur l’intersection	470
+oVZ-0d3mtzk	Le complémentaire du complémentaire !	63
+M2YmA10HTOw	2e loi de De Morgan : complémentaire de l’intersection = union des complémentaires	170
+jJpJYXJ8pTY	Théorème de changement de variables - somme et différence de deux variables exponentielles	1275
+F959ok2dKTY	Exercice: Densité jointe, densités marginales et conditionnelles, indépendance	649
+2kbOkEkDfUQ	Tribu engendrée : exemple simple	152
+8KaFk972ceg	Une union de tribus n’est généralement pas une tribu	121
+qqRq86e_jw8	Une intersection de tribus est une tribu	339
+u46Azdt0P8U	Calcul du paramètre d’une loi exponentielle à partir de sa médiane	169
+Tvxmgq7nQHI	Transformée de Laplace du carré d’une gaussienne standard	344
+zAV6eDEkLOE	Transformée de Laplace d’une loi gamma redimensionnée (multipliée par son paramètre d’échelle)	141
+dt2e8dM4ymI	Transformée de Laplace d’une loi gamma	183
+iLjt3gcQKjk	Transformée de Laplace d’une gaussienne quelconque	131
+pmxBtyKrcqo	Transformée de Laplace d’une gaussienne centrée-réduite	218
+QrVOiVHTL9o	Transformée de Laplace d’une loi uniforme continue	198
+wp6IT1tVX40	Lien entre fonction caractéristique et moments	353
+7QS6-ZLch70	Fonction caractéristique d’une loi de Poisson	116
+LR_kdyzdcps	Densité d’une fonction affine d’une variable réelle. Application à la loi normale	259
+Ig-RPWpSiWY	Le minimum de deux lois exponentielles est une loi exponentielle	154
+vn0IxgFw9jY	La partie entière supérieure d’une loi exponentielle est une loi géométrique	268
+c0sgpZInPCE	Carré d’une loi de Weibull = loi exponentielle :chgt de variables par la méthode de la fonction test	252
+NIgI9q7t2QE	Loi du maximum entre une loi uniforme et une loi exponentielle	254
+j5v3od8byuQ	Changement de variables par la fonction de répartition : carré d'une gaussienne standard	253
+uln_xrYk38c	Changement de variables par la fonction de répartition : puissance d'une loi uniforme	248
+go-Epjb6z9Q	Changement de variables par fonction de répartition : exponentielle d’une loi uniforme	293
+ubdIMP_LHJg	Calcul de l’espérance d’une loi exponentielle - intégration par parties	224
+D3kaaUXe928	La loi exponentielle n’a pas de mémoire	201
+uZ2nad2hBIo	Calcul de constantes dans une fonction de répartition	155
+1bPIScCOsw0	Calcul de la fonction de répartition à partir de la densité - Exemple 1/2	170
+YKOQ6-v9M4k	Calculer la fonction de répartition à partir de la densité - exemple 2/2	222
+olBYUU8HmGs	Densité ou pas densité ? Partie 1/2	261
+aoxr2DZztho	Densité ou pas densité ? Partie 2/2	177
+VUX9sInzT0E	Approximation binomiale par Poisson: exemple	215
+xCm9us6qjpw	Exercice : Nombre de filles dans une famille de 5 enfants	319
+n_kgY5gR20U	Pourquoi la variance vaut l’espérance du carré moins le carré de l’espérance	119
+jmzauvD5B78	Calcul de la valeur de p qui maximise la variance d’une loi de Bernoulli	143
+7kRP0viUOQc	Espérance et variance d’une fonction linéaire d’une variable aléatoire	102
+exLza-EfEbM	Probabilité d’avoir au moins un garçon et une fille parmi 3 enfants	113
+5JbqdX9MhAg	La somme de deux variables de Poissons indépendantes suit une loi de Poisson	251
+2qvOoxdfMCU	La loi géométrique est la seule loi discrète sans mémoire	441
+HNnSZzINJdk	Exercice python: fonction qui convertit des secondes en jours/heures/minutes/secondes.	581
+Z-OM6MZsh9s	Exercice probas conditionnelles et formule de Bayes	175
+k8CAcxeS5Eo	Univers et événements élémentaires	393
+HGj84VQ3Tbk	Probabilité de l’union de 3 ensembles P(A u B u C)	241
+xxznT-xtg9c	Convergence de la loi hypergéométrique vers la loi binomiale	503
+I6ppn4Py85g	La loi hypergeométrique	306
+xL_MlRqk5lw	Vecteur gaussien: les variables sont indépendantes ssi la matrice de covariance est diagonale	368
+xGuveKgUHx8	Exercice : vecteur gaussien et espérance conditionnelle	381
+eIgSFYdaFNw	Exercice : fonction caractéristique de carrés et de différence	461
+t-sTe-BWS5Q	Exercice : Vecteur gaussien et indépendance	120
+lXrd1_oAIBg	EMV pour l’inverse de la variance d’une gaussienne	422
+HQ_933-tvuU	Calculer une moyenne empirique en python: les boucles for	525
+nrjjvBgX7yY	Les fonctions en python: 6min pour comprendre le principe	385
+qqkJIz66eoY	Fonction caractéristique du produit de deux gaussiennes indépendantes	323
+vjPh1EBkxCI	Démonstration de la version cartésienne de Box-Müller (simulation de gaussiennes)	640
+GQFJePCr43k	Simulation d’une variable exponentielle par inversion de la fonction de répartition	363
+TSjkXa0KI2g	Convergence loi géométrique /n vers loi exponentielle	286
+yo_FK7C9KaE	Convergences autour de la loi de Cauchy (partie 3/3): moyenne/n	115
+0Y-iy-XIYmo	Convergences autour de la loi de Cauchy (partie 2/3): somme/racine de n	164
+HO1YTul-5wQ	Convergences autour de la loi de Cauchy (partie 1/3): moyenne empirique	757
+xam7s14OuiQ	Calcul de constante de densité, intégrale double	383
+93_ml08MV1Q	Les librairies en python	403
+cfFcNV6EqwA	Estimation des paramètres d’une ANOVA à un facteur	413
+QWiuxBR6-LQ	Exercice corrigé : ANOVA à un facteur	744
+VUwjq1pwsNQ	Loi exponentielle x loi de Rademacher = loi de Laplace	399
+pddCPNPxvj0	Fonction caractéristique de la loi de Cauchy par inversion de Fourier	634
+0devQIMQi54	Pourquoi la loi de Cauchy n’admet pas d’espérance	225
+NqiP4XXpSQU	Toutes les composantes d’un vecteur gaussien sont gaussiennes	102
+dfurEhn0WhY	Exercice corrigé : loi d’un nouveau vecteur gaussien	509
+aiQJ25TRszg	Loi marginale d’une sous-famille d’un vecteur gaussien	301
+dzpoHwcyTmA	Exercice corrigé : loi d’une combinaison linéaire d’un vecteur gaussien	325
+LR6O0grjWiI	2 variables gaussiennes ne forment pas forcément un vecteur gaussien !	615
+29SJM8QUdn4	Loi de la valeur absolue et du max des valeurs absolues d’une loi uniforme symétrique	802
+EHgUx2mt2Us	EMV loi uniforme symétrique : propriétés (2/2)	342
+jTrP6kQAi2M	Estimateur du maximum de vraisemblance pour une loi uniforme symétrique (1/2)	808
+THUAN5pQHg4	Exercice corrigé : loi d’un couple discret, espérance conditionnelle	1483
+FSqjQ7BFBxM	Test du signe: exercice corrigé	215
+xBALZfUsjlE	Test de Wilcoxon pour échantillons appariés : exercice corrigé	399
+a1ZbwNeA3B4	Test de Wilcoxon pour 2 échantillons : exercice corrigé	351
+WhylrOzOiTE	Changement de variables : Ratio de 2 gaussiennes centrées-réduites = Cauchy	754
+O-U78LQIRNw	Espérance et variance de la statistique de test de Wilcoxon	594
+_3H_RxdMit4	Loi du rang d’une v.a., covariance de deux rangs	680
+0m-MPb4uTSE	EMV de la borne supérieure d’une loi uniforme - partie 2: propriétés	626
+Gyhw11GdARI	EMV de la borne supérieure d’une loi uniforme - partie 1: estimation	336
+1Kv2TM4iTAU	La convergence en loi n’implique pas la convergence en probabilité : contre-exemple	865
+XlITapuNgGM	Convergence de la loi de Poisson vers la loi normale : démonstration	293
+FGIxzMGE01A	Démonstration du théorème central limite à partir des fonctions caractéristiques	431
+fGmthGMqQSI	Convergence loi binomiale vers loi normale : démonstration par les fonctions caractéristiques	801
+BzQj3Tbk9a8	Exercice: Test du Chi-deux d'égalité de distributions	316
+EnR3Ng6vqCE	Exercice: test d’adéquation du Chi-deux à une loi normale	520
+Zju98CyKi9c	Exercice: test d’indépendance du Chi-deux	378
+P-U0EhPVmF0	Exercice: test d’adéquation du Chi-deux à une loi de Poisson	466
+eo7KIVbiMOo	Probabilité conditionnelle loi continue, intégrale double	432
+0ERVaTL4z34	Espérance conditionnelle des résidus	92
+ZTncqKYxTAA	Quelques propriétés de l’espérance conditionnelle	196
+THnQjwL4LJs	Calcul pratique d’espérance conditionnelle - suite	477
+TmvlStEm8Jk	Calcul pratique d’espérance conditionnelle	245
+GgMDEarlYDM	Espérance de l’espérance conditionnelle: E(E(X|Y))=E(X)	241
+lUM5k85i4v0	Test de Fisher de comparaison de deux variances	473
+NJPftpC8KMU	Test de comparaison de 2 proportions	430
+1yoMRd-wmic	Loi de la statistique de test de comparaison de 2 moyennes gaussiennes, variances égales	381
+I2zvWU_jEH8	Exercice corrigé : Test de comparaison de 2 moyennes de distributions gaussiennes	854
+Qtbs9C1Yezo	Test de comparaison d’une variance à une valeur de référence	359
+B2WNA0M0yy0	Test de comparaison à d’une proportion à une valeur de référence	501
+LaniFvDhrUM	Exercice corrigé : test de comparaison de la moyenne à une valeur de référence, loi inconnue	353
+-9dup7u5QJs	Exercice corrigé : test de comparaison d’une moyenne à une référence, échantillon gaussien	287
+KnocnJUEh0s	Calcul de l’aire du disque unité, intégrale double et changement de variables	341
+498Q0EXRXlo	Théorème du changement de variables, integrale double, exercice	565
+a2HC-1wPLgw	Calcul de l’intégrale de Gauss par changement de variables en coordonnées polaires	829
+JFaqlD27XLc	Intégrale double, application du théorème de Fubini-Tonelli	269
+hblfnlglpn8	Fonction génératrice loi géométrique	161
+Z60TTzaam0w	Fonction génératrice loi de Poisson	120
+bybHjnv_9Ww	Fonction génératrice loi de Bernoulli et loi binomiale	155
+rM9fH82Qwtk	Stabilité des tribus par intersection dénombrable.	248
+GQWTqrlKXyE	Un univers, 3 tribus ! Les tribus expliquées par l’exemple.	447
+uxEw4vHwfDU	Loi de la moyenne empirique, variance inconnue, échantillon gaussien	309
+nEm7b-ASBvA	Loi de la moyenne empirique, distribution gaussienne, variance connue	125
+vCrJv18ozm0	Intervalle de confiance pour une moyenne, variance inconnue, loi quelconque	514
+ilcPmoW_b0E	Intervalle de confiance pour une proportion	455
+e-7P2UUI8XA	Inégalités de Markov et de Bienaymé-Tchebytchev: application à la loi géométrique	196
+7mQgm-zxPcA	Inégalité de Jensen: application aux normes	206
+kaTRM0NxoQ0	Application de l’inégalité de Bienaymé-Tchebychev	272
+1l2w7hlbtQ4	Exemples de statistiques exhaustives	531
+xrEfRLRs5HI	EMV de la moyenne d’une loi normale de variance connue	511
+H_7xndz9vgk	Exercice corrigé : densité, fonction de répartition, espérance, variance, médiane	440
+p_L3Gak6Oiw	Changement de variables: carré d’une gaussienne standard via l’espérance d’une fonction positive	225
+o9XJvhVOxuo	Somme de lois Gamma 3/3: démonstration via le produit de convolution	418
+tGZRI9M_3JU	Somme de lois Gamma 1/3 : démonstration via les transformées de Laplace	205
+JVtmhfq154c	Somme de lois Gamma 2/3: démonstration via les fonctions caractéristiques	119
+103GDQgzYTA	Rappel: le logarithme neperien	296
+e1PkfK58S_E	EMV loi exponentielle , partie 2/2: propriétés de l’estimateur	385
+NwgNgi6W9i8	EMV loi exponentielle, partie 1/2: calcul de l’estimateur avec toutes les étapes	401
+Q_85S3VhUjc	EMV loi de Bernoulli, partie 3/3: calcul et propriétés de l’estimateur	341
+AHwMT_yN5dQ	EMV loi de Bernoulli, partie 2/3: calcul de l’information de Fisher	493
+C8Zq1ewwhRc	EMV loi de bernoulli, partie 1/3: la log -vraisemblance	320
+3-RDzzipuVo	Estimation des paramètres de la loi gamma par la méthode des moments	227
+QoYiPr2_VEY	Estimateurs intuitifs et méthode des moments	349
+__IhFI4qLyQ	Biais et variance d’estimateurs: exemples	406
+d7dx1A-z0iQ	La loi bêta et le calcul de ses deux premiers moments	541
+iXzqbsNPXtc	Intégrer sans calcul: utiliser les densités de probabilité (partie 5)	205
+24TUJoiy2BE	Rappel: comment intégrer une exponentielle - 3 méthodes	286
+zmegqCvD2Ew	L’estimation de la variance	611
+lJjombHhiOY	L’estimation de la moyenne	132
+2ae4Ea0VX8A	Exercice probabilités conditionnelle (2)	416
+ihm9ZxM7SzQ	Espérance et variance de la moyenne empirique	203
+jfQUaQmlAyU	Loi uniforme quelconque à partir de la loi uniforme sur (0, 1)	364
+_DZo98IQdJk	Fonction caractéristique de la loi uniforme continue	129
+AyCzJC6qyEA	Exercice sur les indicatrices	383
+M9IwB0RRAfY	Espérance et variance de la loi uniforme continue	237
+0Asx-i77jbE	Calcul de la fonction de répartition d’une loi uniforme continue	294
+Edsu_c-rkXE	La somme de deux variables aléatoires ne converge pas vers la somme de leurs lois limites	152
+m89P6qUeXxM	Couple de variables aléatoires continues, densité jointe, intégrale double	722
+aX9CNwBToLk	Exercice corrigé : couple de variables discrètes, loi marginale, loi et espérance conditionnelles	697
+QbBRhNYjKpE	Propriétés des fonctions caractéristiques avec les démonstrations	432
+Erw8GOuMB34	Fonction caractéristique d’une loi uniforme discrète	133
+BK2czdFUKJA	Intégrer sans calcul: utiliser les densités de probabilité (partie 4)	189
+DjmoE48vAXc	Intégrer sans calcul: utiliser les densités de probabilité (partie 3)	200
+5dKlbMfX_V8	Intégrer sans calcul: utiliser les densités de probabilité (partie 2)	192
+NiZmKx5PLnQ	Intégrer sans calcul: utiliser les densités de probabilité (partie 1)	120
+kOCUnjwMSt4	Lecture table loi normale (3/3)	123
+NYAuhml6qsM	Lecture table loi normale (2/3)	136
+GZmxBb6LYHg	Lecture table loi normale (1/3)	153
+Kcn6InkRnWA	Loi de la somme de deux dés	220
+XOiSI2N6xKk	Convergence en probabilité vs convergence presque sûre	382
+LkkbHtnwXSI	Calcul de l’espérance de la loi de Poisson	220
+16Hom6iIqTw	Convergence du maximum de lois uniformes	229
+9O1ves_L2eM	Convergence en loi vs convergence en probabilité	122
+axA1-yR-KDw	Le théorème central limite	276
+3JD_xauS0HE	Convergence de la loi binomiale vers la loi de Poisson	296
+J5zNTHEd5Mw	Exercice variable aléatoire continue : calcul d’intégrale et changement de variables	750
+QPxN-BMyX9o	Espérance d’une fonction | loi de Poisson	437
+_KVRFNTw0Ys	Calcul de covariance	220
+-FwsLGHfY7s	Variable aléatoire - espace probabilisé	458
+wrVV1gRb9-o	Tribu engendrée par les événements élémentaires	250
+5k-_pAFVpbo	Calcul de constante, densité de probabilité	257
+WUAeL5xD0Dw	Histoire de la loi normale	527
+ZeGk766zO4I	Univers dénombrable équiprobable, événements élémentaires, résultats élémentaires.	257
+hS2ZAd5srpM	Exercice corrigé : évènements indépendants	288
+mzrmTQhqIxc	Paradoxe de Monty Hall: démonstration formelle	466
+zk0nkihkNQc	Exercice corrigé : inclusion d’ensembles	166
+uhfnomXlBkY	1ère loi de De Morgan: complémentaire de l’union = intersection des complémentaires	173
+seVaP0TFKl4	Exercice probabilités conditionnelles / formule de Bayes	425
+00-c_hf0Zo4	Système complet d’événements	41
+TSjO8MbmkEg	Vecteurs gaussiens : exercice	611
+omJ-WnlFbss	Fonction caractéristique d'une gaussienne quelconque	150
+iBGnaGEYhgc	Fonction caractéristique d'une gaussienne centrée réduite	476
+-rLO8_Ew434	Fonction caractéristique loi exponentielle	159
+PVoef15Ulrs	Fonction caractéristique d'une loi géométrique	276
+42Y5GAXxFkc	Fonction caractéristique d'une loi binomiale	226
+cLTX-cn56Ek	Les fonctions caractéristiques (nouvelle version)	291
+dLMPm5iqxQo	Appartenance à un ensemble: exercice	196
+abug3KMskKU	La loi exponentielle	413
+pJka0o4wBt0	evenements	101
+ITH_enWu6iU	Calcul d'espérance et de variance	179
+ok1uVYvgFxs	Loi du max et du min de deux lois uniformes	183
+kxttxZiSZoE	Loi géométrique	207
