@@ -61,11 +61,21 @@ h3{font-size:20px;margin:1.2em 0 .4em}
 .cours p,.cours li{max-width:740px}
 .cours blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--accent);background:#eef3f8;border-radius:0 10px 10px 0}
 .cours blockquote.def{border-color:var(--accent)}
+.cours blockquote>p:last-child,.cours blockquote>ul:last-child{margin-bottom:0}
+.cours blockquote>p:first-child{margin-top:0}
+.cours blockquote.clair{border-color:var(--accent2);background:#f6efe3;margin-top:-8px}
 .cours code{font:14px var(--mono);background:#efe9dc;padding:1px 5px;border-radius:5px}
 .cours table{border-collapse:collapse;margin:12px 0}
 .cours td,.cours th{border:1px solid var(--trait);padding:6px 10px}
 .cours hr{border:none;border-top:1px dashed var(--trait);margin:24px 0}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+/* formules : plus d'interligne et un peu d'air autour, pour que fractions et indices ne se chevauchent pas */
+.cours,.intuition,.fiche .r{line-height:1.85}
+.katex{font-size:1.12em;padding:0 .1em;letter-spacing:.01em}
+.katex .mord+.mrel,.katex .mrel+.mord{margin-left:.06em}
+.katex .mfrac .frac-line{border-bottom-width:.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:10px 0;margin:1em 0}
+.katex-display>.katex{font-size:1.18em}
+.cours td .katex,.cours th .katex{font-size:1.05em}
 .demo{border:1.5px solid var(--encre);border-radius:12px;margin:18px 0;overflow:hidden}
 .demo>header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px;background:#efe9dc;font:600 17px var(--serif)}
 .demo .corps{padding:14px 18px}
@@ -126,3 +136,10 @@ h1 em{color:inherit;background:linear-gradient(transparent 58%,var(--hi) 58%,var
 .intuition .sur{color:var(--accent2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
 :focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 .barre{border:1.5px solid var(--encre);background:var(--papier)}.barre i{background:var(--hi)}
+
+/* Bibmath intégré */
+.exo .bm{grid-column:1/-1;margin-top:4px}
+.bm details,.resume{border:1px solid var(--trait);border-radius:8px;padding:6px 12px;margin:6px 0;background:#fff}
+.bm summary,.resume summary{cursor:pointer;font-weight:600}
+.resume{padding:12px 18px}
+.resume summary{font-family:var(--serif);font-size:18px}

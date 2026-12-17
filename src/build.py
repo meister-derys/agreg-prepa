@@ -13,6 +13,10 @@ Format d'un fichier de contenu :
   @megy 18.1-18.4   (questions d'oral de Mégy)
   @lb lecon:223 | dev:Dunford | annexe:Théorèmes classiques
   @comp 6.1         (compilation, sur ce Mac seulement)
+  @bib chemin [| motif]   (fiche Bibmath, ex. analyse/unevariable/continuite ; motif : partie ou titre d'exercice, ou 1-5,8)
+  @lire hindry 8 | Titre  (pages à lire dans un poly : hindry, pierron ; la page est celle du PDF)
+  @lire bib mathsup/cours/logique.html | Titre  (résumé de cours Bibmath)
+  @exo pierron 51 | Titre (exercice d'un poly, à la page du PDF)
 """
 import json, re, glob, os, sys
 
@@ -22,6 +26,8 @@ SRC = os.path.join(ICI, 'sources')
 best = [e for e in json.load(open(os.path.join(SRC, 'best_items.json'), encoding='utf8')) if len(re.sub(r'\W', '', e['t'])) > 3]
 megy = json.load(open(os.path.join(SRC, 'megy.json'), encoding='utf8'))
 lb = json.load(open(os.path.join(SRC, 'lb.json'), encoding='utf8'))
+bib = json.load(open(os.path.join(SRC, 'bib.json'), encoding='utf8'))
+POLYS = ('hindry', 'pierron')
 comp = json.load(open(os.path.join(SRC, 'comp.json'), encoding='utf8')) if os.path.exists(os.path.join(SRC, 'comp.json')) else {}
 
 CHAINES = {'MathsAdultes': 'Maths Adultes', 'oljenmaths': 'Øljen', 'MathsEtoile': 'Maths*',
@@ -106,6 +112,32 @@ def exos_comp(arg):
     return r
 
 
+def exos_bib(arg):
+    chemin, _, motif = [x.strip() for x in arg.partition('|')]
+    chemin, _, nums = chemin.partition(':')
+    f = bib.get(chemin)
+    if not f:
+        erreurs.append('Bibmath : fiche inconnue ' + chemin)
+        return []
+    garde = set()
+    for part in filter(None, nums.split(',')):
+        a, _, b = part.partition('-')
+        garde |= set(range(int(a), int(b or a) + 1))
+    r = [dict(src='bib', t=e['t'] or 'Exercice %d' % e['n'], p='%s#%d' % (chemin, e['n']), d=e['d'], s=f['t'] + (' · ' + e['pa'] if e['pa'] else ''))
+         for e in f['e'] if (not garde or e['n'] in garde) and (not motif or motif.lower() in (e['pa'] + ' ' + e['t']).lower())]
+    if not r:
+        erreurs.append('Bibmath : rien pour « %s »' % arg)
+    return r
+
+
+def page_poly(arg):
+    p_, _, ti = arg.partition('|')
+    src, page = p_.split()
+    if src not in POLYS + ('bib',):
+        erreurs.append('poly inconnu : ' + src)
+    return dict(src=src, p=int(page) if page.isdigit() else page, t=ti.strip())
+
+
 def lire(fichier):
     chapitres = []
     ch = sc = cible = demo = None
@@ -130,7 +162,7 @@ def lire(fichier):
             elif tag == 'sous':
                 p = [x.strip() for x in arg.split('|')]
                 opt = dict(x.split('=') for x in p[2:])
-                sc = dict(id=p[0], titre=p[1], heures=float(opt.get('heures', 1)), cours='', demos=[], qs=[], exos=[], videos=[])
+                sc = dict(id=p[0], titre=p[1], heures=float(opt.get('heures', 1)), cours='', demos=[], qs=[], exos=[], videos=[], lect=[])
                 ch['sous'].append(sc)
             elif tag == 'cours':
                 cible = (sc, 'cours')
@@ -161,6 +193,12 @@ def lire(fichier):
                 elif tag == 'lbp':   # page libre du document de Le Barbenchon : @lbp 7 | Titre
                     p_, _, ti = arg.partition('|')
                     dest['exos'].append(dict(src='lb', t=ti.strip(), p=int(p_) + 1, kind='page'))
+                elif tag == 'bib':
+                    dest['exos'] += exos_bib(arg)
+                elif tag == 'lire':
+                    sc['lect'].append(page_poly(arg))
+                elif tag == 'exo':
+                    dest['exos'].append(page_poly(arg))
                 elif tag == 'comp':
                     dest['exos'] += exos_comp(arg)
                 else:
@@ -168,6 +206,9 @@ def lire(fichier):
         else:
             ajoute_texte(l)
     for c in chapitres:
+        for d in [c] + c['sous']:   # un même exercice peut venir de deux balises : on ne le garde qu'une fois
+            vus = set()
+            d['exos'] = [x for x in d['exos'] if not ((x['src'], x['p'], x['t']) in vus or vus.add((x['src'], x['p'], x['t'])))]
         c['intro'] = c['intro'].strip()
         for s in c['sous']:
             s['cours'] = s['cours'].strip()
@@ -207,10 +248,18 @@ def main():
         best=[dict(t=e['t'], p=e['p'], s=e['s'].split(' ', 1)[1].title()) for e in best],
         megy=dict(doms=megy['doms'], n={d: sum(1 for k in megy['q'] if k.split('.')[0] == d) for d in megy['doms']},
                   p={d: min(v[0] for k, v in megy['q'].items() if k.split('.')[0] == d) for d in megy['doms']}),
-        lb=lb, comp=comp)
+        lb=lb, comp=comp,
+        bib=[dict(c=k, t=v['t'], th=v['th'], g=v['c'], n=len(v['e']), e=[[e['n'], e['t'], e['d'], e['pa']] for e in v['e']]) for k, v in bib.items()])
     out = 'window.DONNEES=' + json.dumps(dict(chapitres=chapitres, biblio=biblio), ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(os.path.join(ICI, '..', 'donnees', 'donnees.js'), 'w', encoding='utf8').write(out)
+    # texte complet de Bibmath : sur ce Mac seulement (fichiers exclus de git, le site est public)
+    plein = os.path.join(SRC, 'bibfull.json')
+    if os.path.exists(plein):
+        open(os.path.join(ICI, '..', 'donnees', 'bibmath-local.js'), 'w', encoding='utf8').write(
+            'window.BIBMATH=' + open(plein, encoding='utf8').read() + ';\n')
     n = lambda k: sum(len(s[k]) for c in chapitres for s in c['sous'])
+    nb = sum(1 for c in chapitres for s in c['sous'] for x in s['exos'] if x['src'] == 'bib')
+    print('%d exercices Bibmath, %d lectures de polys' % (nb, sum(len(s['lect']) for c in chapitres for s in c['sous'])))
     print('%d chapitres, %d sous-chapitres, %d démonstrations, %d questions de cours, %d exercices, %d vidéos' % (
         len(chapitres), sum(len(c['sous']) for c in chapitres), n('demos'), n('qs'),
         n('exos') + sum(len(c['exos']) for c in chapitres), n('videos') + sum(len(c['videos']) for c in chapitres)))

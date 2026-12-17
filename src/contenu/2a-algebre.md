@@ -4,17 +4,28 @@ Le cœur de l'algèbre à l'agrégation (leçons 153, 155, 156, 157). Idée dire
 
 @sous A4.1 | Valeurs propres, polynôme caractéristique, diagonalisation | heures=4
 @cours
-> **Définition.** $\lambda$ est **valeur propre** de $u$ si $\ker(u-\lambda\,\mathrm{id})\ne\{0\}$ ; ce noyau est le **sous-espace propre** $E_\lambda$. Le **spectre** $\operatorname{Sp}(u)$ est l'ensemble des valeurs propres.
+Dans tout le chapitre, $E$ est un $\mathbb K$-espace vectoriel de dimension finie $n\ge1$ et $u\in\mathcal L(E)$.
 
-$\chi_u(X)=\det(X\,\mathrm{id}-u)$ est unitaire de degré $n$, ses racines sont les valeurs propres ; $\chi_u=X^n-\operatorname{tr}(u)X^{n-1}+\dots+(-1)^n\det u$.
+> **Définition.** $\lambda\in\mathbb K$ est **valeur propre** de $u$ si $\exists x\in E\setminus\{0\},\ u(x)=\lambda x$, c'est-à-dire si $\ker(u-\lambda\,\mathrm{id}_E)\neq\{0\}$. Ce noyau est le **sous-espace propre** $E_\lambda(u)$ ; ses vecteurs non nuls sont les **vecteurs propres**. Le **spectre** $\operatorname{Sp}(u)$ est l'ensemble des valeurs propres.
 
-> **Proposition.** Des sous-espaces propres associés à des valeurs propres distinctes sont en **somme directe**. Si $\lambda$ a pour multiplicité $m_\lambda$ dans $\chi_u$, alors $1\le\dim E_\lambda\le m_\lambda$.
+> **En clair.** Un vecteur propre est une direction que $u$ ne fait pas tourner : il est seulement étiré (ou retourné, ou écrasé) d'un facteur $\lambda$. Réduire $u$, c'est chercher assez de ces directions pour décrire $u$ entièrement.
 
-> **Théorème.** $u$ est diagonalisable $\iff E=\bigoplus_\lambda E_\lambda\iff\chi_u$ est scindé et $\dim E_\lambda=m_\lambda$ pour tout $\lambda$ $\iff$ $u$ annule un polynôme **scindé à racines simples**.
+> **Définition et proposition (polynôme caractéristique).** $\chi_u(X)=\det(X\,\mathrm{id}_E-u)$. C'est un polynôme unitaire de degré $n$,
+> $$\chi_u=X^n-\operatorname{tr}(u)\,X^{n-1}+\dots+(-1)^n\det u,$$
+> et $\forall\lambda\in\mathbb K,\ \lambda\in\operatorname{Sp}(u)\iff\chi_u(\lambda)=0$. On note $m_\lambda$ la multiplicité de $\lambda$ comme racine de $\chi_u$.
 
-Cas particulier : $\chi_u$ scindé à racines simples $\Rightarrow$ diagonalisable (condition suffisante, pas nécessaire : $\mathrm{id}$).
+> **Proposition.** (i) Si $\lambda_1,\dots,\lambda_k$ sont des valeurs propres deux à deux distinctes, les sous-espaces $E_{\lambda_1},\dots,E_{\lambda_k}$ sont en somme directe. (ii) $\forall\lambda\in\operatorname{Sp}(u),\ 1\le\dim E_\lambda\le m_\lambda$.
 
-Applications : puissances de matrices, suites récurrentes linéaires, systèmes différentiels $X'=AX$.
+> **Théorème (diagonalisation).** Les assertions suivantes sont équivalentes :
+> 1. $u$ est **diagonalisable** : il existe une base de $E$ formée de vecteurs propres de $u$ ;
+> 2. $E=\bigoplus_{\lambda\in\operatorname{Sp}(u)}E_\lambda$ ;
+> 3. $\sum_{\lambda\in\operatorname{Sp}(u)}\dim E_\lambda=n$ ;
+> 4. $\chi_u$ est scindé sur $\mathbb K$ et $\forall\lambda\in\operatorname{Sp}(u),\ \dim E_\lambda=m_\lambda$ ;
+> 5. il existe $P\in\mathbb K[X]$ **scindé à racines simples** tel que $P(u)=0$.
+
+> **En clair.** Diagonalisable, c'est « il y a assez de directions propres pour faire une base ». Dans cette base, $u$ agit coordonnée par coordonnée : multiplier par $\lambda_1$ la première, par $\lambda_2$ la deuxième, etc. Les puissances, les exponentielles et les suites récurrentes deviennent alors immédiates.
+
+> **Corollaire.** Si $\chi_u$ est scindé à racines simples, $u$ est diagonalisable. La réciproque est fausse : $\mathrm{id}_E$.
 
 @demo Les sous-espaces propres sont en somme directe
 @enonce
@@ -51,17 +62,34 @@ Somme et produit des valeurs propres comptées avec multiplicité.
 @video g3AqYy1HxH8 les sous-espaces propres sont en somme directe (Øljen)
 @video 5Knwpb78d58 diagonalisation et trigonalisation : cours complet (Hans Amble)
 
+@bib algebrelineaire/reduction | Valeurs propres
+@bib algebrelineaire/reduction | Diagonalisation
+@bib algebrelineaire/reduction | Application
+@bib algebrelineaire/reductiontheorie | Valeurs propres
+@bib algebrelineaire/reductiontheorie | Diagonalisation
+
+@lire bib mathspe/cours/reduction.html | Réduction des endomorphismes
+@lire bib mathspe/cours/alglin.html | Compléments d’algèbre linéaire
+
 @sous A4.2 | Polynômes d'endomorphismes, Cayley-Hamilton | heures=4
 @cours
-Pour $P=\sum a_kX^k$, $P(u)=\sum a_ku^k$. L'application $P\mapsto P(u)$ est un morphisme d'algèbres ; son noyau est un idéal non nul (dimension finie), engendré par le **polynôme minimal** $\pi_u$ (unitaire).
+> **Définition.** Pour $P=\sum_{k=0}^da_kX^k\in\mathbb K[X]$, $P(u)=\sum_{k=0}^da_ku^k$ (avec $u^0=\mathrm{id}_E$). L'application $\Phi_u:P\mapsto P(u)$ est un morphisme d'algèbres de $\mathbb K[X]$ dans $\mathcal L(E)$.
 
-> **Lemme des noyaux.** Si $P=P_1\cdots P_k$ avec les $P_i$ premiers entre eux deux à deux, alors $\ker P(u)=\ker P_1(u)\oplus\dots\oplus\ker P_k(u)$. Les projecteurs associés sont des polynômes en $u$.
+> **Définition et proposition (polynôme minimal).** $\ker\Phi_u=\{P\in\mathbb K[X]\ :\ P(u)=0\}$ est un idéal de $\mathbb K[X]$, non nul car $\dim\mathcal L(E)=n^2<+\infty$. Il existe donc un unique polynôme unitaire $\pi_u$ tel que $\forall P\in\mathbb K[X],\ P(u)=0\iff\pi_u\mid P$.
 
-> **Théorème de Cayley-Hamilton.** $\chi_u(u)=0$. Donc $\pi_u$ divise $\chi_u$ ; ils ont les mêmes racines.
+> **En clair.** Les polynômes qui annulent $u$ sont exactement les multiples d'un seul d'entre eux, le plus petit. Ses racines sont exactement les valeurs propres de $u$ (dans $\mathbb K$).
 
-> **Diagonalisabilité.** $u$ est diagonalisable $\iff\pi_u$ est scindé à racines simples. Si $u$ est diagonalisable et $F$ est stable par $u$, l'endomorphisme induit $u_F$ est diagonalisable.
+> **Théorème (lemme des noyaux).** Si $P=P_1\cdots P_k$ avec $P_1,\dots,P_k\in\mathbb K[X]$ premiers entre eux deux à deux, alors
+> $$\ker P(u)=\ker P_1(u)\oplus\dots\oplus\ker P_k(u),$$
+> et les projecteurs associés à cette décomposition sont des polynômes en $u$.
 
-Commutation : si $u$ et $v$ commutent, les sous-espaces propres de l'un sont stables par l'autre ; deux endomorphismes diagonalisables qui commutent sont **codiagonalisables**.
+> **En clair.** Factoriser un polynôme annulateur en morceaux sans facteur commun découpe l'espace en morceaux stables par $u$. La preuve tient dans Bézout : $1=\sum U_iQ_i$ donne directement les projecteurs.
+
+> **Théorème (Cayley-Hamilton).** $\chi_u(u)=0$. Par conséquent $\pi_u\mid\chi_u$, et $\pi_u$ et $\chi_u$ ont les mêmes racines dans $\mathbb K$.
+
+> **Théorème.** $u$ est diagonalisable $\iff\pi_u$ est scindé à racines simples sur $\mathbb K$. Si $u$ est diagonalisable et $F$ est un sous-espace stable par $u$, alors l'endomorphisme induit $u_{|F}$ est diagonalisable.
+
+> **Proposition (commutation).** Si $u\circ v=v\circ u$, tout sous-espace propre de $u$ (et plus généralement tout $\ker P(u)$) est stable par $v$. Si de plus $u$ et $v$ sont diagonalisables, il existe une base de vecteurs propres communs.
 
 @demo Lemme des noyaux (deux facteurs)
 @enonce
@@ -110,19 +138,31 @@ Elles sont diagonalisables dans une même base.
 @video EPwEz2scwgA une preuve de Cayley-Hamilton (oral X-ENS)
 @video Skp5p_zLfg0 projecteurs spectraux
 
+@bib algebrelineaire/polynomeendomorphisme
+
+@lire bib mathspe/cours/polynomeendomorphisme.html | Polynômes d’endomorphismes
+
 @sous A4.3 | Trigonalisation, nilpotents, Dunford, Jordan | heures=4
 @cours
-> **Théorème.** $u$ est trigonalisable $\iff\chi_u$ est scindé. En particulier, sur $\mathbb C$, tout endomorphisme est trigonalisable.
+> **Définition.** $u$ est **trigonalisable** s'il existe une base de $E$ dans laquelle la matrice de $u$ est triangulaire supérieure.
 
-> **Nilpotents.** $u$ est nilpotent ssi $\chi_u=X^n$ ($\mathbb K$ quelconque) ; son indice est $\le n$. Sur $\mathbb C$ : ssi $\operatorname{Sp}(u)=\{0\}$, ssi $\operatorname{tr}(u^k)=0$ pour tout $k\ge1$ (caractéristique 0).
+> **Théorème.** $u$ est trigonalisable $\iff\chi_u$ est scindé sur $\mathbb K$. En particulier, si $\mathbb K=\mathbb C$, tout endomorphisme est trigonalisable.
 
-> **Décomposition de Dunford.** Si $\chi_u$ est scindé, il existe un unique couple $(d,n)$ avec $d$ diagonalisable, $n$ nilpotent, $u=d+n$ et $dn=nd$. De plus $d$ et $n$ sont des polynômes en $u$.
+> **En clair.** Trigonaliser, c'est trouver une suite de sous-espaces stables emboîtés $F_1\subset F_2\subset\dots\subset F_n=E$ avec $\dim F_k=k$ (un « drapeau »). Les valeurs propres apparaissent sur la diagonale, avec leurs multiplicités.
 
-Construction : avec $\chi_u=\prod(X-\lambda_i)^{m_i}$, le lemme des noyaux donne $E=\bigoplus\ker(u-\lambda_i)^{m_i}$ (**sous-espaces caractéristiques**) ; $d$ vaut $\lambda_i$ sur chacun.
+> **Définition et proposition (nilpotents).** $u$ est **nilpotent** si $\exists p\ge1,\ u^p=0$ ; son **indice** est le plus petit tel $p$, et il vérifie $p\le n$. On a : $u$ nilpotent $\iff\chi_u=X^n$. Si $\mathbb K=\mathbb C$ : $u$ nilpotent $\iff\operatorname{Sp}(u)=\{0\}\iff\forall k\in[\![1,n]\!],\ \operatorname{tr}(u^k)=0$.
 
-> **Réduction de Jordan.** Si $\chi_u$ est scindé, il existe une base où la matrice est diagonale par blocs de **blocs de Jordan** $J_k(\lambda)=\lambda I_k+N_k$. Les tailles des blocs sont déterminées par les $\dim\ker(u-\lambda)^j$.
+> **Théorème (décomposition de Dunford).** Si $\chi_u$ est scindé, il existe un unique couple $(d,\nu)\in\mathcal L(E)^2$ tel que
+> $$u=d+\nu,\qquad d\text{ diagonalisable},\qquad \nu\text{ nilpotent},\qquad d\circ\nu=\nu\circ d.$$
+> De plus, $d$ et $\nu$ sont des polynômes en $u$.
 
-Plus généralement, les **invariants de similitude** classifient les matrices à similitude près sur un corps quelconque.
+> **En clair.** Tout endomorphisme (à polynôme caractéristique scindé) est une partie « diagonale » plus une petite perturbation nilpotente, et les deux n'interfèrent pas. Construction : si $\chi_u=\prod_{i=1}^r(X-\lambda_i)^{m_i}$, le lemme des noyaux donne $E=\bigoplus_i\ker(u-\lambda_i\mathrm{id})^{m_i}$ (sous-espaces **caractéristiques**), et $d$ vaut $\lambda_i\,\mathrm{id}$ sur le $i$-ème.
+
+> **Théorème (réduction de Jordan).** Si $\chi_u$ est scindé, il existe une base de $E$ dans laquelle la matrice de $u$ est diagonale par blocs, chaque bloc étant de la forme
+> $$J_k(\lambda)=\begin{pmatrix}\lambda&1&&\\&\ddots&\ddots&\\&&\ddots&1\\&&&\lambda\end{pmatrix}\in\mathcal M_k(\mathbb K).$$
+> Pour chaque $\lambda$, le nombre de blocs de taille $\ge j$ vaut $\dim\ker(u-\lambda)^j-\dim\ker(u-\lambda)^{j-1}$ ; la réduite est donc unique à l'ordre des blocs près.
+
+> **En clair.** C'est la forme la plus simple possible quand on ne peut pas diagonaliser. Deux matrices à polynôme caractéristique scindé sont semblables si et seulement si elles ont la même réduite de Jordan.
 
 @demo Trigonalisation quand le polynôme caractéristique est scindé
 @enonce
@@ -164,15 +204,32 @@ Les dimensions $\dim\ker(u-\lambda\mathrm{id})^j$, $j\ge1$.
 @lb dev:Invariants de similitude
 @lb lecon:157
 
+@bib algebrelineaire/reduction | Trigonalisation
+@bib algebrelineaire/reductiontheorie | Autres réductions
+@bib algebrelineaire/reductiontheorie | nilpotents
+
+@lire bib mathspe/cours/reduction.html | Réduction des endomorphismes
+@lire bib mathspe/cours/alglin.html | Compléments d’algèbre linéaire
+
 @sous A4.4 | Exponentielle de matrices, topologie de $\mathcal M_n$ | heures=2
 @cours
-$\exp(A)=\sum_{k\ge0}\frac{A^k}{k!}$ converge (absolument, pour toute norme d'algèbre). Si $AB=BA$, $\exp(A+B)=\exp A\exp B$ ; donc $\exp A$ est inversible d'inverse $\exp(-A)$. $\det\exp A=e^{\operatorname{tr}A}$. $\exp(A)$ est un polynôme en $A$.
+Soit $\|\cdot\|$ une norme d'algèbre sur $\mathcal M_n(\mathbb K)$ ($\|AB\|\le\|A\|\|B\|$).
 
-> **Systèmes différentiels.** La solution de $X'=AX$, $X(0)=X_0$ est $X(t)=e^{tA}X_0$. On calcule $e^{tA}$ avec Dunford : $e^{t(D+N)}=e^{tD}e^{tN}$, et $e^{tN}$ est une somme finie.
+> **Définition et proposition.** Pour $A\in\mathcal M_n(\mathbb K)$, la série $\sum_{k\ge0}\frac{A^k}{k!}$ converge absolument ; sa somme est $\exp(A)=e^A$. De plus :
+> - si $AB=BA$, alors $e^{A+B}=e^Ae^B$ ; en particulier $e^A\in GL_n(\mathbb K)$ et $(e^A)^{-1}=e^{-A}$ ;
+> - $\forall P\in GL_n(\mathbb K),\ e^{P^{-1}AP}=P^{-1}e^AP$ ;
+> - $\det(e^A)=e^{\operatorname{tr}A}$ ;
+> - $e^A$ est un polynôme en $A$.
 
-**Topologie de $\mathcal M_n(\mathbb C)$.** $GL_n$ est un ouvert dense ; les matrices diagonalisables sont denses dans $\mathcal M_n(\mathbb C)$ (pas dans $\mathcal M_n(\mathbb R)$). Densité + continuité donnent des preuves rapides ($\chi_{AB}=\chi_{BA}$, Cayley-Hamilton sur $\mathbb C$).
+> **En clair.** On définit l'exponentielle d'une matrice par la même série que pour un nombre. La formule $e^{A+B}=e^Ae^B$ exige que $A$ et $B$ commutent : sinon, elle est fausse en général.
 
-> **Image de l'exponentielle.** $\exp:\mathcal M_n(\mathbb C)\to GL_n(\mathbb C)$ est surjective ; $\exp(\mathcal M_n(\mathbb R))$ est l'ensemble des carrés de $GL_n(\mathbb R)$ (développement de Le Barbenchon).
+> **Théorème (systèmes différentiels).** Pour $A\in\mathcal M_n(\mathbb K)$ et $X_0\in\mathbb K^n$, l'unique solution $X:\mathbb R\to\mathbb K^n$ de $X'=AX$, $X(0)=X_0$ est $X(t)=e^{tA}X_0$. Si $A=D+N$ est la décomposition de Dunford, $e^{tA}=e^{tD}\sum_{k=0}^{n-1}\frac{t^kN^k}{k!}$.
+
+> **Théorème (topologie de $\mathcal M_n$).** $GL_n(\mathbb K)$ est un ouvert dense de $\mathcal M_n(\mathbb K)$. L'ensemble des matrices diagonalisables est dense dans $\mathcal M_n(\mathbb C)$, mais pas dans $\mathcal M_n(\mathbb R)$ (pour $n\ge2$).
+
+> **En clair.** Une propriété **continue** en $A$ et vraie sur une partie dense est vraie partout. Exemples : $\chi_{AB}=\chi_{BA}$ (vrai si $A$ est inversible, puis par densité), Cayley-Hamilton sur $\mathbb C$ (évident pour une matrice diagonalisable).
+
+> **Théorème.** $\exp:\mathcal M_n(\mathbb C)\to GL_n(\mathbb C)$ est surjective. $\exp(\mathcal M_n(\mathbb R))=\{B^2\ :\ B\in GL_n(\mathbb R)\}$.
 
 @demo $GL_n(\mathbb C)$ est dense, et $\chi_{AB}=\chi_{BA}$
 @enonce
@@ -207,21 +264,29 @@ $X(t)=e^{tA}X(0)$.
 @lb dev:Convergence de polygones
 @lb dev:Dénombrement des matrices diagonalisables
 
+@bib analyse/topologie/serievect | exponentielle
+@bib analyse/equadiff/systemediff | Exponentielle
+@bib analyse/topologie/evndimensionfinie | matrices
+
 @chapitre A5 | Groupes : quotients, actions, groupes classiques | phase=2 | heures=12
 @intro
 Le langage des **actions de groupe** unifie dénombrement, géométrie et algèbre (leçons 101, 103, 104, 105, 106, 108). On suppose acquis A2.
 
 @sous A5.1 | Sous-groupes distingués et quotients | heures=3
 @cours
-> **Définition.** $H$ est **distingué** dans $G$ ($H\lhd G$) si $gHg^{-1}=H$ pour tout $g\in G$. Alors $G/H$ (ensemble des classes $gH$) est un groupe pour $gH\cdot g'H=gg'H$.
+> **Définition.** Un sous-groupe $H$ de $G$ est **distingué**, noté $H\lhd G$, si $\forall g\in G,\ gHg^{-1}=H$ (il suffit de $\forall g\in G,\ \forall h\in H,\ ghg^{-1}\in H$).
 
-Exemples : tout sous-groupe d'un groupe abélien ; tout noyau de morphisme ; tout sous-groupe d'indice 2 ; $SL_n\lhd GL_n$ ; $\mathfrak A_n\lhd\mathfrak S_n$.
+> **Théorème (groupe quotient).** Si $H\lhd G$, la relation $g\sim g'\iff g^{-1}g'\in H$ a pour classes les $gH$, et la loi $gH\cdot g'H=gg'H$ est bien définie ; elle fait de $G/H$ un groupe, et $\pi:g\mapsto gH$ est un morphisme surjectif de noyau $H$.
 
-> **Premier théorème d'isomorphisme.** Si $f:G\to G'$ est un morphisme, $G/\ker f\simeq\operatorname{Im}f$.
+> **En clair.** Quotienter par $H$, c'est décider que les éléments de $H$ « valent $e$ » et calculer modulo eux. Il faut que $H$ soit distingué pour que le produit des classes ne dépende pas des représentants : c'est exactement la condition $gHg^{-1}=H$. Exemples : tout sous-groupe d'un groupe abélien, tout noyau de morphisme, tout sous-groupe d'indice $2$, $SL_n(\mathbb K)\lhd GL_n(\mathbb K)$, $\mathfrak A_n\lhd\mathfrak S_n$.
 
-Conséquences : $GL_n/SL_n\simeq\mathbb K^*$, $\mathbb R/\mathbb Z\simeq\mathbb U$, $\mathbb Z/n\mathbb Z\simeq\mathbb U_n$. **Propriété universelle** : un morphisme $f:G\to G'$ passe au quotient par $H\lhd G$ ssi $H\subset\ker f$.
+> **Théorème (premier théorème d'isomorphisme).** Si $f:G\to G'$ est un morphisme de groupes, alors $\ker f\lhd G$ et $\bar f:G/\ker f\to\operatorname{Im}f$, $g\ker f\mapsto f(g)$, est un isomorphisme.
 
-**Groupes simples.** $\mathfrak A_n$ est simple pour $n\ge5$ (sous-groupes distingués triviaux) ; conséquence : les sous-groupes distingués de $\mathfrak S_n$ ($n\ge5$) sont $\{1\}$, $\mathfrak A_n$, $\mathfrak S_n$.
+> **En clair.** L'image d'un morphisme, c'est le groupe de départ dans lequel on a identifié ce que le morphisme ne distingue pas. Exemples : $GL_n(\mathbb K)/SL_n(\mathbb K)\simeq\mathbb K^*$ (par $\det$), $\mathbb R/\mathbb Z\simeq\mathbb U$ (par $t\mapsto e^{2i\pi t}$), $\mathbb Z/n\mathbb Z\simeq\mathbb U_n$.
+
+> **Proposition (propriété universelle).** Soient $H\lhd G$ et $f:G\to G'$ un morphisme. Il existe un morphisme $\tilde f:G/H\to G'$ tel que $\tilde f\circ\pi=f$ si et seulement si $H\subset\ker f$ ; il est alors unique.
+
+> **Théorème.** Pour $n\ge5$, $\mathfrak A_n$ est **simple** : ses seuls sous-groupes distingués sont $\{\mathrm{id}\}$ et $\mathfrak A_n$. Les sous-groupes distingués de $\mathfrak S_n$ ($n\ge5$) sont $\{\mathrm{id}\}$, $\mathfrak A_n$ et $\mathfrak S_n$.
 
 @demo Le premier théorème d'isomorphisme
 @enonce
@@ -254,19 +319,27 @@ Pour $n\ge5$ oui ; $\mathfrak A_4$ non (sous-groupe de Klein distingué).
 @video H8deyhiDgz0 pourquoi « normal » est si important (Øljen)
 @video EE8pTKSIfCY
 
+@bib algebre/groupe2 | normaux
+
+@lire bib mathspe/cours/groupe.html | Groupes
+
 @sous A5.2 | Actions de groupes, formule des classes | heures=4
 @cours
-> **Définition.** Une action de $G$ sur $X$ est un morphisme $G\to\mathfrak S(X)$, noté $(g,x)\mapsto g\cdot x$. **Orbite** $\mathcal O_x=\{g\cdot x\}$, **stabilisateur** $G_x=\{g\mid g\cdot x=x\}$ (sous-groupe).
+> **Définition.** Une **action** du groupe $G$ sur l'ensemble $X$ est une application $G\times X\to X$, $(g,x)\mapsto g\cdot x$, telle que $\forall x\in X,\ e\cdot x=x$ et $\forall(g,h,x),\ g\cdot(h\cdot x)=(gh)\cdot x$. De façon équivalente, c'est un morphisme $G\to\mathfrak S(X)$. Pour $x\in X$ :
+> - l'**orbite** de $x$ est $\mathcal O_x=\{g\cdot x\ :\ g\in G\}$ ;
+> - le **stabilisateur** de $x$ est $G_x=\{g\in G\ :\ g\cdot x=x\}$, sous-groupe de $G$.
 
-> **Relation orbite-stabilisateur.** $g G_x\mapsto g\cdot x$ est une bijection de $G/G_x$ sur $\mathcal O_x$ ; donc pour $G$ fini, $|\mathcal O_x|=[G:G_x]=\frac{|G|}{|G_x|}$.
+> **En clair.** Un groupe agit sur un ensemble quand chaque élément du groupe déplace les points de l'ensemble, de façon compatible avec la loi. L'orbite de $x$ : tous les endroits où l'on peut envoyer $x$. Le stabilisateur : les éléments qui laissent $x$ en place.
 
-> **Formule des classes.** Les orbites partitionnent $X$ : $|X|=\sum_{\text{orbites}}\frac{|G|}{|G_x|}$.
+> **Théorème (orbite-stabilisateur).** Pour tout $x\in X$, l'application $G/G_x\to\mathcal O_x$, $gG_x\mapsto g\cdot x$ est bien définie et bijective. Si $G$ est fini : $|\mathcal O_x|=[G:G_x]=\dfrac{|G|}{|G_x|}$.
 
-> **Formule de Burnside.** Le nombre d'orbites vaut $\frac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|$.
+> **Théorème (formule des classes).** Les orbites forment une partition de $X$. Si $X$ et $G$ sont finis et $x_1,\dots,x_r$ sont des représentants des orbites : $|X|=\sum_{i=1}^r\dfrac{|G|}{|G_{x_i}|}$.
 
-Actions fondamentales : par translation ($G$ sur lui-même : **Cayley**, tout groupe fini est un sous-groupe d'un $\mathfrak S_n$) ; par **conjugaison** (orbites = classes de conjugaison, stabilisateurs = centralisateurs) ; sur les sous-groupes ; actions géométriques (isométries d'un polyèdre) ; $GL_n$ sur les bases, les droites, etc.
+> **Théorème (Burnside).** Si $G$ et $X$ sont finis, le nombre d'orbites vaut $\dfrac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|$, où $\operatorname{Fix}(g)=\{x\in X:g\cdot x=x\}$.
 
-Applications : le centre d'un $p$-groupe est non trivial ; un groupe d'ordre $p^2$ est abélien ; dénombrement de colliers (Burnside) ; ordre de $GL_n(\mathbb F_q)$.
+> **En clair.** Grosse orbite $\iff$ petit stabilisateur : un point très symétrique a peu d'images distinctes. Ces formules transforment des questions de structure en questions de **divisibilité**. Exemples : le centre d'un $p$-groupe non trivial est non trivial (action par conjugaison) ; un groupe d'ordre $p^2$ est abélien ; Burnside compte les colliers à rotation près.
+
+> **Exemples d'actions.** Par translation à gauche (d'où Cayley : tout groupe fini d'ordre $n$ s'injecte dans $\mathfrak S_n$) ; par conjugaison $g\cdot x=gxg^{-1}$ (orbites : classes de conjugaison ; stabilisateurs : centralisateurs) ; sur les sous-groupes par conjugaison ; $GL_n(\mathbb K)$ sur les bases, les droites, les sous-espaces ; isométries d'un polyèdre sur ses sommets, arêtes, faces.
 
 @demo Relation orbite-stabilisateur
 @enonce
@@ -316,18 +389,25 @@ Oui (centre non trivial, puis $G/Z(G)$ cyclique implique $G$ abélien).
 @lb lecon:104
 @lb dev:Isométries du cube
 
+@bib algebre/groupe2 | opérant
+
 @sous A5.3 | Sylow, groupes abéliens finis | heures=2.5
 @cours
-> **Théorèmes de Sylow.** Soit $|G|=p^\alpha m$ avec $p\nmid m$.
-> 1. $G$ possède des sous-groupes d'ordre $p^\alpha$ (**$p$-Sylow**).
-> 2. Ils sont tous conjugués, et tout $p$-sous-groupe est inclus dans l'un d'eux.
-> 3. Leur nombre $n_p$ divise $m$ et $n_p\equiv1\ [p]$.
+> **Théorème (Sylow).** Soient $G$ un groupe fini, $p$ premier, $|G|=p^\alpha m$ avec $\alpha\ge1$ et $p\nmid m$. Un **$p$-Sylow** est un sous-groupe d'ordre $p^\alpha$. Alors :
+> 1. $G$ possède au moins un $p$-Sylow ;
+> 2. deux $p$-Sylow sont conjugués, et tout sous-groupe d'ordre une puissance de $p$ est contenu dans un $p$-Sylow ;
+> 3. le nombre $n_p$ de $p$-Sylow vérifie $n_p\mid m$ et $n_p\equiv1\pmod p$.
 
-Conséquence : si $n_p=1$, le $p$-Sylow est distingué. Exemple : tout groupe d'ordre $15$ est cyclique. **Cauchy** : si $p\mid|G|$, $G$ a un élément d'ordre $p$.
+> **En clair.** Lagrange dit seulement que l'ordre d'un sous-groupe divise $|G|$ ; Sylow donne une réciproque partielle pour la plus grande puissance de $p$. Si $n_p=1$, le $p$-Sylow est distingué (il est seul dans sa classe de conjugaison). Exemple : un groupe d'ordre $15$ a $n_3=n_5=1$, donc est cyclique.
 
-> **Théorème de structure.** Tout groupe abélien fini est isomorphe à un produit $\mathbb Z/d_1\mathbb Z\times\dots\times\mathbb Z/d_r\mathbb Z$ avec $d_1\mid d_2\mid\dots\mid d_r$ ($d_1\ge2$), de façon unique.
+> **Corollaire (Cauchy).** Si $p$ est premier et $p\mid|G|$, $G$ contient un élément d'ordre $p$.
 
-Exemple : $\mathbb Z/2\times\mathbb Z/4$ et $\mathbb Z/8$ ne sont pas isomorphes (exposant différent). Le groupe multiplicatif d'un corps fini est **cyclique**.
+> **Théorème (structure des groupes abéliens finis).** Si $G$ est abélien fini, il existe un unique $r\ge0$ et une unique suite d'entiers $d_1,\dots,d_r\ge2$ avec $d_1\mid d_2\mid\dots\mid d_r$ tels que
+> $$G\simeq\mathbb Z/d_1\mathbb Z\times\mathbb Z/d_2\mathbb Z\times\dots\times\mathbb Z/d_r\mathbb Z.$$
+
+> **En clair.** Tous les groupes abéliens finis sont fabriqués avec des groupes cycliques. $d_r$ est l'**exposant** (le ppcm des ordres) : $\mathbb Z/2\times\mathbb Z/4$ (exposant $4$) n'est pas isomorphe à $\mathbb Z/8$ (exposant $8$).
+
+> **Théorème.** Si $\mathbb K$ est un corps, tout sous-groupe fini de $(\mathbb K^*,\times)$ est cyclique. En particulier $\mathbb F_q^*$ est cyclique d'ordre $q-1$.
 
 @demo Théorème de Cauchy (preuve de McKay)
 @enonce
@@ -350,15 +430,24 @@ Trois : $\mathbb Z/8$, $\mathbb Z/2\times\mathbb Z/4$, $(\mathbb Z/2)^3$.
 
 @lb dev:Théorème de Structure des groupes abéliens finis
 
+@bib algebre/groupe2 | Sylow
+
 @sous A5.4 | Groupes de matrices et groupes symétriques | heures=2.5
 @cours
-**$GL_n(\mathbb K)$ et $SL_n(\mathbb K)$.** Les **transvections** engendrent $SL_n$ ; les transvections et les dilatations engendrent $GL_n$ (c'est le pivot de Gauss vu comme énoncé de groupes). Centre de $GL_n$ : les homothéties.
+> **Théorème (générateurs de $GL_n$ et $SL_n$).** Pour $i\neq j$ et $\lambda\in\mathbb K$, la **transvection** $T_{ij}(\lambda)=I_n+\lambda E_{ij}$ ; pour $\mu\in\mathbb K^*$, la **dilatation** $D_n(\mu)=\operatorname{diag}(1,\dots,1,\mu)$. Alors les transvections engendrent $SL_n(\mathbb K)$, et les transvections et dilatations engendrent $GL_n(\mathbb K)$. Le centre de $GL_n(\mathbb K)$ est $\{\lambda I_n:\lambda\in\mathbb K^*\}$.
 
-> **Ordre de $GL_n(\mathbb F_q)$.** $|GL_n(\mathbb F_q)|=(q^n-1)(q^n-q)\cdots(q^n-q^{n-1})$ : on choisit les colonnes une à une, chacune hors de l'espace engendré par les précédentes.
+> **En clair.** C'est le pivot de Gauss reformulé : chaque opération élémentaire sur les lignes est une multiplication par une transvection ou une dilatation, et le pivot ramène toute matrice inversible à l'identité.
 
-**Groupe orthogonal.** $O_n(\mathbb R)=\{A\mid{}^tAA=I_n\}$, compact ; $SO_n$ est connexe par arcs ; $O_n$ est engendré par les réflexions (Cartan-Dieudonné). $SO_2\simeq\mathbb U$ ; $SO_3$ : les rotations.
+> **Proposition.** Pour $q$ une puissance d'un nombre premier,
+> $$|GL_n(\mathbb F_q)|=\prod_{k=0}^{n-1}(q^n-q^k),\qquad |SL_n(\mathbb F_q)|=\frac{|GL_n(\mathbb F_q)|}{q-1}.$$
 
-**Groupes d'isométries** : groupe diédral $D_n$ (isométries du polygone régulier, ordre $2n$), isométries du tétraèdre ($\simeq\mathfrak S_4$), rotations du cube ($\simeq\mathfrak S_4$).
+> **En clair.** On choisit les colonnes une par une : la $(k+1)$-ième doit éviter l'espace engendré par les $k$ précédentes, qui a $q^k$ éléments.
+
+> **Proposition (groupe orthogonal).** $O_n(\mathbb R)=\{A\in\mathcal M_n(\mathbb R):{}^t\!AA=I_n\}$ est un compact de $\mathcal M_n(\mathbb R)$ ; $SO_n(\mathbb R)=O_n(\mathbb R)\cap SL_n(\mathbb R)$ est connexe par arcs, et $O_n(\mathbb R)$ a deux composantes connexes. Tout élément de $O_n(\mathbb R)$ est produit d'au plus $n$ réflexions (Cartan-Dieudonné). $SO_2(\mathbb R)\simeq\mathbb U$.
+
+> **Proposition (groupes d'isométries).** Le groupe diédral $D_n$ des isométries d'un polygone régulier à $n$ côtés est d'ordre $2n$. Le groupe des isométries du tétraèdre régulier et le groupe des rotations du cube sont isomorphes à $\mathfrak S_4$.
+
+> **En clair.** Pour identifier un groupe de symétries, on le fait agir sur un ensemble fini bien choisi (les sommets du tétraèdre, les quatre grandes diagonales du cube) et on regarde le morphisme vers $\mathfrak S_k$ obtenu.
 
 @demo Ordre de $GL_n(\mathbb F_q)$
 @enonce
@@ -395,13 +484,19 @@ Arithmétique dans les anneaux, extensions de corps, corps finis, polynômes irr
 
 @sous A6.1 | Anneaux euclidiens, principaux, factoriels | heures=3
 @cours
-**Hiérarchie** : euclidien $\Rightarrow$ principal $\Rightarrow$ factoriel $\Rightarrow$ intègre. $\mathbb Z$, $\mathbb K[X]$, $\mathbb Z[i]$ sont euclidiens ; $\mathbb Z[X]$ et $\mathbb K[X,Y]$ sont factoriels non principaux ; $\mathbb Z[i\sqrt5]$ n'est pas factoriel ($6=2\cdot3=(1+i\sqrt5)(1-i\sqrt5)$).
+Dans ce sous-chapitre, $A$ est un anneau intègre.
 
-> **Anneau factoriel.** Tout élément non nul non inversible s'écrit de façon unique (à l'ordre et aux inversibles près) comme produit d'irréductibles. Dans un factoriel, irréductible $\iff$ premier ; pgcd et lemme de Gauss existent.
+> **Définition.** $a\in A$ non nul et non inversible est **irréductible** si $a=bc\Rightarrow(b\in A^\times\text{ ou }c\in A^\times)$ ; il est **premier** si $a\mid bc\Rightarrow(a\mid b\text{ ou }a\mid c)$. $A$ est **euclidien** s'il existe $N:A\setminus\{0\}\to\mathbb N$ telle que $\forall(a,b)\in A\times(A\setminus\{0\}),\ \exists(q,r)\in A^2,\ a=bq+r$ avec $r=0$ ou $N(r)<N(b)$. $A$ est **factoriel** si tout élément non nul non inversible est produit d'irréductibles, de façon unique à l'ordre et aux inversibles près.
 
-> **Théorème de Gauss (polynômes).** Si $A$ est factoriel, $A[X]$ l'est. Le **contenu** (pgcd des coefficients) est multiplicatif. Conséquence : un polynôme de $\mathbb Z[X]$ irréductible dans $\mathbb Z[X]$ et de degré $\ge1$ l'est dans $\mathbb Q[X]$.
+> **Théorème.** Euclidien $\Rightarrow$ principal $\Rightarrow$ factoriel. Dans un anneau factoriel : irréductible $\iff$ premier, deux éléments ont un pgcd, et le lemme de Gauss est vrai.
 
-**Entiers de Gauss.** $\mathbb Z[i]$ est euclidien pour la norme $N(a+ib)=a^2+b^2$. **Théorème des deux carrés** : un nombre premier impair $p$ est somme de deux carrés ssi $p\equiv1\ [4]$.
+> **En clair.** Ces trois notions disent, de plus en plus faiblement, que l'arithmétique de $A$ ressemble à celle de $\mathbb Z$. $\mathbb Z$, $\mathbb K[X]$, $\mathbb Z[i]$ sont euclidiens ; $\mathbb Z[X]$ et $\mathbb K[X,Y]$ sont factoriels non principaux ; $\mathbb Z[i\sqrt5]$ n'est pas factoriel : $6=2\cdot3=(1+i\sqrt5)(1-i\sqrt5)$, quatre irréductibles.
+
+> **Théorème (Gauss).** Si $A$ est factoriel, $A[X]$ est factoriel. Le **contenu** $c(P)$ (pgcd des coefficients) vérifie $c(PQ)=c(P)c(Q)$ à un inversible près. Conséquence : un polynôme de $\mathbb Z[X]$ de degré $\ge1$, de contenu $1$, irréductible dans $\mathbb Z[X]$, est irréductible dans $\mathbb Q[X]$.
+
+> **Théorème (deux carrés).** $\mathbb Z[i]$ est euclidien pour $N(a+ib)=a^2+b^2$. Un nombre premier $p$ impair est somme de deux carrés d'entiers $\iff p\equiv1\pmod4$.
+
+> **En clair.** $p=a^2+b^2=(a+ib)(a-ib)$ : $p$ est somme de deux carrés exactement quand il cesse d'être irréductible dans $\mathbb Z[i]$. L'anneau des entiers de Gauss transforme une question d'arithmétique en une question de factorisation.
 
 @demo $\mathbb Z[i]$ est euclidien
 @enonce
@@ -427,17 +522,28 @@ Le pgcd de ses coefficients ; $c(PQ)=c(P)c(Q)$.
 @video hkJYwiaMPUs
 @video ZTVrUWmxuNM nombres premiers congrus à 3 mod 4 (Maths*)
 
+@bib algebre/anneaux | principaux
+@bib algebre/anneaux | Arithmétique des anneaux
+@bib algebre/polynome2
+
+@lire bib mathspe/cours/anneau.html | Anneaux et arithmétique
+
 @sous A6.2 | Extensions de corps, corps de rupture et de décomposition | heures=3
 @cours
-Si $\mathbb K\subset\mathbb L$, $\mathbb L$ est un $\mathbb K$-espace vectoriel ; $[\mathbb L:\mathbb K]$ est son **degré**. **Base télescopique** : $[\mathbb M:\mathbb K]=[\mathbb M:\mathbb L][\mathbb L:\mathbb K]$.
+Soit $\mathbb K\subset\mathbb L$ une extension de corps.
 
-> **Éléments algébriques.** $\alpha$ est algébrique sur $\mathbb K$ s'il annule un polynôme non nul de $\mathbb K[X]$. Son **polynôme minimal** $\pi_\alpha$ est irréductible, et $\mathbb K[\alpha]=\mathbb K(\alpha)\simeq\mathbb K[X]/(\pi_\alpha)$, de degré $\deg\pi_\alpha$.
+> **Définition et théorème (degré).** $\mathbb L$ est un $\mathbb K$-espace vectoriel ; son degré est $[\mathbb L:\mathbb K]=\dim_{\mathbb K}\mathbb L\in\mathbb N^*\cup\{\infty\}$. Si $\mathbb K\subset\mathbb L\subset\mathbb M$ : $[\mathbb M:\mathbb K]=[\mathbb M:\mathbb L]\,[\mathbb L:\mathbb K]$ (base télescopique).
 
-Les éléments algébriques forment un corps ($\overline{\mathbb Q}$ pour $\mathbb Q\subset\mathbb C$) ; $\mathbb R$ est transcendant sur $\mathbb Q$ (dénombrabilité : $\overline{\mathbb Q}$ est dénombrable).
+> **Définition et théorème (éléments algébriques).** $\alpha\in\mathbb L$ est **algébrique** sur $\mathbb K$ si $\exists P\in\mathbb K[X]\setminus\{0\},\ P(\alpha)=0$. L'idéal $\{P\in\mathbb K[X]:P(\alpha)=0\}$ est alors engendré par un unique polynôme unitaire $\pi_\alpha$, **irréductible**, et
+> $$\mathbb K[\alpha]=\mathbb K(\alpha)\simeq\mathbb K[X]/(\pi_\alpha),\qquad[\mathbb K(\alpha):\mathbb K]=\deg\pi_\alpha.$$
 
-> **Corps de rupture, de décomposition.** Pour $P$ irréductible, $\mathbb K[X]/(P)$ est un corps où $P$ a une racine (rupture). Tout polynôme a un **corps de décomposition** (où il est scindé, engendré par ses racines), unique à isomorphisme près.
+> **En clair.** Adjoindre $\sqrt2$ à $\mathbb Q$, c'est calculer avec des nombres $a+b\sqrt2$ en utilisant la seule règle $(\sqrt2)^2=2$ : c'est exactement calculer dans $\mathbb Q[X]$ modulo $X^2-2$. Le degré compte les « coordonnées » nécessaires.
 
-Constructions à la règle et au compas : un nombre constructible a un degré sur $\mathbb Q$ qui est une puissance de 2 (Wantzel) ; d'où l'impossibilité de la duplication du cube et de la trisection de l'angle.
+> **Proposition.** Les éléments de $\mathbb L$ algébriques sur $\mathbb K$ forment un sous-corps. Les nombres complexes algébriques sur $\mathbb Q$ forment un corps $\overline{\mathbb Q}$ dénombrable ; donc $\mathbb C\setminus\overline{\mathbb Q}$ est non vide (il existe des nombres transcendants).
+
+> **Théorème (corps de rupture, de décomposition).** Si $P\in\mathbb K[X]$ est irréductible, $\mathbb K[X]/(P)$ est un corps de degré $\deg P$ sur $\mathbb K$ dans lequel $\bar X$ est une racine de $P$ (corps de rupture). Tout $P\in\mathbb K[X]$ non constant admet un **corps de décomposition** (extension où $P$ est scindé, engendrée par ses racines), unique à $\mathbb K$-isomorphisme près.
+
+> **Théorème (Wantzel).** Si $x\in\mathbb R$ est constructible à la règle et au compas à partir de $\{0,1\}$, alors $[\mathbb Q(x):\mathbb Q]$ est une puissance de $2$. Donc $\sqrt[3]2$ n'est pas constructible (duplication du cube), et l'angle $\frac\pi3$ n'est pas trisectable.
 
 @demo Le polynôme minimal est irréductible
 @enonce
@@ -466,15 +572,27 @@ Oui si $\alpha$ est algébrique ; sinon $\mathbb K[\alpha]\simeq\mathbb K[X]$ n'
 @lb annexe:Le polynôme minimal est irréductible
 @lb lecon:141
 
+@bib algebre/corps | Extension
+@bib algebre/corps | algébriques
+@bib algebre/corps | algébriquement clos
+
 @sous A6.3 | Corps finis | heures=3
 @cours
-> **Théorème.** Un corps fini a $q=p^n$ éléments, $p$ premier (sa caractéristique). Pour tout $q=p^n$, il existe un corps à $q$ éléments, unique à isomorphisme près : le corps de décomposition de $X^q-X$ sur $\mathbb F_p$. On le note $\mathbb F_q$.
+> **Théorème (classification).** Si $\mathbb F$ est un corps fini, sa caractéristique est un nombre premier $p$ et $|\mathbb F|=p^n$ avec $n=[\mathbb F:\mathbb F_p]$. Réciproquement, pour tout $p$ premier et tout $n\ge1$, il existe un corps à $q=p^n$ éléments, unique à isomorphisme près : le corps de décomposition de $X^q-X$ sur $\mathbb F_p$, noté $\mathbb F_q$.
 
-Propriétés : $\mathbb F_q^*$ est cyclique d'ordre $q-1$ ; le **Frobenius** $x\mapsto x^p$ est un automorphisme ; $\mathbb F_{p^d}\subset\mathbb F_{p^n}$ ssi $d\mid n$ ; $X^{q}-X=\prod_{a\in\mathbb F_q}(X-a)$.
+> **En clair.** Un corps fini est un espace vectoriel de dimension $n$ sur son sous-corps premier $\mathbb F_p$ : il a donc $p^n$ éléments. Et ses éléments sont exactement les racines de $X^q-X$.
 
-**Carrés.** Pour $q$ impair, il y a $\frac{q-1}2$ carrés dans $\mathbb F_q^*$ ; $-1$ est un carré ssi $q\equiv1\ [4]$. **Symbole de Legendre**, **loi de réciprocité quadratique** (développement classique).
+> **Proposition.** Dans $\mathbb F_q$ ($q=p^n$) :
+> - $X^q-X=\prod_{a\in\mathbb F_q}(X-a)$ ;
+> - $\mathbb F_q^*$ est cyclique d'ordre $q-1$ ;
+> - le **Frobenius** $\operatorname{Fr}:x\mapsto x^p$ est un automorphisme de corps, et $\operatorname{Fr}^n=\mathrm{id}$ ;
+> - $\mathbb F_{p^d}$ s'identifie à un sous-corps de $\mathbb F_{p^n}$ $\iff d\mid n$.
 
-**Irréductibles.** $X^{p^n}-X$ est le produit des irréductibles unitaires de $\mathbb F_p[X]$ de degré divisant $n$. On en déduit le nombre d'irréductibles de degré $n$ (formule de Möbius).
+> **Proposition (carrés).** Si $q$ est impair, $\mathbb F_q^*$ contient exactement $\frac{q-1}2$ carrés, et $x\in\mathbb F_q^*$ est un carré $\iff x^{\frac{q-1}2}=1$ (critère d'Euler). En particulier $-1$ est un carré dans $\mathbb F_q$ $\iff q\equiv1\pmod4$.
+
+> **En clair.** $x\mapsto x^2$ est un morphisme de $\mathbb F_q^*$ de noyau $\{\pm1\}$ : son image a la moitié des éléments. C'est le point de départ du symbole de Legendre et de la loi de réciprocité quadratique.
+
+> **Théorème.** Dans $\mathbb F_p[X]$, $X^{p^n}-X$ est le produit de tous les polynômes irréductibles unitaires de degré divisant $n$. En notant $I_d$ le nombre d'irréductibles unitaires de degré $d$ : $p^n=\sum_{d\mid n}d\,I_d$, d'où $I_n=\frac1n\sum_{d\mid n}\mu(d)\,p^{n/d}$ (inversion de Möbius) ; en particulier $I_n\ge1$.
 
 @demo Le groupe multiplicatif d'un corps fini est cyclique
 @enonce
@@ -503,14 +621,20 @@ Quand $d$ divise $n$.
 
 @sous A6.4 | Irréductibilité, polynômes cyclotomiques | heures=3
 @cours
-**Critères d'irréductibilité sur $\mathbb Q$.**
-- Degré 2 ou 3 : irréductible ssi pas de racine rationnelle (racines rationnelles $\frac pq$ : $p\mid a_0$, $q\mid a_n$).
-- **Eisenstein** : si $p\mid a_i$ pour $i<n$, $p\nmid a_n$, $p^2\nmid a_0$, alors $P$ est irréductible sur $\mathbb Q$.
-- **Réduction modulo $p$** : si $\bar P$ est irréductible dans $\mathbb F_p[X]$ avec $\deg\bar P=\deg P$, alors $P$ est irréductible sur $\mathbb Q$.
+> **Proposition (racines rationnelles).** Si $P=\sum_{k=0}^na_kX^k\in\mathbb Z[X]$, $a_n\neq0$, et $\frac rs$ ($r\wedge s=1$) est une racine de $P$, alors $r\mid a_0$ et $s\mid a_n$. Un polynôme de degré $2$ ou $3$ de $\mathbb Q[X]$ est irréductible sur $\mathbb Q$ $\iff$ il n'a pas de racine dans $\mathbb Q$.
 
-> **Polynômes cyclotomiques.** $\Phi_n=\prod_{\zeta\text{ racine primitive }n\text{-ième}}(X-\zeta)$, de degré $\varphi(n)$. $X^n-1=\prod_{d\mid n}\Phi_d$ ; $\Phi_n\in\mathbb Z[X]$ ; $\Phi_n$ est **irréductible** sur $\mathbb Q$.
+> **Théorème (critère d'Eisenstein).** Soit $P=\sum_{k=0}^na_kX^k\in\mathbb Z[X]$ et $p$ premier tels que $\forall k<n,\ p\mid a_k$, $p\nmid a_n$ et $p^2\nmid a_0$. Alors $P$ est irréductible dans $\mathbb Q[X]$.
 
-$\Phi_p=1+X+\dots+X^{p-1}$ est irréductible (Eisenstein après $X\mapsto X+1$). Application : théorème de Dirichlet faible (infinité de premiers $\equiv1\ [n]$).
+> **Théorème (réduction modulo $p$).** Soit $P\in\mathbb Z[X]$ et $p$ premier avec $p\nmid a_n$. Si la réduction $\bar P\in\mathbb F_p[X]$ est irréductible, alors $P$ est irréductible dans $\mathbb Q[X]$.
+
+> **En clair.** Une factorisation sur $\mathbb Q$ donnerait (Gauss) une factorisation sur $\mathbb Z$, puis, en réduisant, une factorisation modulo $p$ avec les mêmes degrés. On montre donc l'irréductibilité en exhibant un nombre premier où toute factorisation est impossible.
+
+> **Définition et théorème (polynômes cyclotomiques).** Pour $n\ge1$, $\Phi_n=\prod_{\zeta\in\mathbb U_n^*}(X-\zeta)$, où $\mathbb U_n^*$ est l'ensemble des racines primitives $n$-ièmes de l'unité. Alors :
+> $$\deg\Phi_n=\varphi(n),\qquad X^n-1=\prod_{d\mid n}\Phi_d,\qquad \Phi_n\in\mathbb Z[X],\qquad \Phi_n\text{ est irréductible dans }\mathbb Q[X].$$
+
+> **En clair.** On range les racines $n$-ièmes de l'unité selon leur ordre exact $d$ : celles d'ordre $d$ sont les racines de $\Phi_d$. La relation $X^n-1=\prod_{d\mid n}\Phi_d$ permet de calculer les $\Phi_n$ par récurrence. Pour $p$ premier, $\Phi_p=1+X+\dots+X^{p-1}$, irréductible par Eisenstein appliqué à $\Phi_p(X+1)$.
+
+> **Corollaire.** Pour tout $n\ge1$, il existe une infinité de nombres premiers $p\equiv1\pmod n$.
 
 @demo Critère d'Eisenstein
 @enonce
@@ -549,15 +673,21 @@ Formes bilinéaires et quadratiques, puis le cas euclidien (produit scalaire) : 
 
 @sous A7.1 | Formes bilinéaires et quadratiques | heures=3
 @cours
-Une forme bilinéaire symétrique $b$ définit la forme quadratique $q(x)=b(x,x)$, et inversement ($b(x,y)=\frac12(q(x+y)-q(x)-q(y))$ en caractéristique $\ne2$). Matrice dans une base : $S$ symétrique, $q(X)={}^tXSX$ ; changement de base $S'={}^tPSP$ (**congruence**).
+Soit $E$ un $\mathbb K$-espace vectoriel de dimension finie $n$ ($\mathbb K=\mathbb R$ ou $\mathbb C$).
 
-**Noyau, rang, isotropie.** $\ker b=\{x\mid\forall y,\ b(x,y)=0\}$ ; $q$ est non dégénérée si $\ker b=\{0\}$. Un vecteur isotrope vérifie $q(x)=0$ ; le cône isotrope contient le noyau, souvent strictement.
+> **Définition.** Une **forme quadratique** sur $E$ est une application $q:E\to\mathbb K$ telle qu'il existe une forme bilinéaire symétrique $b$ avec $\forall x\in E,\ q(x)=b(x,x)$. Cette $b$ est unique : c'est la **forme polaire**, $b(x,y)=\frac12\big(q(x+y)-q(x)-q(y)\big)$.
 
-> **Réduction de Gauss.** Toute forme quadratique s'écrit comme combinaison linéaire de carrés de formes linéaires indépendantes ; il existe une base **$q$-orthogonale**.
+> **Proposition (matrice).** Si $\mathcal B$ est une base et $S=\big(b(e_i,e_j)\big)_{i,j}\in\mathcal S_n(\mathbb K)$, alors $q(x)={}^t\!XSX$ où $X$ est la colonne des coordonnées de $x$. Si $P$ est la matrice de passage vers une base $\mathcal B'$, la matrice de $q$ dans $\mathcal B'$ est $S'={}^t\!PSP$ (relation de **congruence**).
 
-> **Loi d'inertie de Sylvester.** Sur $\mathbb R$, dans toute base orthogonale, le nombre $s$ de coefficients $>0$ et le nombre $t$ de coefficients $<0$ sont les mêmes : $(s,t)$ est la **signature**. Sur $\mathbb C$, seul le rang compte.
+> **En clair.** Une forme quadratique est un polynôme homogène de degré $2$ en les coordonnées. Attention : en changeant de base, elle se transforme par ${}^t\!PSP$, et non par $P^{-1}SP$ comme un endomorphisme.
 
-Exemple : $q(x,y,z,t)=xy+yz+zt+tx=(x+z)(y+t)$, signature $(1,1)$ (compilation, énoncé 4.1).
+> **Définition.** Le **noyau** de $q$ est $\ker b=\{x\in E:\forall y\in E,\ b(x,y)=0\}$ ; $q$ est **non dégénérée** si $\ker b=\{0\}$, et son **rang** est $n-\dim\ker b=\operatorname{rg}S$. $x$ est **isotrope** si $q(x)=0$. On a $\ker b\subset\{x:q(x)=0\}$, avec inclusion souvent stricte.
+
+> **Théorème (réduction de Gauss).** Il existe des formes linéaires $\ell_1,\dots,\ell_r$ linéairement indépendantes ($r=\operatorname{rg}q$) et des scalaires $\alpha_1,\dots,\alpha_r$ non nuls tels que $q=\sum_{i=1}^r\alpha_i\ell_i^2$. De façon équivalente, $E$ admet une base **$q$-orthogonale**.
+
+> **Théorème (loi d'inertie de Sylvester).** Si $\mathbb K=\mathbb R$, il existe un couple $(s,t)\in\mathbb N^2$ tel que, pour toute base $q$-orthogonale, la matrice de $q$ ait exactement $s$ coefficients diagonaux $>0$ et $t$ coefficients $<0$. $(s,t)$ est la **signature** de $q$, et $s+t=\operatorname{rg}q$. Sur $\mathbb C$, deux formes quadratiques sont équivalentes $\iff$ elles ont le même rang.
+
+> **En clair.** Sur $\mathbb R$, toute forme quadratique ressemble, dans une base bien choisie, à $x_1^2+\dots+x_s^2-x_{s+1}^2-\dots-x_{s+t}^2$, et le nombre de signes $+$ et $-$ ne dépend pas de la base. Exemple : $xy+yz+zt+tx=(x+z)(y+t)=\frac14(x+y+z+t)^2-\frac14(x-y+z-t)^2$, de signature $(1,1)$.
 
 @demo Loi d'inertie de Sylvester
 @enonce
@@ -585,17 +715,26 @@ $(1,1)$ : $xy=\frac14(x+y)^2-\frac14(x-y)^2$.
 @video ulGXBddfUPA
 @comp 4.1
 
+@bib algebrebilineairegeo/fq
+
 @sous A7.2 | Espaces euclidiens, orthogonalité | heures=3
 @cours
-Un espace **euclidien** : un $\mathbb R$-espace de dimension finie muni d'un produit scalaire (forme bilinéaire symétrique **définie positive**). Cauchy-Schwarz : $|\langle x,y\rangle|\le\|x\|\|y\|$, égalité ssi colinéaires.
+> **Définition.** Un **espace euclidien** est un $\mathbb R$-espace vectoriel $E$ de dimension finie muni d'un **produit scalaire**, c'est-à-dire d'une forme bilinéaire symétrique $\langle\cdot,\cdot\rangle$ telle que $\forall x\in E\setminus\{0\},\ \langle x,x\rangle>0$. On pose $\|x\|=\sqrt{\langle x,x\rangle}$.
 
-> **Gram-Schmidt.** De toute base $(e_i)$, on construit une base orthonormée $(f_i)$ telle que $\operatorname{Vect}(f_1,\dots,f_k)=\operatorname{Vect}(e_1,\dots,e_k)$ pour tout $k$. Version matricielle : **décomposition QR**, $A=QR$.
+> **Théorème (Cauchy-Schwarz).** $\forall(x,y)\in E^2,\ |\langle x,y\rangle|\le\|x\|\,\|y\|$, avec égalité si et seulement si $x$ et $y$ sont colinéaires.
 
-> **Projection orthogonale.** Si $F$ est de dimension finie, $E=F\oplus F^\perp$, et $p_F(x)=\sum\langle x,f_i\rangle f_i$ (base orthonormée de $F$). $p_F(x)$ est l'unique point de $F$ le plus proche de $x$ : $d(x,F)=\|x-p_F(x)\|$.
+> **En clair.** Le produit scalaire permet de parler de longueurs et d'angles : $\cos\theta=\frac{\langle x,y\rangle}{\|x\|\|y\|}$, et Cauchy-Schwarz dit précisément que ce nombre est dans $[-1,1]$.
 
-Applications : moindres carrés, distance à un sous-espace, matrices de Gram ($d(x,F)^2=\frac{G(f_1,\dots,f_k,x)}{G(f_1,\dots,f_k)}$), polynômes orthogonaux.
+> **Théorème (Gram-Schmidt).** Pour toute base $(e_1,\dots,e_n)$ de $E$, il existe une unique base orthonormée $(f_1,\dots,f_n)$ telle que $\forall k,\ \operatorname{Vect}(f_1,\dots,f_k)=\operatorname{Vect}(e_1,\dots,e_k)$ et $\langle e_k,f_k\rangle>0$. Matriciellement : toute $A\in GL_n(\mathbb R)$ s'écrit de façon unique $A=QR$ avec $Q\in O_n(\mathbb R)$ et $R$ triangulaire supérieure à diagonale strictement positive.
 
-**Dualité.** En dimension finie, $x\mapsto\langle x,\cdot\rangle$ est un isomorphisme de $E$ sur $E^*$ (représentation des formes linéaires). Adjoint : $\langle u(x),y\rangle=\langle x,u^*(y)\rangle$, de matrice ${}^tA$ en base orthonormée.
+> **Théorème (projection orthogonale).** Si $F$ est un sous-espace de $E$ et $(f_1,\dots,f_k)$ une base orthonormée de $F$, alors $E=F\oplus F^\perp$ et le projecteur orthogonal sur $F$ est $p_F(x)=\sum_{i=1}^k\langle x,f_i\rangle f_i$. De plus
+> $$\forall x\in E,\ \forall y\in F,\quad\|x-y\|\ge\|x-p_F(x)\|,\ \text{avec égalité ssi }y=p_F(x).$$
+
+> **En clair.** Le point de $F$ le plus proche de $x$ est le pied de la perpendiculaire. C'est le principe des moindres carrés : approcher au mieux une donnée $x$ par un élément d'un sous-espace $F$.
+
+> **Proposition (Gram).** Si $(f_1,\dots,f_k)$ est une base quelconque de $F$ et $G(v_1,\dots,v_m)=\det\big(\langle v_i,v_j\rangle\big)$, alors $d(x,F)^2=\dfrac{G(f_1,\dots,f_k,x)}{G(f_1,\dots,f_k)}$.
+
+> **Théorème (représentation, adjoint).** L'application $E\to E^*$, $a\mapsto\langle a,\cdot\rangle$ est un isomorphisme. Pour $u\in\mathcal L(E)$, il existe un unique $u^*\in\mathcal L(E)$ tel que $\forall(x,y),\ \langle u(x),y\rangle=\langle x,u^*(y)\rangle$ ; si $A$ est la matrice de $u$ dans une base **orthonormée**, celle de $u^*$ est ${}^t\!A$.
 
 @demo Caractérisation de la projection orthogonale
 @enonce
@@ -621,15 +760,30 @@ $F$.
 @video Bvexb3DjbTk
 @video q0Ffof2iRFY droite des moindres carrés (Øljen)
 
+@lire bib mathsup/cours/prehilbert.html | Espaces préhilbertiens, euclidiens, matrices orthogonales
+@lire pierron 203 | Chapitre 20 : espaces euclidiens
+@bib algebrebilineairegeo/espaceeuclidien-ps
+@bib algebrebilineairegeo/espaceeuclidien-orthogonalite
+
 @sous A7.3 | Théorème spectral, isométries, décomposition polaire | heures=3.5
 @cours
-> **Théorème spectral.** Tout endomorphisme **symétrique** ($u^*=u$) d'un espace euclidien est diagonalisable **en base orthonormée**. Matriciellement : $S\in\mathcal S_n(\mathbb R)\Rightarrow S=P\,D\,{}^tP$ avec $P\in O_n(\mathbb R)$.
+Soit $E$ un espace euclidien de dimension $n$.
 
-Conséquences : $S$ est positive ($\langle Sx,x\rangle\ge0$) ssi ses valeurs propres sont $\ge0$ ; une forme quadratique peut être réduite dans une base orthonormée pour le produit scalaire ; quotient de Rayleigh $\lambda_{\min}\le\frac{\langle Sx,x\rangle}{\|x\|^2}\le\lambda_{\max}$.
+> **Théorème (spectral).** Si $u\in\mathcal L(E)$ est **autoadjoint** ($u^*=u$), il existe une base orthonormée de $E$ formée de vecteurs propres de $u$ ; ses valeurs propres sont réelles. Matriciellement : $\forall S\in\mathcal S_n(\mathbb R),\ \exists P\in O_n(\mathbb R),\ \exists D$ diagonale réelle, $S=PD\,{}^t\!P$.
 
-> **Isométries.** $u\in O(E)$ ($\|u(x)\|=\|x\|$) $\iff u^*u=\mathrm{id}\iff$ l'image d'une base orthonormée est orthonormée. **Réduction** : base orthonormée où la matrice est diagonale par blocs, avec des $\pm1$ et des rotations $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$.
+> **En clair.** Une matrice symétrique réelle est toujours diagonalisable, et même dans une base orthonormée : ses directions propres sont perpendiculaires. Géométriquement, les axes principaux d'une ellipse.
 
-> **Décomposition polaire.** Toute $A\in GL_n(\mathbb R)$ s'écrit de façon unique $A=OS$ avec $O\in O_n$ et $S\in\mathcal S_n^{++}$. L'application est un homéomorphisme $GL_n\simeq O_n\times\mathcal S_n^{++}$.
+> **Corollaire.** Soit $S\in\mathcal S_n(\mathbb R)$ de valeurs propres $\lambda_1\le\dots\le\lambda_n$. Alors $\forall X\in\mathbb R^n\setminus\{0\},\ \lambda_1\le\dfrac{{}^t\!XSX}{{}^t\!XX}\le\lambda_n$ (quotient de Rayleigh), et $S$ est **positive** ($\forall X,\ {}^t\!XSX\ge0$) $\iff\lambda_1\ge0$, **définie positive** $\iff\lambda_1>0$.
+
+> **Définition et proposition (isométries).** $u\in\mathcal L(E)$ est une **isométrie** (on note $u\in O(E)$) si $\forall x\in E,\ \|u(x)\|=\|x\|$. On a : $u\in O(E)\iff u^*\circ u=\mathrm{id}_E\iff u$ envoie une (toute) base orthonormée sur une base orthonormée.
+
+> **Théorème (réduction des isométries).** Si $u\in O(E)$, il existe une base orthonormée de $E$ dans laquelle la matrice de $u$ est diagonale par blocs, avec des blocs $(1)$, $(-1)$ et $R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$, $\theta\in\,]0,\pi[\,\cup\,]\pi,2\pi[$.
+
+> **En clair.** Une isométrie se décompose en rotations planes dans des plans deux à deux orthogonaux, plus des symétries selon quelques axes. En dimension $3$, une isométrie directe est une rotation autour d'un axe.
+
+> **Théorème (décomposition polaire).** $\forall A\in GL_n(\mathbb R),\ \exists!(O,S)\in O_n(\mathbb R)\times\mathcal S_n^{++}(\mathbb R),\ A=OS$. L'application $(O,S)\mapsto OS$ est un homéomorphisme de $O_n(\mathbb R)\times\mathcal S_n^{++}(\mathbb R)$ sur $GL_n(\mathbb R)$.
+
+> **En clair.** Toute transformation linéaire inversible est un étirement selon des axes orthogonaux ($S$, avec $S=\sqrt{{}^t\!AA}$), suivi d'une isométrie ($O$). C'est l'analogue de l'écriture $z=e^{i\theta}r$ d'un complexe non nul.
 
 @demo Le théorème spectral
 @enonce
@@ -666,17 +820,30 @@ Elles valent $\pm1$.
 @video EW6VrIIG3ro développement : décomposition polaire (Alpha Math Agreg)
 @video yVqlsZwg4WE
 
+@lire bib mathspe/cours/endoeuclidien.html | Endomorphismes des espaces euclidiens
+@lire pierron 215 | Chapitre 21 : groupe orthogonal
+@bib algebrebilineairegeo/endoeuclidien
+@bib algebrebilineairegeo/adjoint
+@bib algebrebilineairegeo/matricesorthogonales
+@bib algebrebilineairegeo/hermitien
+
 @sous A7.4 | Géométrie affine et euclidienne, nombres complexes | heures=2.5
 @cours
-**Affine.** Barycentres, sous-espaces affines, applications affines (partie linéaire), convexité (enveloppe convexe, **théorème de Carathéodory** : en dimension $n$, un point de l'enveloppe convexe est barycentre de $n+1$ points).
+> **Définition (barycentre, convexité).** Dans un espace affine $\mathcal E$ de direction $E$, pour des points $A_1,\dots,A_k$ et des réels $\lambda_1,\dots,\lambda_k$ de somme $\Lambda\neq0$, le barycentre est l'unique point $G$ tel que $\sum_i\lambda_i\overrightarrow{GA_i}=\vec0$. Une partie $C$ est **convexe** si $\forall(A,B)\in C^2,\ [A,B]\subset C$.
 
-**Isométries du plan.** Translations, rotations, réflexions, symétries glissées. Toute isométrie du plan est composée d'au plus trois réflexions. Avec les complexes : $z\mapsto az+b$ ($|a|=1$) déplacements, $z\mapsto a\bar z+b$ antidéplacements ; similitudes $z\mapsto az+b$, $a\ne0$.
+> **Théorème (Carathéodory).** Si $\dim E=n$, tout point de l'enveloppe convexe d'une partie $X\subset\mathcal E$ est barycentre à coefficients positifs d'au plus $n+1$ points de $X$.
 
-**Complexes et géométrie.** Alignement et cocyclicité par birapport ; triangle équilatéral $a+jb+j^2c=0$ ; polygones réguliers et racines de l'unité ; constructibilité du pentagone régulier.
+> **En clair.** Dans le plan, tout point de l'enveloppe convexe d'un nuage est dans un triangle formé de trois points du nuage.
 
-**Coniques.** Définitions par foyer-directrice, équations réduites, classification par la forme quadratique associée (signature).
+> **Théorème (isométries du plan).** Les isométries du plan euclidien sont les translations, les rotations, les réflexions et les symétries glissées ; toute isométrie est composée d'au plus trois réflexions. En identifiant le plan à $\mathbb C$ : les isométries directes (déplacements) sont les $z\mapsto az+b$ avec $|a|=1$, les indirectes sont les $z\mapsto a\bar z+b$ avec $|a|=1$ ; les similitudes directes sont les $z\mapsto az+b$, $a\in\mathbb C^*$.
 
-> **Méthode.** Un problème de géométrie à l'oral se traite souvent par un choix de repère adapté, ou par les complexes, ou par un groupe d'isométries (leçon 183, « Utilisation des groupes en géométrie »).
+> **Proposition (complexes et géométrie).** Pour $a,b,c,d\in\mathbb C$ distincts : $a,b,c$ sont alignés $\iff\frac{c-a}{b-a}\in\mathbb R$ ; $a,b,c,d$ sont alignés ou cocycliques $\iff$ le birapport $\frac{c-a}{c-b}\cdot\frac{d-b}{d-a}\in\mathbb R$. Le triangle $(a,b,c)$ est équilatéral direct $\iff a+jb+j^2c=0$, où $j=e^{2i\pi/3}$.
+
+> **En clair.** Les complexes codent à la fois les longueurs (module) et les angles (argument) : une condition d'angle devient « un quotient est réel », une rotation devient une multiplication.
+
+> **Proposition (coniques).** Pour $F$ un point, $D$ une droite ne contenant pas $F$ et $e>0$, $\{M:MF=e\,d(M,D)\}$ est une ellipse ($e<1$), une parabole ($e=1$) ou une hyperbole ($e>1$). Une courbe d'équation $q(x,y)+\ell(x,y)+c=0$ ($q$ quadratique non nulle) est, hors cas dégénérés, une ellipse, une parabole ou une hyperbole selon que la signature de $q$ est $(2,0)$ ou $(0,2)$, de rang $1$, ou $(1,1)$.
+
+> **Méthode.** Un problème de géométrie se traite souvent par un repère adapté, par les complexes, ou par un groupe d'isométries bien choisi (leçon 183, « Utilisation des groupes en géométrie »).
 
 @demo Un triangle est équilatéral direct ssi $a+jb+j^2c=0$
 @enonce
@@ -711,3 +878,22 @@ Par le signe de $ac-b^2$ (signature de la partie quadratique) : ellipse, hyperbo
 @lb dev:Théorème de Carathéodory
 @lb dev:Etude du groupe O(p, s)
 @lb dev:Méthode de Gradient à pas optimal
+
+@lire bib mathsup/cours/complexes.html | Nombres complexes et trigonométrie
+@lire hindry 38 | 4.2-4.3 Nombres complexes et géométrie
+@lire hindry 96 | Chapitre 11 : géométrie dans le plan et l’espace
+@lire pierron 53 | Chapitres 7-8 : complexes, géométrie plane
+@lire pierron 225 | Chapitres 22-23 : géométrie affine et euclidienne
+@exo pierron 56 | Résoudre e^z = a(1+i)
+@exo pierron 60 | Résoudre (z+1)ⁿ = (z−1)ⁿ
+@exo pierron 64 | Repère du plan et changement de coordonnées
+@exo pierron 76 | Bissectrices de deux droites
+@exo pierron 108 | Intersection de deux sphères
+@bib algebre/complexe-geometrie
+@bib algebre/complexe-equations | Racines
+@bib geo/geoplan
+@bib geo/geospace
+@bib geo/barycentres
+@bib geo/geoaffine
+@bib geo/transformations
+

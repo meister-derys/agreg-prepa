@@ -1,17 +1,17 @@
 'use strict';
-/* Agrégation 2029 : parcours, cours, démonstrations, questions de cours, exercices des sources, vidéos.
+/* Agrégation 2028 : parcours, cours, démonstrations, questions de cours, exercices des sources, vidéos.
    Toute la progression reste sur l'appareil (localStorage) ; Réglages permet de l'exporter et de l'importer. */
 const D = window.DONNEES, CH = D.chapitres, B = D.biblio;
 const SC = CH.flatMap(c => c.sous.map(s => Object.assign(s, { ch: c })));
 const PHASES = ['Fondations : démontrer, ensembles, réels', 'Bases de licence consolidées', 'Le niveau agrégation', 'Préparer le concours'];
-const ECRITS = new Date('2029-03-01T08:00:00');   // date approximative : vérifier le calendrier officiel en 2028
+const ECRITS = new Date('2028-03-01T08:00:00');   // date approximative : vérifier le calendrier officiel à l'automne 2027
 const JOURS = [1, 3, 7, 15, 30, 60, 120];          // révisions espacées (en jours) selon la boîte
 const JOUR = 864e5;
 
 /* ---------- état ---------- */
 const CLE = 'agreg.v1';
 let E = (() => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } })();
-E.cfg = Object.assign({ h: 2, debut: '2027-01-02' }, E.cfg); E.vu = E.vu || {}; E.rev = E.rev || {}; E.ex = E.ex || {}; E.txt = E.txt || {}; E.vid = E.vid || {};
+E.cfg = Object.assign({ h: 6.5, debut: '2027-01-02' }, E.cfg); E.vu = E.vu || {}; E.rev = E.rev || {}; E.ex = E.ex || {}; E.txt = E.txt || {}; E.vid = E.vid || {};
 const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) {} majBadge(); };
 
 /* ---------- sources PDF : en ligne, les copies des auteurs ; sur le Mac, les fichiers du dossier pdf/ ---------- */
@@ -20,9 +20,18 @@ const PDF = {
   best: { nom: 'Petit bestiaire (P. Lassère)', loc: 'pdf/bestiaire.pdf', web: 'https://www.math.univ-toulouse.fr/~lassere/pdf/bestiaire.pdf' },
   megy: { nom: 'Questions d’oral (D. Mégy)', loc: 'pdf/megy-questions.pdf', web: 'https://dmegy.perso.math.cnrs.fr/agreg/questions/questionsParDomaine.pdf' },
   lb: { nom: 'Préparation à l’agrégation (P. Le Barbenchon)', loc: 'pdf/Agregation.pdf', web: 'https://perso.eleves.ens-rennes.fr/people/pierre.le-barbenchon/Agregation.pdf' },
-  comp: { nom: 'Compilation de questions pour l’agrégation', loc: 'pdf/agreg-Compilation.pdf', web: null }
+  comp: { nom: 'Compilation de questions pour l’agrégation', loc: 'pdf/agreg-Compilation.pdf', web: null },
+  hindry: { nom: 'Cours de L1 (M. Hindry)', loc: 'pdf/hindry-L1.pdf', web: 'https://webusers.imj-prg.fr/~marc.hindry/Cours-L1.pdf' },
+  pierron: { nom: 'Mathématiques MPSI (T. Pierron)', loc: 'pdf/pierron-mpsi.pdf', web: 'https://perso.ens-rennes.fr/theo.pierron/cours/maths_mpsi.pdf' },
+  bib: { nom: 'Bibmath' }
 };
-const lien = (src, p) => { const f = PDF[src], u = LOCAL ? f.loc : f.web; return u ? u + '#page=' + p : null; };
+/* Bibmath : le texte complet (donnees/bibmath-local.js) n'existe que sur le Mac ; pas de lien vers le site d'origine */
+const BM = window.BIBMATH || null;
+const lien = (src, p) => { if (src === 'bib') return null; const f = PDF[src], u = LOCAL ? f.loc : f.web; return u ? u + '#page=' + p : null; };
+function texteBib(x) {   // énoncé, indication et corrigé repliables
+  const d = BM && BM.exos[x.p]; if (!d) return '';
+  return `<div class="bm cours">${d.e ? `<details open><summary>Énoncé</summary>${d.e}</details>` : ''}${d.i ? `<details><summary>Indication</summary>${d.i}</details>` : ''}${d.c ? `<details><summary>Corrigé</summary>${d.c}</details>` : ''}</div>`;
+}
 
 /* ---------- outils ---------- */
 const $ = s => document.querySelector(s);
@@ -32,12 +41,20 @@ function md(t) {   // markdown + LaTeX : les formules sont mises de côté pour 
   const m = [];
   t = t.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, x => { m.push(x); return '\u0000' + (m.length - 1) + '\u0000'; });
   let h = window.marked ? marked.parse(t) : '<p>' + esc(t) + '</p>';
-  h = h.replace(/<blockquote>\s*<p><strong>(Définition|Théorème|Proposition|Lemme|Corollaire|Méthode|Attention|Exemple|Remarque)/g, (x, k) => '<blockquote class="' + (k === 'Définition' ? 'def' : '') + '"><p><strong>' + k);
+  h = h.replace(/<blockquote>\s*<p><strong>(Définition|Théorème|Proposition|Lemme|Corollaire|Méthode|Attention|Exemple|Remarque|En clair)/g, (x, k) => '<blockquote class="' + (k === 'Définition' ? 'def' : k === 'En clair' ? 'clair' : '') + '"><p><strong>' + k);
   return h.replace(/\u0000(\d+)\u0000/g, (x, i) => esc(m[i]));
 }
 function maths(el) {
-  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\[', right: '\\]', display: true }, { left: '$', right: '$', display: false }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, macros: MACROS });
 }
+const MACROS = {   // macros propres aux textes de Bibmath
+  '\\veps': '\\varepsilon', '\\mtr': '\\mathbb R', '\\mtn': '\\mathbb N', '\\mtz': '\\mathbb Z', '\\mtq': '\\mathbb Q', '\\mtc': '\\mathbb C', '\\mtk': '\\mathbb K',
+  '\\mcd': '\\mathcal D', '\\mcl': '\\mathcal L', '\\mcs': '\\mathcal S', '\\mcc': '\\mathcal C', '\\mcm': '\\mathcal M', '\\mcp': '\\mathcal P',
+  '\\mnr': '\\mathcal M_n(\\mathbb R)', '\\mcmnr': '\\mathcal M_n(\\mathbb R)', '\\glnk': 'GL_n(\\mathbb K)', '\\dis': '\\displaystyle',
+  '\\vect': '\\operatorname{vect}', '\\comat': '\\operatorname{com}', '\\card': '\\operatorname{card}', '\\supp': '\\operatorname{supp}', '\\diam': '\\operatorname{diam}',
+  '\\Fr': '\\operatorname{Fr}', '\\rang': '\\operatorname{rg}', '\\imv': '\\operatorname{Im}', '\\ket': '\\ker', '\\sh': '\\operatorname{sh}', '\\ch': '\\operatorname{ch}',
+  '\\pss': '\\langle #1,#2\\rangle', '\\reflectbox': '#1', '\\pause': ''
+};
 const cleQ = (s, i) => 'q:' + s.id + ':' + i, cleD = (s, i) => 'd:' + s.id + ':' + i;
 const cleEx = x => x.src + ':' + x.p + ':' + x.t;
 const auj = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -61,7 +78,7 @@ const pcChap = c => { const t = c.sous.reduce((a, s) => a + s.heures, 0), f = c.
 const hTot = () => SC.reduce((a, s) => a + s.heures, 0), hFait = () => SC.reduce((a, s) => a + (E.vu[s.id] ? s.heures : 0), 0);
 const dateFr = t => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 function planning() {   // date prévue de fin de chaque chapitre au rythme choisi
-  const d0 = new Date(E.cfg.debut).getTime(), h = Math.max(0.5, +E.cfg.h || 2); let cum = 0; const r = {};
+  const d0 = new Date(E.cfg.debut).getTime(), h = Math.max(0.5, +E.cfg.h || 6.5); let cum = 0; const r = {};
   CH.forEach(c => { cum += c.sous.reduce((a, s) => a + s.heures, 0); r[c.id] = d0 + Math.ceil(cum / h) * 7 * JOUR; });
   return r;
 }
@@ -73,10 +90,10 @@ V.accueil = () => {
   const ht = hTot(), hf = hFait(), sem = Math.max(0, (Date.now() - new Date(E.cfg.debut)) / (7 * JOUR)), attendu = Math.min(ht, sem * E.cfg.h);
   const ecart = hf - attendu, semDispo = Math.max(0, (ECRITS - Math.max(Date.now(), new Date(E.cfg.debut))) / (7 * JOUR));
   const aRefaire = Object.entries(E.ex).filter(([k, v]) => v.st === 'refaire').length;
-  return `<p class="sur">Agrégation externe · option A · session 2029</p>
+  return `<p class="sur">Agrégation externe · option A · session 2028</p>
   <h1>Cette <em>semaine</em></h1>
   <div class="grille">
-    <div class="carte"><div class="stat">${j}<small>jours avant les écrits (début mars 2029, à confirmer)</small></div></div>
+    <div class="carte"><div class="stat">${j}<small>jours avant les écrits (début mars 2028, à confirmer)</small></div></div>
     <div class="carte"><div class="stat">${Math.round(100 * hf / ht)} %<small>du parcours (${Math.round(hf)} h sur ${Math.round(ht)} h)</small></div><div class="barre"><i style="width:${100 * hf / ht}%"></i></div></div>
     <div class="carte"><div class="stat">${du.length}<small>cartes à réviser aujourd’hui</small></div>${du.length ? '<a class="btn petit" href="#/revisions">Réviser</a>' : ''}</div>
   </div>
@@ -123,10 +140,12 @@ V.s = (id, tab) => {
   const T = { cours: 'Cours', demos: 'Démonstrations', qs: 'Questions de cours', exos: 'Exercices', videos: 'Vidéos' };
   const n = { cours: '', demos: s.demos.length, qs: s.qs.length, exos: s.exos.length, videos: s.videos.length };
   let corps = '';
-  if (tab === 'cours') corps = (s.intuition ? `<div class="intuition"><p class="sur">L’intuition à avoir</p>${md(s.intuition)}</div>` : '') + `<div class="cours">${md(s.cours) || '<p class="vide">Cours à venir.</p>'}</div>`;
+  if (tab === 'cours') corps = (s.intuition ? `<div class="intuition"><p class="sur">L’intuition à avoir</p>${md(s.intuition)}</div>` : '') + `<div class="cours">${md(s.cours) || '<p class="vide">Cours à venir.</p>'}</div>`
+    + s.lect.filter(l => l.src === 'bib' && BM && BM.cours[l.p]).map(l => `<details class="carte resume"><summary>Résumé de cours : ${esc(l.t)}</summary><div class="cours">${BM.cours[l.p].replace(/<h1>.*?<\/h1>/, '')}</div></details>`).join('')
+    + (s.lect.some(l => l.src !== 'bib') ? `<div class="carte"><h3>À lire dans les polys</h3>${s.lect.filter(l => l.src !== 'bib').map(l => `<div class="aide"><a target="_blank" rel="noopener" href="${lien(l.src, l.p)}">${esc(l.t)}</a> · ${esc(PDF[l.src].nom)}, p. ${l.p}</div>`).join('')}</div>` : '');
   if (tab === 'demos') corps = s.demos.length ? `<p class="aide">Lisez l’énoncé, cherchez sur papier (au moins 10 minutes), écrivez votre idée ci-dessous, puis dévoilez les étapes une à une. Notez-vous honnêtement : la démonstration reviendra en révision.</p>` + s.demos.map((d, k) => demo(s, d, k)).join('') : '<p class="vide">Pas de démonstration pour ce sous-chapitre.</p>';
   if (tab === 'qs') corps = s.qs.length ? `<p class="aide">Répondez de tête (à voix haute, comme à l’oral), puis vérifiez. Les questions reviennent ensuite dans « Révisions ».</p>` + s.qs.map((q, k) => question(s, q, k)).join('') : '<p class="vide">Pas de question.</p>';
-  if (tab === 'exos') corps = s.exos.length ? `<p class="aide">Exercices tirés des sources ; le lien ouvre le PDF à la bonne page${LOCAL ? '' : ' (copie publiée par l’auteur)'}. Cherchez avant de lire le corrigé.</p>` + exos(s.exos) : '<p class="vide">Les sources n’ont pas d’exercice à ce niveau : les démonstrations et les questions de cours servent d’entraînement.</p>';
+  if (tab === 'exos') corps = s.exos.length ? `<p class="aide">Exercices tirés des sources ; le lien ouvre le PDF à la bonne page${LOCAL ? '' : ' (copie publiée par l’auteur)'}. Les exercices Bibmath s’affichent ici même, corrigé replié${BM ? '' : ' (sur le Mac uniquement)'}. Cherchez avant de lire le corrigé.</p>` + exos(s.exos) : '<p class="vide">Les sources n’ont pas d’exercice à ce niveau : les démonstrations et les questions de cours servent d’entraînement.</p>';
   if (tab === 'videos') corps = s.videos.length ? videos(s.videos) : '<p class="vide">Pas de vidéo.</p>';
   return `<p class="fil"><a href="#/parcours">Parcours</a> · <a href="#/c/${s.ch.id}">${s.ch.id} ${esc(s.ch.titre)}</a></p>
   <p class="sur">${s.id} · environ ${s.heures} h</p><h1>${esc(s.titre)}</h1>
@@ -166,10 +185,13 @@ function question(s, q, k) {
 function exos(list) {
   return list.map(x => {
     const k = cleEx(x), st = (E.ex[k] || {}).st || '', u = lien(x.src, x.p);
-    const niv = x.niv ? ` · niveau ${x.niv}` : '', id = x.id ? ` · ID ${x.id}` : '';
-    return `<div class="exo"><div><b>${esc(x.t)}</b><div class="src">${esc(PDF[x.src].nom)}${x.s ? ' · ' + esc(x.s) : ''}${niv}${id} · page ${x.p}</div></div>
-      <div class="rang" style="margin:0">${u ? `<a class="btn petit" target="_blank" rel="noopener" href="${u}">Ouvrir</a>` : '<span class="aide">sur le Mac uniquement</span>'}
+    const niv = x.niv ? ` · niveau ${x.niv}` : x.d ? ` · difficulté ${String(x.d).replace('.', ',')}/5` : '', id = x.id ? ` · ID ${x.id}` : '';
+    const ou = x.src === 'bib' ? ' · exercice ' + String(x.p).split('#')[1] : ' · page ' + x.p;
+    const bm = x.src === 'bib' && BM && BM.exos[x.p];
+    return `<div class="exo"><div><b>${esc(x.t)}</b><div class="src">${esc(PDF[x.src].nom)}${x.s ? ' · ' + esc(x.s) : ''}${niv}${id}${ou}</div></div>
+      <div class="rang" style="margin:0">${u ? `<a class="btn petit" target="_blank" rel="noopener" href="${u}">Ouvrir</a>` : bm ? '' : '<span class="aide">sur le Mac uniquement</span>'}
       <select data-ex="${esc(k)}">${[['', 'à faire'], ['cherche', 'cherché'], ['reussi', 'réussi'], ['refaire', 'à refaire']].map(([v, l]) => `<option value="${v}"${v === st ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      ${bm ? texteBib(x) : ''}
       ${(E.ex[k] || {}).n || st ? `<div class="note"><textarea data-exn="${esc(k)}" style="min-height:50px" placeholder="Note">${esc((E.ex[k] || {}).n || '')}</textarea></div>` : ''}</div>`;
   }).join('');
 }
@@ -186,7 +208,7 @@ V.revisions = () => {
     ${x.k === 'q' ? question(x.s, x.s.qs[x.i], x.i) : demo(x.s, x.s.demos[x.i], x.i)}
     <p class="aide" style="text-align:center"><a href="#/s/${x.s.id}/cours">Revoir le cours de ${x.s.id}</a></p>`;
 };
-V.biblio = sec => {
+V.biblio = (sec, fiche) => {
   if (sec === 'best') {
     const g = {}; B.best.forEach(e => (g[e.s] = g[e.s] || []).push(e));
     return `<p class="fil"><a href="#/biblio">Bibliothèque</a></p><h1>Le bestiaire de Lassère</h1><p class="lead">${B.best.length} exercices corrigés, classés comme dans le livre. Ils sont aussi rangés dans les chapitres du parcours.</p>
@@ -197,6 +219,18 @@ V.biblio = sec => {
     <h2>Plans de leçons</h2><div class="carte">${exos(B.lb.lecons.map(e => ({ src: 'lb', t: e.n + ' : ' + e.t, p: e.p })))}</div>
     <h2>Développements</h2><div class="carte">${exos(B.lb.devs.map(e => ({ src: 'lb', t: e.t, p: e.p })))}</div>
     <h2>Annexes</h2><div class="carte">${exos(B.lb.annexes.map(e => ({ src: 'lb', t: e.t, p: e.p })))}</div>`;
+  if (sec === 'bib' && fiche) {
+    const c = decodeURIComponent(fiche), f = B.bib.find(x => x.c === c); if (!f) return V.introuvable();
+    const l = f.e.map(([n, t, d, pa]) => ({ src: 'bib', p: c + '#' + n, t: t || 'Exercice ' + n, d, s: pa }));
+    return `<p class="fil"><a href="#/biblio">Bibliothèque</a> · <a href="#/biblio/bib">Bibmath</a></p><h1>${esc(f.t)}</h1><p class="lead">${esc(f.th)} · ${f.n} exercices${BM ? '' : ' · énoncés et corrigés sur le Mac uniquement'}</p>
+      <div class="carte">${exos(l)}</div>`;
+  }
+  if (sec === 'bib') {
+    const g = {}; B.bib.forEach(f => { const k = f.th + ' · ' + f.g; (g[k] = g[k] || []).push(f); });
+    return `<p class="fil"><a href="#/biblio">Bibliothèque</a></p><h1>Bibmath</h1><p class="lead">${B.bib.length} fiches, ${B.bib.reduce((a, f) => a + f.n, 0)} exercices corrigés. Les exercices utiles sont aussi rangés dans les sous-chapitres du parcours.</p>
+      <input type="search" id="filtre" placeholder="Chercher une fiche…" style="width:100%;margin:8px 0 16px">
+      ${Object.entries(g).map(([k, l]) => `<h2>${esc(k)}</h2><div class="carte filtrable">${l.map(f => `<div class="exo"><div><b>${esc(f.t)}</b><div class="src">${f.n} exercices</div></div><a class="btn petit" href="#/biblio/bib/${encodeURIComponent(f.c)}">Ouvrir</a></div>`).join('')}</div>`).join('')}`;
+  }
   if (sec === 'videos') {
     const g = {}; SC.forEach(s => s.videos.forEach(v => (g[v.c] = g[v.c] || new Map()).set(v.id, v))); CH.forEach(c => c.videos.forEach(v => (g[v.c] = g[v.c] || new Map()).set(v.id, v)));
     return `<p class="fil"><a href="#/biblio">Bibliothèque</a></p><h1>Toutes les vidéos du parcours</h1>${Object.entries(g).map(([c, m]) => `<h2>${esc(c)} <small class="aide">${m.size}</small></h2>${videos([...m.values()])}`).join('')}`;
@@ -210,6 +244,9 @@ V.biblio = sec => {
       ${Object.entries(B.megy.doms).map(([d, n]) => `<div class="aide"><a target="_blank" rel="noopener" href="${lien('megy', B.megy.p[d])}">${d}. ${esc(n)}</a> (${B.megy.n[d]})</div>`).join('')}</div>
     <div class="carte"><h3>Compilation de questions</h3><p class="aide">Document de 2011, ${Object.keys(B.comp).length} énoncés avec indications et solutions. Auteur inconnu : il reste sur le Mac.</p>
       ${LOCAL ? `<a class="btn petit" target="_blank" href="${PDF.comp.loc}">Ouvrir</a>` : ''}</div>
+    <a class="carte" href="#/biblio/bib" style="text-decoration:none;color:inherit"><h3>Bibmath</h3><p class="aide">${B.bib.length} fiches d’exercices corrigés, du lycée à l’agrégation, avec difficulté notée sur 5. ${BM ? 'Énoncés et corrigés intégrés.' : 'Énoncés et corrigés sur le Mac uniquement.'}</p></a>
+    <div class="carte"><h3>Les polys de cours</h3><p class="aide">Marc Hindry, cours de L1 (Paris 7, 208 p.) ; Théo Pierron, cours de MPSI (ENS Rennes, 461 p.). Ils servent de lecture pour les phases 0 et 1.</p>
+      <a class="btn petit" target="_blank" rel="noopener" href="${lien('hindry', 1)}">Hindry</a> <a class="btn petit" target="_blank" rel="noopener" href="${lien('pierron', 1)}">Pierron</a></div>
     <a class="carte" href="#/biblio/videos" style="text-decoration:none;color:inherit"><h3>Vidéos</h3><p class="aide">Toutes les vidéos choisies pour le parcours, par chaîne.</p></a>
   </div>`;
 };
@@ -256,7 +293,7 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.txt) { E.txt[t.dataset.txt] = t.value; sauve(); }
   if (t.dataset.exn) { (E.ex[t.dataset.exn] = E.ex[t.dataset.exn] || {}).n = t.value; sauve(); }
-  if (t.id === 'cfgh') { E.cfg.h = +t.value || 2; sauve(); }
+  if (t.id === 'cfgh') { E.cfg.h = +t.value || 6.5; sauve(); }
   if (t.id === 'filtre') { const f = t.value.toLowerCase(); document.querySelectorAll('.filtrable .exo').forEach(x => x.hidden = f && !x.textContent.toLowerCase().includes(f)); }
 });
 document.addEventListener('change', e => {

@@ -1,2 +1,4 @@
 pdf/
 .DS_Store
+src/sources/bibfull.json
+donnees/bibmath-local.js

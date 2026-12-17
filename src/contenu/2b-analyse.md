@@ -4,17 +4,22 @@ Le langage commun de toute l'analyse de l'agrégation (leçons 203, 204, 205, 20
 
 @sous B4.1 | Espaces métriques : ouverts, fermés, suites | heures=3
 @cours
-Une **distance** sur $X$ : $d(x,y)=0\iff x=y$, symétrie, inégalité triangulaire. Une **norme** sur un espace vectoriel donne la distance $d(x,y)=\|x-y\|$.
+> **Définition (distance, norme).** Une **distance** sur un ensemble $X$ est une application $d:X^2\to\mathbb R_+$ telle que, pour tous $x,y,z\in X$ : $d(x,y)=0\iff x=y$ ; $d(x,y)=d(y,x)$ ; $d(x,z)\le d(x,y)+d(y,z)$. Une **norme** sur un $\mathbb K$-espace vectoriel $E$ est une application $N:E\to\mathbb R_+$ telle que $N(x)=0\iff x=0$, $N(\lambda x)=|\lambda|N(x)$, $N(x+y)\le N(x)+N(y)$ ; elle définit la distance $d(x,y)=N(x-y)$.
 
-> **Définitions.** $U$ est **ouvert** si pour tout $x\in U$, une boule $B(x,r)$, $r>0$, est incluse dans $U$. $F$ est **fermé** si son complémentaire est ouvert. **Adhérence** $\bar A$ : plus petit fermé contenant $A$. **Intérieur** $\mathring A$ : plus grand ouvert contenu dans $A$. $A$ est **dense** si $\bar A=X$.
+> **Définition (topologie).** Soit $(X,d)$ métrique, $B(x,r)=\{y:d(x,y)<r\}$.
+> - $U\subset X$ est **ouvert** si $\forall x\in U,\ \exists r>0,\ B(x,r)\subset U$ ; $F$ est **fermé** si $X\setminus F$ est ouvert.
+> - L'**intérieur** $\mathring A$ est la réunion des ouverts contenus dans $A$ ; l'**adhérence** $\bar A$ est l'intersection des fermés contenant $A$.
+> - $A$ est **dense** dans $X$ si $\bar A=X$.
 
-> **Caractérisations séquentielles.** $x\in\bar A$ ssi $x$ est limite d'une suite de $A$. $F$ est fermé ssi toute suite de $F$ qui converge a sa limite dans $F$.
+> **En clair.** Un ouvert est un ensemble où chaque point a « de la marge » : on peut bouger un peu sans sortir. L'adhérence ajoute les points qu'on peut approcher d'aussi près qu'on veut depuis $A$.
 
-Une réunion quelconque d'ouverts est ouverte, une intersection **finie** d'ouverts est ouverte (et le contraire pour les fermés).
+> **Proposition.** Toute réunion d'ouverts est ouverte ; toute intersection **finie** d'ouverts est ouverte. Dualement, toute intersection de fermés est fermée, toute réunion finie de fermés est fermée. ($\bigcap_{n\ge1}\left]-\frac1n,\frac1n\right[=\{0\}$ n'est pas ouvert.)
 
-> **Continuité.** $f:X\to Y$ est continue ssi l'image réciproque de tout ouvert est un ouvert, ssi l'image réciproque de tout fermé est un fermé, ssi $x_n\to x\Rightarrow f(x_n)\to f(x)$.
+> **Théorème (caractérisations séquentielles).** Pour $A\subset X$ et $x\in X$ : $x\in\bar A\iff\exists(a_n)\in A^{\mathbb N},\ a_n\to x$. Et $F$ est fermé $\iff$ pour toute suite $(x_n)\in F^{\mathbb N}$ convergente dans $X$, $\lim x_n\in F$.
 
-Méthode très utilisée : $\{x\mid f(x)\le0\}$ est fermé et $\{x\mid f(x)<0\}$ ouvert si $f$ est continue. Ainsi $GL_n(\mathbb R)=\det^{-1}(\mathbb R^*)$ est ouvert, $O_n(\mathbb R)$ est fermé.
+> **Théorème (continuité).** Pour $f:(X,d)\to(Y,d')$, les assertions suivantes sont équivalentes : (i) $f$ est continue en tout point ($\forall x,\forall\varepsilon>0,\exists\eta>0,\forall y,\ d(x,y)<\eta\Rightarrow d'(f(x),f(y))<\varepsilon$) ; (ii) pour tout ouvert $V$ de $Y$, $f^{-1}(V)$ est ouvert ; (iii) pour tout fermé $G$ de $Y$, $f^{-1}(G)$ est fermé ; (iv) $\forall(x_n),\ x_n\to x\Rightarrow f(x_n)\to f(x)$.
+
+> **En clair.** L'image réciproque d'un ouvert par une fonction continue est ouverte : c'est l'outil le plus rapide pour prouver qu'un ensemble est ouvert ou fermé. $\{x:f(x)<0\}$ est ouvert et $\{x:f(x)\le0\}$ fermé si $f$ est continue. Ainsi $GL_n(\mathbb R)=\det^{-1}(\mathbb R^*)$ est ouvert et $O_n(\mathbb R)=\{A:{}^t\!AA=I_n\}$ est fermé.
 
 @demo Caractérisation séquentielle des fermés
 @enonce
@@ -54,19 +59,28 @@ Dans un espace normé oui, pas dans un espace métrique quelconque (distance dis
 @video h_5zSlvIcvE
 @video B5gqNB8H5Ag
 
+@bib analyse/topologie/em
+@bib analyse/topologie/topoevn
+
+@lire bib mathspe/cours/topoevn.html | Topologie des espaces vectoriels normés
+
 @sous B4.2 | Compacité | heures=3.5
 @cours
-> **Définition (Borel-Lebesgue).** $K$ est **compact** si de tout recouvrement de $K$ par des ouverts, on peut extraire un sous-recouvrement fini. Dans un espace **métrique**, c'est équivalent à (**Bolzano-Weierstrass**) : toute suite de $K$ a une sous-suite convergente dans $K$.
+> **Définition (Borel-Lebesgue).** Une partie $K$ d'un espace métrique est **compacte** si de tout recouvrement de $K$ par des ouverts on peut extraire un sous-recouvrement fini : $K\subset\bigcup_{i\in I}U_i\Rightarrow\exists J\subset I$ fini, $K\subset\bigcup_{i\in J}U_i$.
 
-Propriétés : compact $\Rightarrow$ fermé et borné ; un fermé dans un compact est compact ; un produit fini de compacts est compact.
+> **Théorème (Bolzano-Weierstrass).** Dans un espace **métrique**, $K$ est compact $\iff$ toute suite de $K$ admet une sous-suite convergeant dans $K$.
 
-> **Théorème.** Dans $\mathbb R^n$ (et dans tout espace normé de dimension finie), les compacts sont les fermés bornés.
+> **En clair.** Compact = « on ne peut pas s'échapper » : ni vers l'infini, ni vers un trou du bord. Toute suite finit par s'accumuler quelque part **dans** $K$. C'est la notion qui remplace « fini » quand on veut qu'un sup soit atteint.
 
-> **Théorème.** L'image d'un compact par une application continue est compacte. Une fonction continue sur un compact à valeurs réelles est bornée et atteint ses bornes ; elle y est uniformément continue (**Heine**).
+> **Proposition.** Une partie compacte est fermée et bornée. Un fermé contenu dans un compact est compact. Un produit fini de compacts est compact.
 
-Exemples : $O_n(\mathbb R)$ est compact (fermé, borné : colonnes unitaires). La boule unité fermée d'un espace normé est compacte **ssi** il est de dimension finie (**Riesz**).
+> **Théorème.** Dans un espace vectoriel normé de **dimension finie**, les compacts sont exactement les fermés bornés.
 
-Applications : existence d'extremums, équivalence des normes en dimension finie, distance à un fermé atteinte en dimension finie, théorème de Dini.
+> **Théorème (image continue).** Si $f:X\to Y$ est continue et $K\subset X$ est compact, $f(K)$ est compact. Si $f:K\to\mathbb R$ est continue et $K$ compact non vide : $\exists(a,b)\in K^2,\ \forall x\in K,\ f(a)\le f(x)\le f(b)$. De plus (Heine), $f$ continue sur $K$ compact est uniformément continue.
+
+> **Théorème (Riesz).** La boule unité fermée d'un espace vectoriel normé est compacte $\iff$ l'espace est de dimension finie.
+
+> **En clair.** En dimension infinie, « fermé borné » ne suffit plus : dans $\ell^2$, la suite des vecteurs de base $(e_n)$ reste dans la boule unité mais vérifie $\|e_n-e_m\|=\sqrt2$, elle n'a aucune sous-suite convergente. Exemples de compacts : $O_n(\mathbb R)$ (fermé et borné : colonnes unitaires).
 
 @demo Image continue d'un compact
 @enonce
@@ -100,15 +114,24 @@ Oui : fermé (image réciproque de $I_n$ par $A\mapsto{}^tAA$) et borné.
 @lb lecon:203
 @lb annexe:Compacité en dimension finie
 
+@bib analyse/topologie/compacite
+@bib analyse/topologie/compacite_em
+
+@lire bib mathspe/cours/complementstopo.html | Compléments de topologie : compacité, connexité
+
 @sous B4.3 | Connexité | heures=2
 @cours
-> **Définition.** $X$ est **connexe** s'il n'est pas réunion de deux ouverts disjoints non vides ; de façon équivalente, toute fonction continue $X\to\{0,1\}$ est constante. Il est **connexe par arcs** si deux points sont toujours reliés par un chemin continu.
+> **Définition.** Un espace métrique $X$ est **connexe** si les seules parties à la fois ouvertes et fermées sont $\varnothing$ et $X$ ; de façon équivalente, toute application continue $X\to\{0,1\}$ est constante. $X$ est **connexe par arcs** si $\forall(x,y)\in X^2,\ \exists\gamma:[0,1]\to X$ continue, $\gamma(0)=x$, $\gamma(1)=y$.
 
-Connexe par arcs $\Rightarrow$ connexe (réciproque fausse en général, vraie pour les ouverts d'un espace normé). Les connexes de $\mathbb R$ sont les **intervalles**. L'image continue d'un connexe est connexe : c'est le TVI généralisé.
+> **En clair.** Connexe : « d'un seul tenant », on ne peut pas le couper en deux morceaux séparés. Connexe par arcs : on peut aller de tout point à tout autre sans lever le crayon.
 
-Exemples : $GL_n(\mathbb C)$ est connexe par arcs ; $GL_n(\mathbb R)$ a deux composantes connexes ($\det>0$, $\det<0$) ; $SO_n(\mathbb R)$ est connexe ; $\mathbb R^2\setminus\{0\}$ est connexe mais $\mathbb R\setminus\{0\}$ ne l'est pas, donc $\mathbb R$ et $\mathbb R^2$ ne sont pas homéomorphes.
+> **Théorème.** (i) Connexe par arcs $\Rightarrow$ connexe ; la réciproque est vraie pour un ouvert d'un espace vectoriel normé. (ii) Les parties connexes de $\mathbb R$ sont exactement les intervalles. (iii) Si $f:X\to Y$ est continue et $X$ connexe, $f(X)$ est connexe.
 
-**Fonctions localement constantes** : sur un connexe, une fonction localement constante est constante ; sur un ouvert connexe, $df=0\Rightarrow f$ constante.
+> **En clair.** (ii) + (iii), c'est le théorème des valeurs intermédiaires dans sa forme la plus générale : l'image continue d'un connexe dans $\mathbb R$ est un intervalle.
+
+> **Exemples.** $GL_n(\mathbb C)$ est connexe par arcs ; $GL_n(\mathbb R)$ a deux composantes connexes, $\{\det>0\}$ et $\{\det<0\}$ ; $SO_n(\mathbb R)$ est connexe par arcs. $\mathbb R^2\setminus\{0\}$ est connexe, $\mathbb R\setminus\{0\}$ ne l'est pas : $\mathbb R$ et $\mathbb R^2$ ne sont donc pas homéomorphes.
+
+> **Proposition.** Sur un connexe, une fonction localement constante est constante. Si $U$ est un ouvert connexe d'un espace normé et $f:U\to F$ est différentiable avec $\forall x\in U,\ df(x)=0$, alors $f$ est constante.
 
 @demo Les connexes de $\mathbb R$ sont les intervalles
 @enonce
@@ -140,19 +163,28 @@ $\mathbb R$ privé d'un point n'est pas connexe, $\mathbb R^2$ privé d'un point
 @video BLNqsCeSLQY
 @video EfJz5K4hydA fonctions localement constantes (Øljen)
 
+@bib analyse/topologie/connexe
+
+@lire bib mathspe/cours/complementstopo.html | Compléments de topologie : compacité, connexité
+
 @sous B4.4 | Complétude, point fixe, Baire | heures=3
 @cours
-> **Définition.** Un espace métrique est **complet** si toute suite de Cauchy y converge. Un espace normé complet est un **espace de Banach**.
+> **Définition.** Une suite $(x_n)$ d'un espace métrique est **de Cauchy** si $\forall\varepsilon>0,\ \exists N,\ \forall p,q\ge N,\ d(x_p,x_q)\le\varepsilon$. L'espace est **complet** si toute suite de Cauchy converge. Un espace vectoriel normé complet est un **espace de Banach**.
 
-Exemples : $\mathbb R^n$, tout espace normé de dimension finie, $(C([a,b]),\|\cdot\|_\infty)$, $\ell^p$, $L^p$. Contre-exemple : $(C([0,1]),\|\cdot\|_1)$, $\mathbb Q$. Un fermé d'un complet est complet ; une partie complète est fermée.
+> **En clair.** Complet : « pas de trous ». Toute suite dont les termes se resserrent finit par converger vers un point **de l'espace**. $\mathbb Q$ n'est pas complet ; $\big(C([0,1]),\|\cdot\|_1\big)$ non plus (des fonctions continues peuvent approcher une fonction en escalier).
 
-> **Critère.** Un espace normé est complet ssi toute série absolument convergente y converge.
+> **Proposition.** Sont complets : $\mathbb R^n$, tout espace normé de dimension finie, $\big(C([a,b]),\|\cdot\|_\infty\big)$, $\ell^p$, $L^p$ ($1\le p\le\infty$). Une partie fermée d'un complet est complète ; une partie complète d'un espace métrique est fermée.
 
-> **Théorème du point fixe (Picard).** Si $X$ est complet et $f:X\to X$ est **contractante** ($d(f(x),f(y))\le k\,d(x,y)$, $k<1$), $f$ a un unique point fixe, limite de toute suite $x_{n+1}=f(x_n)$, avec $d(x_n,\ell)\le\frac{k^n}{1-k}d(x_0,x_1)$.
+> **Théorème.** Un espace vectoriel normé $E$ est complet $\iff$ toute série absolument convergente ($\sum\|u_n\|<\infty$) de $E$ converge.
 
-Applications : Cauchy-Lipschitz, inversion locale, méthodes itératives.
+> **Théorème (point fixe de Picard).** Soit $(X,d)$ complet non vide et $f:X\to X$ telle que $\exists k\in[0,1[,\ \forall(x,y)\in X^2,\ d(f(x),f(y))\le k\,d(x,y)$. Alors $f$ a un unique point fixe $\ell$, et pour tout $x_0\in X$, la suite $x_{n+1}=f(x_n)$ converge vers $\ell$ avec
+> $$\forall n\in\mathbb N,\quad d(x_n,\ell)\le\frac{k^n}{1-k}\,d(x_0,x_1).$$
 
-> **Théorème de Baire.** Dans un espace complet, une intersection dénombrable d'ouverts denses est dense. Conséquences : $\mathbb R$ n'est pas dénombrable ; un Banach de dimension infinie n'a pas de base dénombrable ; Banach-Steinhaus.
+> **En clair.** Une application qui rapproche les points d'un facteur fixe $k<1$ finit par tout concentrer en un seul point. C'est le moteur de Cauchy-Lipschitz, de l'inversion locale et de nombreuses méthodes numériques.
+
+> **Théorème (Baire).** Dans un espace métrique complet, toute intersection dénombrable d'ouverts denses est dense. De façon équivalente, une réunion dénombrable de fermés d'intérieur vide est d'intérieur vide.
+
+> **En clair.** Un espace complet ne peut pas être « petit » au sens de Baire. Conséquences : $\mathbb R$ n'est pas dénombrable ; un Banach de dimension infinie n'a pas de base algébrique dénombrable ; théorème de Banach-Steinhaus.
 
 @demo Théorème du point fixe de Picard
 @enonce
@@ -187,15 +219,25 @@ Toute série absolument convergente converge.
 @video oK6WxJRdtGI un evn non complet (Øljen)
 @lb dev:Banach–Steinhaus
 
+@bib analyse/topologie/complet | Espaces complets
+@bib analyse/topologie/complet | point fixe
+@bib analyse/topologie/complet | Propriétés topologiques
+
 @sous B4.5 | Normes, applications linéaires continues | heures=2.5
 @cours
-> **Équivalence des normes.** $N$ et $N'$ sont équivalentes s'il existe $a,b>0$ avec $aN\le N'\le bN$. **En dimension finie, toutes les normes sont équivalentes.** En dimension infinie c'est faux ($\|\cdot\|_1$ et $\|\cdot\|_\infty$ sur $C([0,1])$).
+> **Définition et théorème (équivalence des normes).** Deux normes $N,N'$ sur $E$ sont **équivalentes** si $\exists(a,b)\in(\mathbb R_+^*)^2,\ \forall x\in E,\ aN(x)\le N'(x)\le bN(x)$. Si $\dim E<+\infty$, toutes les normes sur $E$ sont équivalentes.
 
-> **Applications linéaires continues.** Pour $u$ linéaire entre espaces normés : continue $\iff$ continue en $0$ $\iff$ lipschitzienne $\iff\exists C,\ \|u(x)\|\le C\|x\|$. On pose $|||u|||=\sup_{\|x\|\le1}\|u(x)\|$ (norme subordonnée).
+> **En clair.** En dimension finie, la notion de convergence ne dépend pas de la norme choisie. En dimension infinie, c'est faux : sur $C([0,1])$, $f_n(x)=x^n$ vérifie $\|f_n\|_1=\frac1{n+1}\to0$ mais $\|f_n\|_\infty=1$.
 
-En dimension finie (au départ), toute application linéaire est continue. En dimension infinie, la dérivation $P\mapsto P'$ sur $\mathbb R[X]$ muni de $\|\cdot\|_\infty$ sur $[0,1]$ n'est pas continue ($\|X^n\|=1$, $\|nX^{n-1}\|=n$).
+> **Théorème (applications linéaires continues).** Soient $E,F$ normés et $u\in\mathcal L(E,F)$. Sont équivalents : (i) $u$ est continue ; (ii) $u$ est continue en $0$ ; (iii) $u$ est lipschitzienne ; (iv) $\exists C\ge0,\ \forall x\in E,\ \|u(x)\|\le C\|x\|$. On pose alors
+> $$|||u|||=\sup_{x\neq0}\frac{\|u(x)\|}{\|x\|}=\sup_{\|x\|\le1}\|u(x)\|,$$
+> norme sur l'espace $\mathcal L_c(E,F)$ des applications linéaires continues, vérifiant $|||v\circ u|||\le|||v|||\,|||u|||$.
 
-**Formes linéaires** : $\varphi$ est continue ssi $\ker\varphi$ est fermé. Un hyperplan est fermé ou dense.
+> **En clair.** Pour une application linéaire, être continue, c'est ne pas pouvoir agrandir les vecteurs plus que d'un facteur fixe. $|||u|||$ est ce facteur d'agrandissement maximal.
+
+> **Proposition.** Si $\dim E<+\infty$, toute application linéaire $E\to F$ est continue. En dimension infinie, c'est faux : sur $\mathbb R[X]$ normé par $\|P\|=\sup_{[0,1]}|P|$, la dérivation n'est pas continue ($\|X^n\|=1$, $\|nX^{n-1}\|=n$).
+
+> **Proposition.** Une forme linéaire $\varphi$ sur $E$ normé est continue $\iff\ker\varphi$ est fermé. Un hyperplan de $E$ est soit fermé, soit dense.
 
 @demo Toutes les normes sont équivalentes en dimension finie
 @enonce
@@ -246,25 +288,36 @@ Quand son noyau est fermé.
 @comp 10.5
 @comp 10.6
 
+@bib analyse/topologie/evn
+@bib analyse/topologie/evndimensionfinie | Espaces de dimension finie
+@bib analyse/topologie/evndimensionfinie | norme des applications
+@bib analyse/topologie/alcontinues
+
+@lire bib mathspe/cours/evn.html | Espaces vectoriels normés
+
 @chapitre B5 | Suites et séries de fonctions, séries entières, Fourier | phase=2 | heures=14
 @intro
 Les modes de convergence et les théorèmes d'interversion, puis deux familles de séries de fonctions centrales : les séries entières et les séries de Fourier (leçons 241, 243, 246).
 
 @sous B5.1 | Convergence simple, uniforme, interversions | heures=3.5
 @cours
-$f_n\to f$ **simplement** si $f_n(x)\to f(x)$ pour chaque $x$ ; **uniformément** si $\|f_n-f\|_\infty\to0$.
+Soient $X$ un ensemble, $(f_n)$ une suite de fonctions $X\to\mathbb K$ et $f:X\to\mathbb K$.
 
-> **Théorèmes d'interversion.**
-> - **Continuité** : une limite uniforme de fonctions continues est continue.
-> - **Intégration** : si $f_n\to f$ uniformément sur $[a,b]$, $\int_a^bf_n\to\int_a^bf$.
-> - **Dérivation** : si $(f_n')$ converge uniformément et $(f_n(x_0))$ converge, alors $(f_n)$ converge uniformément (sur un segment) vers $f$ dérivable avec $f'=\lim f_n'$.
-> - **Double limite** sous convergence uniforme.
+> **Définition.** $(f_n)$ converge **simplement** vers $f$ si $\forall x\in X,\ f_n(x)\xrightarrow[n\to+\infty]{}f(x)$, soit $\forall x,\ \forall\varepsilon>0,\ \exists N,\ \forall n\ge N,\ |f_n(x)-f(x)|\le\varepsilon$. Elle converge **uniformément** si $\|f_n-f\|_\infty=\sup_{x\in X}|f_n(x)-f(x)|\xrightarrow[n\to+\infty]{}0$, soit $\forall\varepsilon>0,\ \exists N,\ \forall n\ge N,\ \forall x\in X,\ |f_n(x)-f(x)|\le\varepsilon$.
 
-Pour les séries : la **convergence normale** ($\sum\|u_n\|_\infty<\infty$) implique la convergence uniforme. Critère : la convergence uniforme peut souvent s'étudier via le reste (séries alternées).
+> **En clair.** Toute la différence est dans la place de « $\forall x$ ». Simple : chaque point converge à son rythme ($N$ dépend de $x$). Uniforme : un même $N$ pour tous les points ; le graphe de $f_n$ finit dans un tube de largeur $\varepsilon$ autour de celui de $f$.
 
-> **Théorème de Dini.** Une suite **croissante** de fonctions continues sur un **compact** qui converge simplement vers une fonction **continue** converge uniformément.
+> **Théorème (interversions).** Soit $I$ un intervalle de $\mathbb R$.
+> - Continuité : si les $f_n$ sont continues sur $I$ et $f_n\to f$ uniformément sur $I$ (ou sur tout segment de $I$), alors $f$ est continue sur $I$.
+> - Intégration : si les $f_n$ sont continues sur $[a,b]$ et $f_n\to f$ uniformément sur $[a,b]$, alors $\int_a^bf_n\to\int_a^bf$.
+> - Dérivation : si les $f_n$ sont $C^1$ sur $I$, $(f_n(x_0))$ converge pour un $x_0\in I$, et $(f_n')$ converge uniformément sur tout segment de $I$ vers $g$, alors $(f_n)$ converge uniformément sur tout segment vers une fonction $f$ de classe $C^1$, et $f'=g$.
+> - Double limite : si $f_n\to f$ uniformément sur $X$ et $\forall n,\ f_n(x)\xrightarrow[x\to a]{}\ell_n$, alors $(\ell_n)$ converge et $f(x)\xrightarrow[x\to a]{}\lim\ell_n$.
 
-> **Attention.** $x^n$ sur $[0,1]$ converge simplement vers une fonction discontinue : la convergence n'est pas uniforme. Les contre-exemples classiques sont des « bosses » qui glissent ou se concentrent.
+> **Définition et proposition (séries de fonctions).** $\sum u_n$ converge **normalement** sur $X$ si $\sum\|u_n\|_\infty<+\infty$. La convergence normale implique la convergence uniforme (et absolue en chaque point).
+
+> **Théorème (Dini).** Si $K$ est compact, les $f_n:K\to\mathbb R$ continues, $(f_n)$ croissante ($\forall x,\ f_n(x)\le f_{n+1}(x)$) et convergeant simplement vers $f$ **continue**, alors la convergence est uniforme.
+
+> **Attention.** $f_n(x)=x^n$ sur $[0,1]$ converge simplement vers $\mathbf 1_{\{1\}}$, discontinue : la convergence n'est pas uniforme. Les contre-exemples classiques sont des bosses qui glissent ($\mathbf 1_{[n,n+1]}$) ou se concentrent ($n\mathbf 1_{[0,1/n]}$).
 
 @demo Une limite uniforme de fonctions continues est continue
 @enonce
@@ -304,17 +357,25 @@ Non : $\sqrt{x^2+1/n}\to|x|$ uniformément.
 @video UWb13-xTGpA quatre modes de convergence (Øljen)
 @video nuQA4RJAIeE développement : Dini
 
+@bib analyse/suitesseries/suitefonc | Convergence
+@bib analyse/suitesseries/suitefonc | théoriques
+@bib analyse/suitesseries/seriefonc
+@bib analyse/integration/permutationlimites | Permutation suites
+@bib analyse/integration/permutationlimites | Permutation séries
+
+@lire bib mathspe/cours/suiserfonc.html | Suites et séries de fonctions
+
 @sous B5.2 | Théorèmes d'approximation | heures=2
 @cours
-> **Théorème de Weierstrass.** Toute fonction continue sur un segment est limite uniforme de polynômes.
+> **Théorème (Weierstrass).** Soient $a<b$ et $f:[a,b]\to\mathbb K$ continue. Alors $\forall\varepsilon>0,\ \exists P\in\mathbb K[X],\ \forall x\in[a,b],\ |f(x)-P(x)|\le\varepsilon$.
 
-Preuves classiques : **polynômes de Bernstein** (preuve probabiliste, loi faible des grands nombres) ; convolution par des noyaux polynomiaux (Landau).
+> **En clair.** Les polynômes sont denses dans $\big(C([a,b]),\|\cdot\|_\infty\big)$ : toute fonction continue sur un segment se dessine, aussi précisément qu'on veut, avec un polynôme. Preuve classique par les polynômes de Bernstein $B_n(f)(x)=\sum_{k=0}^n\binom nkf\!\left(\frac kn\right)x^k(1-x)^{n-k}$, qui sont l'espérance de $f(S_n/n)$ pour $S_n\sim\mathcal B(n,x)$ : c'est la loi faible des grands nombres.
 
-> **Weierstrass trigonométrique.** Toute fonction continue $2\pi$-périodique est limite uniforme de polynômes trigonométriques (Fejér).
+> **Théorème (Weierstrass trigonométrique, Fejér).** Si $f:\mathbb R\to\mathbb C$ est continue et $2\pi$-périodique, $\forall\varepsilon>0$, il existe un polynôme trigonométrique $T=\sum_{|k|\le N}c_ke^{ikx}$ tel que $\|f-T\|_\infty\le\varepsilon$.
 
-**Stone-Weierstrass** (énoncé) : une sous-algèbre de $C(K,\mathbb R)$ qui contient les constantes et sépare les points est dense.
+> **Théorème (Stone-Weierstrass).** Soit $K$ un espace métrique compact et $\mathcal A$ une sous-algèbre de $C(K,\mathbb R)$ qui contient les constantes et **sépare les points** ($\forall x\neq y,\ \exists f\in\mathcal A,\ f(x)\neq f(y)$). Alors $\mathcal A$ est dense dans $\big(C(K,\mathbb R),\|\cdot\|_\infty\big)$.
 
-Applications : si $\int_0^1f(t)t^n\,dt=0$ pour tout $n$, alors $f=0$ ; densité de $C$ dans $L^p$ ; le théorème est faux sur $\mathbb R$ entier (compilation, énoncé 6.3).
+> **En clair.** Pour approcher toutes les fonctions continues, il suffit d'une famille stable par somme et produit, assez riche pour distinguer deux points quelconques. Application : si $f\in C([0,1])$ et $\forall n,\ \int_0^1f(t)t^n\,dt=0$, alors $\int f\cdot P=0$ pour tout polynôme, donc $\int f^2=0$ par densité, donc $f=0$. Attention : c'est faux sur $\mathbb R$ entier (non compact).
 
 @demo Moments nuls implique fonction nulle
 @enonce
@@ -338,17 +399,28 @@ Les polynômes de Bernstein $B_n(f)(x)=\sum_k\binom nkf(k/n)x^k(1-x)^{n-k}$.
 @video _Z07z13Tol4 polynômes de Bernstein
 @comp 6.3
 
+@bib analyse/suitesseries/suitefonc | Weierstrass
+@bib analyse/topologie/compacite_swa
+
+@lire bib mathspe/cours/suiserfonc.html | Suites et séries de fonctions
+
 @sous B5.3 | Séries entières | heures=4
 @cours
-> **Lemme d'Abel et rayon.** Si $(a_nz_0^n)$ est bornée, $\sum a_nz^n$ converge absolument pour $|z|<|z_0|$. Il existe donc $R\in[0,+\infty]$ (**rayon de convergence**) : convergence absolue pour $|z|<R$, divergence grossière pour $|z|>R$.
+> **Théorème (lemme d'Abel, rayon de convergence).** Soit $(a_n)\in\mathbb C^{\mathbb N}$. Si $(a_nz_0^n)$ est bornée, alors $\sum a_nz^n$ converge absolument pour tout $|z|<|z_0|$. Par conséquent, $R=\sup\{r\ge0:(a_nr^n)\text{ bornée}\}\in[0,+\infty]$ vérifie : $\sum a_nz^n$ converge absolument si $|z|<R$ et diverge grossièrement si $|z|>R$.
 
-Calcul : d'Alembert ($\left|\frac{a_{n+1}}{a_n}\right|\to\ell\Rightarrow R=\frac1\ell$), **Hadamard** $\frac1R=\limsup|a_n|^{1/n}$, comparaison.
+> **En clair.** Le domaine de convergence d'une série entière est un disque (au bord près) : c'est une conséquence de la comparaison avec une série géométrique. Sur le cercle $|z|=R$, tout peut arriver.
 
-> **Régularité.** Convergence normale sur tout disque fermé $|z|\le r<R$. La somme est continue sur le disque ouvert ; sur $]-R,R[$ elle est $C^\infty$, se dérive terme à terme (même rayon) et $a_n=\frac{f^{(n)}(0)}{n!}$.
+> **Proposition (calcul de $R$).** Si $a_n\neq0$ et $\left|\frac{a_{n+1}}{a_n}\right|\to\ell\in[0,+\infty]$, alors $R=\frac1\ell$. Dans tous les cas (Hadamard), $\frac1R=\limsup_{n\to+\infty}|a_n|^{1/n}$.
 
-**Développements usuels** : $e^x$, $\cos$, $\sin$, $\frac1{1-x}$, $\ln(1+x)$, $(1+x)^\alpha$, $\arctan$. Une fonction $C^\infty$ n'est pas toujours développable : $e^{-1/x^2}$ (prolongée par 0).
+> **Théorème (régularité).** La série converge normalement sur tout disque fermé $\{|z|\le r\}$ avec $r<R$ ; sa somme $S$ est continue sur le disque ouvert. Sur $]-R,R[$, $S$ est de classe $C^\infty$, ses dérivées s'obtiennent en dérivant terme à terme (même rayon), et $\forall n,\ a_n=\frac{S^{(n)}(0)}{n!}$.
 
-**Au bord** : théorème d'Abel radial ($\sum a_n$ converge $\Rightarrow\lim_{x\to1^-}\sum a_nx^n=\sum a_n$). Applications : $\sum\frac{(-1)^n}{n+1}=\ln2$, séries génératrices en combinatoire et probabilités, résolution d'équations différentielles.
+> **En clair.** À l'intérieur du disque, une série entière se manipule comme un polynôme infini. Ses coefficients sont ceux de Taylor ; une fonction $C^\infty$ n'est pas pour autant toujours développable : $x\mapsto e^{-1/x^2}$ (prolongée par $0$) a toutes ses dérivées nulles en $0$.
+
+> **Proposition (développements usuels).** Pour $x$ réel (ou complexe) :
+> $$e^x=\sum_{n\ge0}\frac{x^n}{n!}\ (R=\infty),\quad \frac1{1-x}=\sum_{n\ge0}x^n\ (R=1),\quad \ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n-1}x^n}{n}\ (R=1),$$
+> $$(1+x)^\alpha=\sum_{n\ge0}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n\ (R=1\text{ si }\alpha\notin\mathbb N),\quad \arctan x=\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}\ (R=1).$$
+
+> **Théorème (Abel radial).** Si $\sum a_n$ converge (avec $R\ge1$), alors $\lim_{x\to1^-}\sum_{n\ge0}a_nx^n=\sum_{n\ge0}a_n$. Exemple : $\sum_{n\ge0}\frac{(-1)^n}{n+1}=\ln2$.
 
 @demo Lemme d'Abel
 @enonce
@@ -388,21 +460,29 @@ Si $\sum a_n$ converge, $\sum a_nx^n\to\sum a_n$ quand $x\to1^-$.
 @video x6_IGSnf0vg expansion du rayon de convergence (Maths*)
 @lb lecon:243
 
+@bib analyse/suitesseries/serieent
+
+@lire bib mathspe/cours/serieent.html | Séries entières
+
 @sous B5.4 | Séries de Fourier | heures=4.5
 @cours
-Pour $f$ $2\pi$-périodique, continue par morceaux : $c_n(f)=\frac1{2\pi}\int_0^{2\pi}f(t)e^{-int}dt$, sommes partielles $S_N(f)=\sum_{|n|\le N}c_ne^{inx}$.
+Soit $f:\mathbb R\to\mathbb C$ $2\pi$-périodique et continue par morceaux. Pour $n\in\mathbb Z$, $c_n(f)=\frac1{2\pi}\int_0^{2\pi}f(t)e^{-int}\,dt$, et $S_N(f)(x)=\sum_{n=-N}^Nc_n(f)e^{inx}$.
 
-> **Cadre hilbertien.** Les $e_n(x)=e^{inx}$ forment une famille orthonormée pour $\langle f,g\rangle=\frac1{2\pi}\int_0^{2\pi}f\bar g$. **Bessel** : $\sum|c_n|^2\le\|f\|_2^2$. **Parseval** : égalité, et $S_N(f)\to f$ en moyenne quadratique.
+> **Théorème (cadre hilbertien).** Pour $\langle f,g\rangle=\frac1{2\pi}\int_0^{2\pi}f\bar g$, la famille $(e_n)_{n\in\mathbb Z}$, $e_n(x)=e^{inx}$, est orthonormée, et $c_n(f)=\langle f,e_n\rangle$. On a :
+> - Bessel : $\sum_{n\in\mathbb Z}|c_n(f)|^2\le\|f\|_2^2$ ;
+> - Parseval : $\sum_{n\in\mathbb Z}|c_n(f)|^2=\|f\|_2^2=\frac1{2\pi}\int_0^{2\pi}|f|^2$, et $\|S_N(f)-f\|_2\xrightarrow[N\to+\infty]{}0$.
 
-> **Dirichlet.** Si $f$ est $C^1$ par morceaux, $S_N(f)(x)\to\frac{f(x^+)+f(x^-)}2$ en tout point.
+> **En clair.** On décompose un signal périodique en ondes pures $e^{inx}$ ; $c_n(f)$ est la « quantité de fréquence $n$ » dans $f$. $S_N(f)$ est la projection orthogonale de $f$ sur les fréquences $|n|\le N$ : la meilleure approximation en moyenne quadratique. Parseval dit que l'énergie se conserve.
 
-> **Convergence normale.** Si $f$ est continue et $C^1$ par morceaux, $\sum|c_n|<\infty$ et $S_N(f)\to f$ uniformément.
+> **Théorème (Dirichlet).** Si $f$ est de classe $C^1$ par morceaux, alors pour tout $x\in\mathbb R$, $S_N(f)(x)\xrightarrow[N\to+\infty]{}\frac{f(x^+)+f(x^-)}{2}$.
 
-> **Fejér.** Pour $f$ continue, les moyennes de Césaro $\sigma_N(f)$ convergent uniformément vers $f$. (Les $S_N(f)$ peuvent diverger en un point : il existe des fonctions continues dont la série de Fourier diverge.)
+> **Théorème (convergence normale).** Si $f$ est continue et $C^1$ par morceaux, alors $\sum_{n\in\mathbb Z}|c_n(f)|<+\infty$ et $S_N(f)\to f$ uniformément sur $\mathbb R$.
 
-**Riemann-Lebesgue** : $c_n(f)\to0$. Régularité et décroissance : si $f$ est $C^k$, $c_n=o(n^{-k})$.
+> **Théorème (Fejér).** Si $f$ est continue, les moyennes de Cesàro $\sigma_N(f)=\frac1{N+1}\sum_{k=0}^NS_k(f)$ convergent uniformément vers $f$. (Il existe des fonctions continues dont la série de Fourier diverge en un point.)
 
-Applications : $\zeta(2)=\frac{\pi^2}6$, $\zeta(4)=\frac{\pi^4}{90}$, équation de la chaleur, inégalité isopérimétrique, inégalité de Wirtinger.
+> **Proposition.** Riemann-Lebesgue : $c_n(f)\xrightarrow[|n|\to+\infty]{}0$. Si $f$ est de classe $C^k$, $c_n(f')=in\,c_n(f)$ et $c_n(f)=o(|n|^{-k})$.
+
+> **En clair.** Plus $f$ est régulière, plus ses coefficients décroissent vite : les hautes fréquences portent les irrégularités. Applications : $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$ (Parseval pour $f(x)=x$ sur $]-\pi,\pi[$), $\sum\frac1{n^4}=\frac{\pi^4}{90}$, équation de la chaleur, inégalité de Wirtinger.
 
 @demo $\zeta(2)=\pi^2/6$ par Parseval
 @enonce
@@ -450,25 +530,35 @@ $c_n(f)\to0$ quand $|n|\to\infty$.
 @lb dev:Formule de Poisson et équivalent
 @comp 6.4
 
+@bib analyse/suitesseries/seriefour
+
 @chapitre B6 | Calcul différentiel et équations différentielles | phase=2 | heures=14
 @intro
 Fonctions de plusieurs variables (différentielle, extrémums, inversion locale), puis équations différentielles : linéaires, et le théorème de Cauchy-Lipschitz (leçons 214, 215, 219, 220, 221).
 
 @sous B6.1 | Différentielle, extrémums | heures=4
 @cours
-> **Définition.** $f:U\subset E\to F$ est différentiable en $a$ s'il existe $L$ linéaire continue avec $f(a+h)=f(a)+L(h)+o(\|h\|)$. On note $L=df(a)$.
+Soient $E,F$ des espaces normés de dimension finie, $U$ un ouvert de $E$, $f:U\to F$.
 
-Dérivées partielles, matrice jacobienne ; $f$ est $C^1$ ssi ses dérivées partielles existent et sont continues (dimension finie). Existence des dérivées partielles $\not\Rightarrow$ différentiable, ni même continue ($\frac{xy}{x^2+y^2}$).
+> **Définition.** $f$ est **différentiable** en $a\in U$ s'il existe $L\in\mathcal L(E,F)$ telle que
+> $$f(a+h)=f(a)+L(h)+o(\|h\|)\quad(h\to0).$$
+> $L$ est unique ; c'est la **différentielle** $df(a)$. Pour $v\in E$, la dérivée selon $v$ est alors $D_vf(a)=\lim_{t\to0}\frac{f(a+tv)-f(a)}t=df(a)(v)$.
 
-**Règle de la chaîne** : $d(g\circ f)(a)=dg(f(a))\circ df(a)$. Exemples : $d(\det)(A)(H)=\operatorname{tr}({}^t\operatorname{com}(A)H)$, $d(A\mapsto A^{-1})(A)(H)=-A^{-1}HA^{-1}$.
+> **En clair.** Comme en dimension $1$ : près de $a$, $f$ est approchée par une application affine, avec une erreur négligeable devant $\|h\|$. Dans des bases, $df(a)$ a pour matrice la jacobienne $\left(\frac{\partial f_i}{\partial x_j}(a)\right)$.
 
-**Inégalité des accroissements finis** : sur un convexe, $\|f(b)-f(a)\|\le\sup\|df\|\,\|b-a\|$.
+> **Théorème.** $f$ est de classe $C^1$ sur $U$ $\iff$ ses dérivées partielles existent et sont continues sur $U$. L'existence des dérivées partielles en $a$ n'implique ni la différentiabilité ni la continuité en $a$ : $f(x,y)=\frac{xy}{x^2+y^2}$, $f(0,0)=0$.
 
-> **Extrémums.** Un extremum local en un point **intérieur** est un point critique ($df(a)=0$). Avec $f$ de classe $C^2$ : si $df(a)=0$ et la **hessienne** est définie positive, minimum local strict ; si elle a une valeur propre $<0$, ce n'est pas un minimum.
+> **Proposition (chaîne et exemples).** Si $f$ est différentiable en $a$ et $g$ en $f(a)$, $d(g\circ f)(a)=dg(f(a))\circ df(a)$. Exemples : $d(\det)(A)(H)=\operatorname{tr}\big({}^t\!\operatorname{com}(A)\,H\big)$ ; sur $GL_n$, $d(A\mapsto A^{-1})(A)(H)=-A^{-1}HA^{-1}$.
 
-> **Extrémums liés.** Si $f$ a un extremum sur $\{g_1=\dots=g_k=0\}$ en $a$ avec $dg_1(a),\dots,dg_k(a)$ indépendantes, alors $df(a)=\sum\lambda_idg_i(a)$ (multiplicateurs de Lagrange).
+> **Théorème (accroissements finis).** Si $U$ est convexe, $f$ différentiable sur $U$ et $\forall x\in U,\ |||df(x)|||\le M$, alors $\forall(a,b)\in U^2,\ \|f(b)-f(a)\|\le M\|b-a\|$.
 
-Méthode pour un extremum global : compacité pour l'existence, puis points critiques et bord. Convexité : un point critique d'une fonction convexe est un minimum global.
+> **Théorème (extremums libres).** Soit $f:U\to\mathbb R$. (i) Si $f$ est différentiable en $a$ et admet un extremum local en $a$ ($U$ ouvert), alors $df(a)=0$. (ii) Si $f$ est $C^2$, $df(a)=0$ et la hessienne $H_f(a)=\left(\frac{\partial^2f}{\partial x_i\partial x_j}(a)\right)$ est définie positive, $a$ est un minimum local strict ; si $H_f(a)$ a une valeur propre strictement négative, $a$ n'est pas un minimum local.
+
+> **En clair.** Au fond d'une cuvette, le plan tangent est horizontal, et la hessienne décrit la courbure : positive dans toutes les directions, c'est un minimum ; de signes mêlés, c'est un col.
+
+> **Théorème (extremums liés).** Soient $f,g_1,\dots,g_k:U\to\mathbb R$ de classe $C^1$ et $\Gamma=\{x\in U:g_1(x)=\dots=g_k(x)=0\}$. Si $f_{|\Gamma}$ admet un extremum local en $a$ et $(dg_1(a),\dots,dg_k(a))$ est libre, alors $\exists(\lambda_1,\dots,\lambda_k)\in\mathbb R^k,\ df(a)=\sum_{i=1}^k\lambda_i\,dg_i(a)$.
+
+> **En clair.** En un extremum sous contrainte, le gradient de $f$ est orthogonal à la contrainte : il est combinaison des gradients des $g_i$. Méthode pour un extremum global : compacité pour l'existence, puis comparaison des points critiques intérieurs et du bord. Pour $f$ convexe, tout point critique est un minimum global.
 
 @demo Différentielle du déterminant en $I_n$
 @enonce
@@ -502,17 +592,27 @@ En un extremum de $f$ sur $\{g=0\}$, avec les $dg_i(a)$ libres, $df(a)$ est comb
 @video p-B8jj2Jrbw
 @lb dev:Théorème des extrema liés
 
+@lire bib mathspe/cours/calculdiff.html | Calcul différentiel
+@lire hindry 189 | Chapitre 21 : fonctions de plusieurs variables
+@bib analyse/calculdiff/continuite
+@bib analyse/calculdiff/deriveepartielle
+@bib analyse/calculdiff/differentielle
+@bib analyse/calculdiff/extrema
+
 @sous B6.2 | Inversion locale et fonctions implicites | heures=3
 @cours
-> **Théorème d'inversion locale.** Si $f:U\to\mathbb R^n$ est $C^1$ et $df(a)$ est inversible, $f$ réalise un $C^1$-difféomorphisme d'un voisinage de $a$ sur un voisinage de $f(a)$.
+> **Théorème (inversion locale).** Soient $U$ un ouvert de $\mathbb R^n$, $f:U\to\mathbb R^n$ de classe $C^k$ ($k\ge1$) et $a\in U$ tel que $df(a)$ soit inversible. Alors il existe un ouvert $V\ni a$ et un ouvert $W\ni f(a)$ tels que $f_{|V}:V\to W$ soit bijective et $(f_{|V})^{-1}:W\to V$ de classe $C^k$.
 
-> **Inversion globale.** Si $f$ est $C^1$, **injective** et $df(x)$ inversible partout, $f$ est un $C^1$-difféomorphisme de $U$ sur $f(U)$ (ouvert).
+> **En clair.** Si l'approximation linéaire $df(a)$ est inversible, alors $f$ elle-même est inversible près de $a$, avec une réciproque régulière. On inverse localement une fonction non linéaire en inversant sa partie linéaire, puis en corrigeant par un point fixe.
 
-> **Fonctions implicites.** Si $F:\mathbb R^n\times\mathbb R^p\to\mathbb R^p$ est $C^1$, $F(a,b)=0$ et $\partial_yF(a,b)$ inversible, il existe des voisinages $V$ de $a$, $W$ de $b$ et $\varphi:V\to W$ de classe $C^1$ tels que : $(x,y)\in V\times W$ et $F(x,y)=0$ $\iff y=\varphi(x)$.
+> **Théorème (inversion globale).** Si $f:U\to\mathbb R^n$ est $C^k$, **injective**, et $\forall x\in U,\ df(x)$ inversible, alors $f(U)$ est ouvert et $f$ est un $C^k$-difféomorphisme de $U$ sur $f(U)$.
 
-La preuve de l'inversion locale utilise le point fixe de Picard ; les fonctions implicites s'en déduisent avec $(x,y)\mapsto(x,F(x,y))$.
+> **Théorème (fonctions implicites).** Soient $U$ ouvert de $\mathbb R^n\times\mathbb R^p$, $F:U\to\mathbb R^p$ de classe $C^k$, $(a,b)\in U$ avec $F(a,b)=0$ et $\partial_yF(a,b)\in\mathcal L(\mathbb R^p)$ inversible. Alors il existe des ouverts $V\ni a$, $W\ni b$ et $\varphi:V\to W$ de classe $C^k$ tels que
+> $$\forall(x,y)\in V\times W,\quad F(x,y)=0\iff y=\varphi(x).$$
 
-Applications : racines d'un polynôme fonctions $C^\infty$ des coefficients (racines simples), sous-variétés, coordonnées polaires, $\exp$ est un difféomorphisme local en $0$ sur $\mathcal M_n$, existence de racines carrées de matrices proches de $I_n$.
+> **En clair.** Une équation $F(x,y)=0$ définit localement $y$ comme fonction de $x$ dès que l'équation « dépend vraiment de $y$ » (dérivée partielle inversible). Le cercle $x^2+y^2=1$ est localement un graphe $y=\pm\sqrt{1-x^2}$, sauf aux points $(\pm1,0)$ où $\partial_yF=0$. Preuve : inversion locale appliquée à $(x,y)\mapsto(x,F(x,y))$.
+
+> **Exemples d'application.** Les racines simples d'un polynôme sont des fonctions $C^\infty$ de ses coefficients ; $\exp$ est un difféomorphisme local au voisinage de $0$ dans $\mathcal M_n(\mathbb R)$ ; toute matrice assez proche de $I_n$ a une racine carrée.
 
 @demo Les racines simples dépendent régulièrement des coefficients
 @enonce
@@ -532,19 +632,28 @@ $\partial_yF(a,b)$ inversible.
 @lb lecon:214
 @best C9:*
 
+@bib analyse/calculdiff/thmimplicite
+@bib geo/geodiff
+
+@lire bib mathspe/cours/calculdiff.html | Calcul différentiel
+
 @sous B6.3 | Équations différentielles linéaires | heures=3.5
 @cours
-**Ordre 1 scalaire.** $y'=a(t)y+b(t)$ ($a,b$ continues sur $I$) : $y=Ce^{A(t)}+y_p$, avec $A'=a$ et $y_p$ par **variation de la constante**.
+Soit $I$ un intervalle de $\mathbb R$.
 
-**Systèmes.** $X'=A(t)X+B(t)$, $A,B$ continues sur $I$ : pour tout $(t_0,X_0)$, solution unique sur **tout** $I$ (Cauchy-Lipschitz linéaire). L'ensemble des solutions de l'équation homogène est un espace vectoriel de dimension $n$.
+> **Théorème (ordre 1 scalaire).** Soient $a,b:I\to\mathbb K$ continues, $A$ une primitive de $a$. Les solutions de $y'=a(t)y+b(t)$ sur $I$ sont les $y(t)=Ce^{A(t)}+y_p(t)$, $C\in\mathbb K$, où $y_p(t)=e^{A(t)}\int_{t_0}^te^{-A(s)}b(s)\,ds$ (variation de la constante).
 
-**Coefficients constants.** $X'=AX$ : $X(t)=e^{(t-t_0)A}X_0$. Ordre 2 scalaire $y''+ay'+by=0$ : équation caractéristique $r^2+ar+b=0$.
+> **Théorème (Cauchy-Lipschitz linéaire).** Soient $A:I\to\mathcal M_n(\mathbb K)$ et $B:I\to\mathbb K^n$ continues. Pour tout $(t_0,X_0)\in I\times\mathbb K^n$, le problème $X'=A(t)X+B(t)$, $X(t_0)=X_0$ a une unique solution définie sur **tout** $I$. L'ensemble $\mathcal S_0$ des solutions de l'équation homogène $X'=A(t)X$ est un espace vectoriel de dimension $n$, et $X\mapsto X(t_0)$ est un isomorphisme $\mathcal S_0\to\mathbb K^n$.
 
-> **Wronskien.** Pour $n$ solutions de $X'=A(t)X$, $W(t)=\det(X_1,\dots,X_n)$ vérifie $W'=\operatorname{tr}(A)W$ (**Liouville**) ; donc $W$ est nul partout ou nulle part.
+> **En clair.** Pour une équation linéaire, pas d'explosion : les solutions vivent sur tout l'intervalle où les coefficients sont définis. Résoudre l'équation homogène, c'est trouver $n$ solutions indépendantes ; la solution générale de l'équation complète est une solution particulière plus la solution générale homogène.
 
-**Variation des constantes** (ordre 2, systèmes), **méthode de Lagrange**. Équations à coefficients non constants : séries entières, changements de variable ou d'inconnue, recollement aux points où le coefficient dominant s'annule.
+> **Proposition (coefficients constants).** Pour $A\in\mathcal M_n(\mathbb K)$, la solution de $X'=AX$, $X(t_0)=X_0$ est $X(t)=e^{(t-t_0)A}X_0$. Pour $y''+ay'+by=0$ ($a,b\in\mathbb C$), si $r_1\neq r_2$ sont les racines de $r^2+ar+b$, les solutions sont $\lambda e^{r_1t}+\mu e^{r_2t}$ ; si $r$ est racine double, ce sont $(\lambda+\mu t)e^{rt}$.
 
-**Étude qualitative** : zéros des solutions de $y''+q(t)y=0$ (Sturm), stabilité de $X'=AX$ (valeurs propres de partie réelle $<0$).
+> **Théorème (wronskien, Liouville).** Si $X_1,\dots,X_n$ sont solutions de $X'=A(t)X$ et $W(t)=\det(X_1(t),\dots,X_n(t))$, alors $W'(t)=\operatorname{tr}(A(t))\,W(t)$, donc $W(t)=W(t_0)\exp\int_{t_0}^t\operatorname{tr}A$. En particulier $W$ est soit identiquement nul, soit jamais nul.
+
+> **En clair.** Le wronskien mesure le volume engendré par les solutions ; il évolue selon la trace (la « divergence » du champ). Pour tester si $n$ solutions forment une base, il suffit de regarder en un seul instant.
+
+> **Méthodes.** Variation des constantes (ordre $2$, systèmes) ; recherche de solutions développables en série entière ; changement de variable ou d'inconnue ; recollement en un point où le coefficient de $y'$ (ou $y''$) s'annule. Étude qualitative : zéros des solutions de $y''+q(t)y=0$ (Sturm) ; $X'=AX$ est asymptotiquement stable $\iff$ toutes les valeurs propres de $A$ sont de partie réelle $<0$.
 
 @demo Variation de la constante (ordre 1)
 @enonce
@@ -581,21 +690,37 @@ Oui, contrairement au cas non linéaire ($y'=y^2$ explose).
 @lb lecon:221
 @lb dev:Nombres de zéros des solutions
 
+@lire bib mathsup/cours/equadiffs.html | Équations différentielles (sup)
+@lire bib mathspe/cours/equadiffs.html | Équations différentielles linéaires (spé)
+@lire hindry 178 | Chapitre 20 : équations différentielles
+@lire pierron 405 | Chapitre 43 : équations différentielles
+@exo hindry 188 | Méthode de variation des constantes pour les équations d’ordre deux
+@bib analyse/equadiff/eqlineairestheorie
+@bib analyse/equadiff/eqlineairespremordre | Résolution
+@bib analyse/equadiff/eqlineairespremordre | Applications
+@bib analyse/equadiff/eqlineairessecordre | Équations
+@bib analyse/equadiff/eqlineairessecordre | Applications
+@bib analyse/equadiff/systemediff
+
 @sous B6.4 | Théorème de Cauchy-Lipschitz | heures=3.5
 @cours
-On considère $y'=f(t,y)$, $f:U\subset\mathbb R\times\mathbb R^n\to\mathbb R^n$ continue.
+Soient $U$ un ouvert de $\mathbb R\times\mathbb R^n$ et $f:U\to\mathbb R^n$ continue. On considère $y'=f(t,y)$.
 
-> **Cauchy-Lipschitz.** Si $f$ est continue et **localement lipschitzienne en $y$** (par exemple $C^1$), pour tout $(t_0,y_0)\in U$ il existe une unique **solution maximale**, définie sur un intervalle ouvert.
+> **Définition.** $f$ est **localement lipschitzienne en $y$** si pour tout $(t_0,y_0)\in U$, il existe un voisinage $V$ de $(t_0,y_0)$ et $k\ge0$ tels que $\forall(t,y),(t,z)\in V,\ \|f(t,y)-f(t,z)\|\le k\|y-z\|$. C'est le cas si $f$ est de classe $C^1$.
 
-> **Sortie de tout compact (explosion).** Si la solution maximale est définie sur $]\alpha,\beta[$ avec $\beta<+\infty$, alors $(t,y(t))$ sort de tout compact de $U$ quand $t\to\beta$. Pour $U=I\times\mathbb R^n$ : $\|y(t)\|\to+\infty$.
+> **Théorème (Cauchy-Lipschitz).** Si $f$ est continue et localement lipschitzienne en $y$, alors pour tout $(t_0,y_0)\in U$, il existe une unique solution maximale $y:J\to\mathbb R^n$ du problème $y'=f(t,y)$, $y(t_0)=y_0$ ; $J$ est un intervalle ouvert contenant $t_0$, et toute autre solution est une restriction de celle-ci.
 
-> **Lemme de Grönwall.** Si $u(t)\le a+\int_{t_0}^tk(s)u(s)ds$ avec $k\ge0$, alors $u(t)\le a\exp\int_{t_0}^tk$.
+> **En clair.** Une condition initiale détermine toute la trajectoire, et deux trajectoires distinctes ne se croisent jamais. Sans l'hypothèse de Lipschitz, l'unicité tombe : $y'=2\sqrt{|y|}$, $y(0)=0$ admet $y=0$ et $y=t^2\mathbf 1_{t\ge0}$ (Peano garantit seulement l'existence).
 
-Conséquences : unicité, dépendance continue en la condition initiale, solutions globales quand $f$ est sous-linéaire ($\|f(t,y)\|\le a(t)\|y\|+b(t)$).
+> **Théorème (sortie de tout compact).** Si la solution maximale est définie sur $]\alpha,\beta[$ avec $\beta<+\infty$, alors pour tout compact $K\subset U$, $\exists t_1<\beta,\ \forall t\in\,]t_1,\beta[,\ (t,y(t))\notin K$. Si $U=I\times\mathbb R^n$ et $\beta<\sup I$, alors $\|y(t)\|\xrightarrow[t\to\beta]{}+\infty$.
 
-Sans Lipschitz : $y'=2\sqrt{|y|}$, $y(0)=0$ a une infinité de solutions (Peano garantit seulement l'existence).
+> **En clair.** Une solution ne peut s'arrêter avant la fin que si elle explose ou atteint le bord du domaine : $y'=y^2$, $y(0)=1$ donne $y=\frac1{1-t}$, définie seulement sur $]-\infty,1[$.
 
-**Étude qualitative** : équations autonomes, points d'équilibre, stabilité (Lyapunov, linéarisé), portraits de phase (Lotka-Volterra, pendule), intégrales premières.
+> **Lemme (Grönwall).** Soient $u,k:[t_0,t_1]\to\mathbb R_+$ continues et $a\ge0$ tels que $\forall t,\ u(t)\le a+\int_{t_0}^tk(s)u(s)\,ds$. Alors $\forall t\in[t_0,t_1],\ u(t)\le a\exp\left(\int_{t_0}^tk(s)\,ds\right)$.
+
+> **Corollaire.** Si $\|f(t,y)\|\le\alpha(t)\|y\|+\beta(t)$ avec $\alpha,\beta$ continues sur $I$ et $U=I\times\mathbb R^n$, les solutions maximales sont définies sur $I$ tout entier. Les solutions dépendent continûment de la condition initiale.
+
+> **Étude qualitative.** Équations autonomes $y'=f(y)$, points d'équilibre, stabilité (linéarisation, fonctions de Lyapunov), portraits de phase (pendule, Lotka-Volterra), intégrales premières.
 
 @demo Lemme de Grönwall
 @enonce
@@ -631,21 +756,29 @@ Une solution maximale non globale sort de tout compact de l'ouvert de définitio
 @lb dev:Cauchy–Lipschitz et lemme de Gronwall
 @comp 11.1
 
+@bib analyse/equadiff/eqnonlineaires
+
+@lire bib mathspe/cours/equadiffs.html | Équations différentielles linéaires (spé)
+
 @chapitre B7 | Intégration de Lebesgue et analyse hilbertienne | phase=2 | heures=16
 @intro
 Indispensable pour votre option A : les probabilités générales sont de la théorie de la mesure. Les séries « Lebesgue » de Maths Adultes et « espaces Lp » d'Alpha Math Agreg couvrent tout le chapitre.
 
 @sous B7.1 | Tribus, mesures, fonctions mesurables | heures=3
 @cours
-> **Définitions.** Une **tribu** $\mathcal A$ sur $X$ contient $X$, est stable par complémentaire et réunion dénombrable. Une **mesure** $\mu:\mathcal A\to[0,+\infty]$ vérifie $\mu(\varnothing)=0$ et la $\sigma$-additivité. La tribu **engendrée** par une famille est la plus petite tribu qui la contient ; la tribu **borélienne** de $\mathbb R$ est engendrée par les ouverts (ou par les intervalles $]-\infty,a]$).
+> **Définition.** Une **tribu** sur $X$ est une partie $\mathcal A\subset\mathcal P(X)$ contenant $X$, stable par complémentaire et par réunion dénombrable. Une **mesure** sur $(X,\mathcal A)$ est une application $\mu:\mathcal A\to[0,+\infty]$ telle que $\mu(\varnothing)=0$ et, pour toute suite $(A_n)$ d'éléments de $\mathcal A$ deux à deux disjoints, $\mu\left(\bigcup_nA_n\right)=\sum_n\mu(A_n)$. La **tribu engendrée** par $\mathcal C\subset\mathcal P(X)$, $\sigma(\mathcal C)$, est l'intersection des tribus contenant $\mathcal C$. La **tribu borélienne** $\mathcal B(\mathbb R)$ est engendrée par les ouverts, ou de façon équivalente par les $]-\infty,a]$, $a\in\mathbb R$.
 
-> **Mesure de Lebesgue.** Il existe une unique mesure $\lambda$ sur les boréliens de $\mathbb R$ telle que $\lambda([a,b])=b-a$. Elle est invariante par translation.
+> **En clair.** Une mesure généralise la longueur, l'aire, le volume, la probabilité : une façon additive d'attribuer une taille aux parties. On ne peut pas mesurer toutes les parties de $\mathbb R$ de façon cohérente : d'où la tribu, qui dit lesquelles sont mesurables.
 
-**Unicité des mesures** (lemme des classes monotones, ou de Dynkin) : deux mesures finies qui coïncident sur une famille stable par intersection finie qui engendre la tribu sont égales. C'est pourquoi la fonction de répartition caractérise une loi.
+> **Théorème (mesure de Lebesgue).** Il existe une unique mesure $\lambda$ sur $(\mathbb R,\mathcal B(\mathbb R))$ telle que $\forall a\le b,\ \lambda([a,b])=b-a$. Elle est invariante par translation.
 
-Continuité monotone, sous-additivité, Borel-Cantelli (comme en P1.1). Ensembles **négligeables** : $\mathbb Q$ est de mesure nulle ; l'ensemble de Cantor est non dénombrable et de mesure nulle.
+> **Théorème (unicité des mesures).** Si deux mesures **finies** $\mu,\nu$ sur $(X,\sigma(\mathcal C))$ coïncident sur $\mathcal C$, où $\mathcal C$ est stable par intersection finie et contient $X$, alors $\mu=\nu$.
 
-> **Fonctions mesurables.** $f:(X,\mathcal A)\to\mathbb R$ est mesurable si $f^{-1}(B)\in\mathcal A$ pour tout borélien $B$ (il suffit pour $B=]-\infty,a]$). Les fonctions continues, les limites simples de fonctions mesurables, les sup et inf dénombrables le sont.
+> **En clair.** Pour identifier deux mesures, il suffit de les comparer sur une petite famille génératrice. C'est pourquoi une loi de probabilité sur $\mathbb R$ est déterminée par sa fonction de répartition $x\mapsto P(X\le x)$.
+
+> **Proposition.** Continuité monotone, sous-additivité dénombrable et lemme de Borel-Cantelli valent pour toute mesure (pour la continuité décroissante, il faut $\mu(A_0)<\infty$). Une partie $N$ est **négligeable** si elle est contenue dans un $A\in\mathcal A$ avec $\mu(A)=0$. Tout ensemble dénombrable est Lebesgue-négligeable ; l'ensemble de Cantor est non dénombrable et négligeable.
+
+> **Définition et proposition (mesurabilité).** $f:(X,\mathcal A)\to\mathbb R$ est **mesurable** si $\forall B\in\mathcal B(\mathbb R),\ f^{-1}(B)\in\mathcal A$ ; il suffit que $\forall a\in\mathbb R,\ f^{-1}(]-\infty,a])\in\mathcal A$. Les fonctions continues sont boréliennes ; sommes, produits, $\sup_n$, $\inf_n$, $\limsup$ et limites simples de fonctions mesurables sont mesurables.
 
 @demo Une intersection de tribus est une tribu
 @enonce
@@ -674,19 +807,27 @@ Les intervalles $]-\infty,a]$ engendrent la tribu borélienne, et $\{B\mid f^{-1
 @video 8KaFk972ceg
 @best C3:Un espace de Baire A ⊂ R non dénombrable et de mesure nulle
 
+@bib analyse/integration/mesurable
+
 @sous B7.2 | Intégrale et théorèmes de convergence | heures=4
 @cours
-Construction : fonctions étagées positives, puis $\int f=\sup\{\int\varphi\mid\varphi\text{ étagée},0\le\varphi\le f\}$ pour $f\ge0$ mesurable, puis $f=f^+-f^-$ **intégrable** si $\int|f|<\infty$.
+Soit $(X,\mathcal A,\mu)$ un espace mesuré.
 
-> **Convergence monotone (Beppo Levi).** Si $0\le f_n\uparrow f$, alors $\int f_n\to\int f$.
+> **Définition (intégrale).** Pour $\varphi=\sum_{i=1}^k\alpha_i\mathbf 1_{A_i}$ étagée positive, $\int\varphi\,d\mu=\sum_i\alpha_i\mu(A_i)$. Pour $f:X\to[0,+\infty]$ mesurable, $\int f\,d\mu=\sup\left\{\int\varphi\,d\mu:\varphi\text{ étagée},\ 0\le\varphi\le f\right\}$. $f$ réelle mesurable est **intégrable** si $\int|f|\,d\mu<+\infty$, et alors $\int f=\int f^+-\int f^-$.
 
-> **Lemme de Fatou.** Pour $f_n\ge0$ : $\int\liminf f_n\le\liminf\int f_n$.
+> **En clair.** Riemann découpe l'axe des abscisses ; Lebesgue découpe l'axe des ordonnées : on regroupe les points où $f$ prend à peu près la même valeur, et on mesure l'ensemble correspondant. Cela permet d'intégrer beaucoup plus de fonctions et, surtout, d'avoir de bons théorèmes de passage à la limite.
 
-> **Convergence dominée.** Si $f_n\to f$ presque partout et $|f_n|\le g$ avec $g$ intégrable, alors $\int|f_n-f|\to0$, en particulier $\int f_n\to\int f$.
+> **Théorème (convergence monotone, Beppo Levi).** Si $(f_n)$ est une suite croissante de fonctions mesurables positives et $f=\lim f_n$, alors $\int f_n\,d\mu\xrightarrow[n\to+\infty]{}\int f\,d\mu$. En particulier, pour $u_n\ge0$ mesurables, $\int\sum_nu_n=\sum_n\int u_n$.
 
-Conséquences : interversion série-intégrale ($\sum\int|f_n|<\infty\Rightarrow\int\sum f_n=\sum\int f_n$), l'intégrale de Riemann d'une fonction continue sur un segment coïncide avec celle de Lebesgue, et une fonction absolument intégrable au sens généralisé est Lebesgue-intégrable.
+> **Lemme (Fatou).** Pour $(f_n)$ mesurables positives : $\int\liminf_nf_n\,d\mu\le\liminf_n\int f_n\,d\mu$.
 
-**Presque partout.** $\int|f|=0\iff f=0$ presque partout. L'espace $L^1$ est formé des classes de fonctions intégrables modulo l'égalité presque partout.
+> **Théorème (convergence dominée).** Soient $(f_n)$ mesurables telles que $f_n\to f$ $\mu$-presque partout, et $g$ intégrable avec $\forall n,\ |f_n|\le g$ presque partout. Alors $f$ est intégrable et $\int|f_n-f|\,d\mu\to0$ ; en particulier $\int f_n\to\int f$.
+
+> **En clair.** On peut passer à la limite sous l'intégrale dès qu'une seule fonction intégrable majore toute la suite. La domination empêche la masse de « s'échapper » : $n\mathbf 1_{[0,1/n]}\to0$ presque partout mais d'intégrale $1$, et aucune fonction intégrable ne la domine.
+
+> **Corollaire.** Si $\sum_n\int|u_n|<+\infty$, alors $\sum u_n$ converge presque partout, est intégrable, et $\int\sum_nu_n=\sum_n\int u_n$. Pour $f$ continue sur $[a,b]$, intégrales de Riemann et de Lebesgue coïncident ; une fonction absolument intégrable au sens des intégrales généralisées est Lebesgue-intégrable, avec la même intégrale.
+
+> **Proposition.** Pour $f$ mesurable, $\int|f|\,d\mu=0\iff f=0$ presque partout. $L^1(\mu)$ est l'espace des fonctions intégrables, quotienté par l'égalité presque partout.
 
 @demo Convergence dominée, à partir de Fatou
 @enonce
@@ -725,17 +866,28 @@ $f_n=n\mathbb 1_{]0,1/n]}$ (pas de domination intégrable).
 @comp 6.5
 @comp 6.7
 
+@bib analyse/integration/integration-lebesgue
+@bib analyse/integration/permutationlimites | monotone
+@bib analyse/integration/permutationlimites | Fatou
+@bib analyse/integration/permutationlimites | Équivalent
+
 @sous B7.3 | Intégrales à paramètre, Fubini | heures=3
 @cours
-> **Continuité sous l'intégrale.** $F(x)=\int f(x,t)\,d\mu(t)$ est continue si $f(\cdot,t)$ est continue pour presque tout $t$ et $|f(x,t)|\le g(t)$ intégrable (domination **indépendante de $x$**, au moins localement).
+Soient $(T,\mathcal T,\mu)$ un espace mesuré, $I$ un intervalle de $\mathbb R$ (ou un ouvert d'un espace normé) et $f:I\times T\to\mathbb K$, avec $f(x,\cdot)$ intégrable pour tout $x$. On pose $F(x)=\int_Tf(x,t)\,d\mu(t)$.
 
-> **Dérivation sous l'intégrale.** Si de plus $\partial_xf$ existe et $|\partial_xf(x,t)|\le h(t)$ intégrable, alors $F'(x)=\int\partial_xf(x,t)\,dt$.
+> **Théorème (continuité sous l'intégrale).** Si pour presque tout $t$, $x\mapsto f(x,t)$ est continue sur $I$, et s'il existe $g:T\to\mathbb R_+$ intégrable avec $\forall x\in I,\ |f(x,t)|\le g(t)$ pour presque tout $t$, alors $F$ est continue sur $I$. (Il suffit d'une telle domination sur tout segment de $I$.)
 
-Exemples : $\Gamma$ est $C^\infty$ sur $]0,+\infty[$ ; transformée de Fourier ; $\int_0^{+\infty}e^{-t^2}\cos(xt)dt=\frac{\sqrt\pi}2e^{-x^2/4}$ (équation différentielle).
+> **Théorème (dérivation sous l'intégrale).** Si de plus, pour presque tout $t$, $x\mapsto f(x,t)$ est $C^1$ sur $I$ et $\exists h$ intégrable, $\forall x\in I,\ |\partial_xf(x,t)|\le h(t)$, alors $F$ est $C^1$ sur $I$ et $F'(x)=\int_T\partial_xf(x,t)\,d\mu(t)$.
 
-> **Fubini-Tonelli.** Pour $f\ge0$ mesurable sur $X\times Y$ ($\sigma$-finis), $\iint f=\int_X\left(\int_Yf\right)=\int_Y\left(\int_Xf\right)$ (Tonelli). Si $\iint|f|<\infty$, l'égalité vaut pour $f$ de signe quelconque (Fubini).
+> **En clair.** On peut passer la limite ou la dérivée sous le signe intégrale dès qu'une **même** fonction intégrable, indépendante de $x$, domine. C'est la convergence dominée appliquée aux suites $x_n\to x$. Exemples : $\Gamma$ est $C^\infty$ sur $]0,+\infty[$ ; $\int_0^{+\infty}e^{-t^2}\cos(xt)\,dt=\frac{\sqrt\pi}2e^{-x^2/4}$ en dérivant puis en résolvant une équation différentielle.
 
-**Changement de variables** dans $\mathbb R^n$ : $\int_{\varphi(U)}f=\int_Uf\circ\varphi\,|\det d\varphi|$. Coordonnées polaires : $\int_{\mathbb R^2}e^{-(x^2+y^2)}=\pi$, d'où l'intégrale de Gauss.
+> **Théorème (Fubini-Tonelli).** Soient $(X,\mu)$, $(Y,\nu)$ deux espaces mesurés $\sigma$-finis.
+> - Tonelli : si $f:X\times Y\to[0,+\infty]$ est mesurable, $\int_{X\times Y}f\,d(\mu\otimes\nu)=\int_X\left(\int_Yf(x,y)\,d\nu(y)\right)d\mu(x)=\int_Y\left(\int_Xf(x,y)\,d\mu(x)\right)d\nu(y)$.
+> - Fubini : si $\int_{X\times Y}|f|<+\infty$, les mêmes égalités valent pour $f$ à valeurs réelles ou complexes.
+
+> **En clair.** Pour une fonction positive, on intègre dans l'ordre qu'on veut. Pour une fonction de signe quelconque, il faut d'abord vérifier l'intégrabilité absolue (souvent avec Tonelli sur $|f|$) ; sinon l'interversion peut être fausse.
+
+> **Théorème (changement de variables).** Si $\varphi:U\to V$ est un $C^1$-difféomorphisme entre ouverts de $\mathbb R^n$ et $f:V\to\mathbb R_+$ mesurable (ou $f$ intégrable), alors $\int_Vf(y)\,dy=\int_Uf(\varphi(x))\,|\det d\varphi(x)|\,dx$. En polaires : $\int_{\mathbb R^2}e^{-(x^2+y^2)}\,dx\,dy=\int_0^{2\pi}\!\!\int_0^{+\infty}e^{-r^2}r\,dr\,d\theta=\pi$, d'où $\int_{\mathbb R}e^{-x^2}dx=\sqrt\pi$.
 
 @demo L'intégrale de Gauss par Fubini
 @enonce
@@ -763,19 +915,31 @@ $f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}$ sur $[0,1]^2$ : les deux intégrales itér�
 @video iA64QaK9R9s
 @lb lecon:239
 
+@bib analyse/integration/foncdefintegrales
+@bib analyse/integration/integrales-multiples
+@bib analyse/integration/integration-espaceproduit
+
+@lire bib mathspe/cours/foncdefintegrales.html | Fonctions définies par une intégrale
+
 @sous B7.4 | Espaces $L^p$, Hilbert, convolution | heures=3
 @cours
-$L^p$ ($1\le p<\infty$) : classes de fonctions avec $\int|f|^p<\infty$, normé par $\|f\|_p=(\int|f|^p)^{1/p}$ ; $L^\infty$ : fonctions essentiellement bornées.
+Soit $(X,\mathcal A,\mu)$ un espace mesuré et $p\in[1,+\infty[$.
 
-> **Hölder.** $\|fg\|_1\le\|f\|_p\|g\|_q$ si $\frac1p+\frac1q=1$. **Minkowski** : inégalité triangulaire de $\|\cdot\|_p$.
+> **Définition.** $L^p(\mu)$ est l'ensemble des (classes presque partout de) fonctions mesurables $f$ telles que $\int|f|^p\,d\mu<+\infty$, normé par $\|f\|_p=\left(\int|f|^p\,d\mu\right)^{1/p}$. $L^\infty(\mu)$ est l'ensemble des $f$ telles que $\|f\|_\infty=\inf\{M\ge0:|f|\le M\text{ p.p.}\}<+\infty$.
 
-> **Riesz-Fischer.** $L^p$ est complet. Toute suite convergente dans $L^p$ a une sous-suite qui converge presque partout.
+> **Théorème (Hölder, Minkowski).** Si $p,q\in[1,+\infty]$ vérifient $\frac1p+\frac1q=1$, $f\in L^p$ et $g\in L^q$, alors $fg\in L^1$ et $\|fg\|_1\le\|f\|_p\|g\|_q$. Pour $f,g\in L^p$ : $\|f+g\|_p\le\|f\|_p+\|g\|_p$.
 
-Sur une mesure **finie** (probabilité !), $L^q\subset L^p$ si $p\le q$. Sur $\mathbb R$, aucune inclusion. Densités : fonctions continues à support compact, fonctions étagées, $C^\infty_c$ sont denses dans $L^p$ ($p<\infty$).
+> **Théorème (Riesz-Fischer).** $\big(L^p(\mu),\|\cdot\|_p\big)$ est complet pour tout $p\in[1,+\infty]$. Si $f_n\to f$ dans $L^p$ ($p<\infty$), une sous-suite converge vers $f$ presque partout.
 
-> **Espaces de Hilbert.** $L^2$ est un Hilbert. **Projection sur un convexe fermé**, théorème de **représentation de Riesz** ($\varphi(x)=\langle x,a\rangle$), **bases hilbertiennes** (Fourier, polynômes orthogonaux), Parseval.
+> **Proposition.** Si $\mu(X)<+\infty$ et $1\le p\le q\le+\infty$, alors $L^q(\mu)\subset L^p(\mu)$ et $\|f\|_p\le\mu(X)^{\frac1p-\frac1q}\|f\|_q$. Sur $(\mathbb R,\lambda)$, aucune inclusion n'a lieu. Pour $p<\infty$, les fonctions continues à support compact (et les $C_c^\infty$) sont denses dans $L^p(\mathbb R^n)$.
 
-**Convolution.** $(f*g)(x)=\int f(x-t)g(t)dt$ ; $\|f*g\|_1\le\|f\|_1\|g\|_1$ ; la convolution par une **approximation de l'unité** $\rho_n$ donne des fonctions régulières qui convergent vers $f$ (dans $L^p$, uniformément si $f$ est uniformément continue).
+> **En clair.** Sur un espace de mesure finie (une probabilité), avoir un moment d'ordre élevé est plus exigeant : $L^2\subset L^1$. Sur $\mathbb R$, $\frac1{1+|x|}$ est dans $L^2$ mais pas dans $L^1$, et $\frac{\mathbf 1_{]0,1]}}{\sqrt x}$ est dans $L^1$ mais pas dans $L^2$.
+
+> **Théorème (espaces de Hilbert).** $L^2(\mu)$ muni de $\langle f,g\rangle=\int f\bar g\,d\mu$ est un espace de Hilbert. Dans un Hilbert $H$ : (i) pour $C$ convexe fermé non vide et $x\in H$, il existe un unique $p_C(x)\in C$ tel que $\|x-p_C(x)\|=d(x,C)$ ; (ii) (Riesz) pour toute forme linéaire continue $\varphi$, $\exists!a\in H,\ \forall x,\ \varphi(x)=\langle x,a\rangle$ ; (iii) si $(e_n)$ est une base hilbertienne, $\forall x,\ x=\sum_n\langle x,e_n\rangle e_n$ et $\|x\|^2=\sum_n|\langle x,e_n\rangle|^2$.
+
+> **Définition et proposition (convolution).** Pour $f,g\in L^1(\mathbb R)$, $(f*g)(x)=\int_{\mathbb R}f(x-t)g(t)\,dt$ est définie presque partout, $f*g\in L^1$ et $\|f*g\|_1\le\|f\|_1\|g\|_1$. Si $(\rho_n)$ est une approximation de l'unité ($\rho_n\ge0$, $\int\rho_n=1$, $\forall\delta>0,\ \int_{|t|>\delta}\rho_n\to0$), alors $\rho_n*f\to f$ dans $L^p$ pour $f\in L^p$ ($p<\infty$), et uniformément si $f$ est uniformément continue et bornée.
+
+> **En clair.** $f*\rho_n$ est une moyenne de $f$ pondérée par $\rho_n$ autour de chaque point : on « floute » $f$. La convolée hérite de la régularité de $\rho_n$, et redonne $f$ quand le flou disparaît.
 
 @demo Inégalité de Hölder
 @enonce
@@ -802,17 +966,28 @@ Toute forme linéaire continue sur un Hilbert $H$ s'écrit $x\mapsto\langle x,a\
 @video vO3coCDAKoE développement : H1 est un Hilbert
 @lb annexe:Théorèmes de densité dans les Lp
 
+@bib analyse/integration/espacesLp
+@bib analyse/integration/convolution
+@bib analyse/topologie/hilbert
+
 @sous B7.5 | Transformée de Fourier | heures=3
 @cours
-Pour $f\in L^1(\mathbb R)$ : $\hat f(\xi)=\int_{\mathbb R}f(x)e^{-ix\xi}dx$ (les conventions varient : voir l'annexe de Le Barbenchon).
+Pour $f\in L^1(\mathbb R)$, $\hat f(\xi)=\int_{\mathbb R}f(x)e^{-ix\xi}\,dx$ (les conventions varient d'un livre à l'autre : vérifier les constantes).
 
-> **Propriétés.** $\hat f$ est continue, bornée par $\|f\|_1$, et tend vers $0$ à l'infini (**Riemann-Lebesgue**). $\widehat{f*g}=\hat f\hat g$. Régularité $\leftrightarrow$ décroissance : $\widehat{f'}(\xi)=i\xi\hat f(\xi)$, $\widehat{xf}=i\hat f'$.
+> **Théorème (propriétés).** Pour $f,g\in L^1(\mathbb R)$ :
+> - $\hat f$ est continue, $\|\hat f\|_\infty\le\|f\|_1$, et $\hat f(\xi)\xrightarrow[|\xi|\to+\infty]{}0$ (Riemann-Lebesgue) ;
+> - $\widehat{f*g}=\hat f\,\hat g$ ;
+> - si $x\mapsto xf(x)$ est intégrable, $\hat f$ est $C^1$ et $(\hat f)'=\widehat{-ixf}$ ; si $f$ est $C^1$ avec $f'\in L^1$, $\widehat{f'}(\xi)=i\xi\hat f(\xi)$.
 
-> **Gaussienne.** $\widehat{e^{-x^2/2}}(\xi)=\sqrt{2\pi}\,e^{-\xi^2/2}$.
+> **En clair.** La transformée de Fourier décompose une fonction non périodique en fréquences continues. Elle échange régularité et décroissance, et transforme la convolution (difficile) en produit (facile).
 
-> **Inversion.** Si $f$ et $\hat f$ sont intégrables, $f(x)=\frac1{2\pi}\int\hat f(\xi)e^{ix\xi}d\xi$ presque partout. Donc $\mathcal F$ est injective sur $L^1$.
+> **Proposition.** $\widehat{e^{-x^2/2}}(\xi)=\sqrt{2\pi}\,e^{-\xi^2/2}$ : la gaussienne est, à constante près, sa propre transformée.
 
-**Plancherel** : $\mathcal F$ se prolonge en une isométrie (à constante près) de $L^2$. **Formule de Poisson** : $\sum_nf(n)=\sum_k\hat f(2\pi k)$ sous hypothèses. Lien avec les probabilités : la fonction caractéristique $\varphi_X(t)=E(e^{itX})$ est une transformée de Fourier.
+> **Théorème (inversion).** Si $f\in L^1(\mathbb R)$ et $\hat f\in L^1(\mathbb R)$, alors pour presque tout $x$, $f(x)=\frac1{2\pi}\int_{\mathbb R}\hat f(\xi)e^{ix\xi}\,d\xi$. En particulier $f\mapsto\hat f$ est injective sur $L^1(\mathbb R)$.
+
+> **Théorème (Plancherel).** Pour $f\in L^1\cap L^2$, $\|\hat f\|_2=\sqrt{2\pi}\,\|f\|_2$ ; $f\mapsto\hat f$ se prolonge en une bijection de $L^2(\mathbb R)$ qui multiplie la norme par $\sqrt{2\pi}$.
+
+> **En clair.** Lien avec les probabilités : la fonction caractéristique $\varphi_X(t)=E(e^{itX})$ d'une variable de densité $f$ est $\hat f(-t)$. Formule de Poisson (sous hypothèses) : $\sum_{n\in\mathbb Z}f(n)=\sum_{k\in\mathbb Z}\hat f(2\pi k)$.
 
 @demo Transformée de la gaussienne
 @enonce
@@ -843,19 +1018,27 @@ Non (bestiaire, « L'inclusion $\mathcal F(L^1(\mathbb R))\subset C_0(\mathbb R)
 @comp 6.6
 @comp 6.8
 
+@bib analyse/transformees/fourier
+
 @chapitre B8 | Analyse complexe | phase=2 | heures=10
 @intro
 Les fonctions holomorphes ont des propriétés « magiques » : analytiques, déterminées par leurs valeurs sur un petit ensemble, calcul d'intégrales réelles par les résidus (leçons 235, 236, 243, 245). Les séries « Analyse complexe » de Maths* et « fonctions holomorphes » d'Alpha Math Agreg sont excellentes.
 
 @sous B8.1 | Holomorphie, séries entières, Cauchy-Riemann | heures=3
 @cours
-> **Définition.** $f:U\to\mathbb C$ ($U$ ouvert de $\mathbb C$) est **holomorphe** si $\frac{f(z+h)-f(z)}h$ a une limite quand $h\to0$ dans $\mathbb C$, en tout $z\in U$.
+> **Définition.** Soit $U$ un ouvert de $\mathbb C$. $f:U\to\mathbb C$ est **holomorphe** sur $U$ si en tout $z\in U$, $\frac{f(z+h)-f(z)}{h}$ admet une limite (notée $f'(z)$) quand $h\to0$, $h\in\mathbb C^*$.
 
-> **Cauchy-Riemann.** $f=P+iQ$ est holomorphe ssi elle est $\mathbb R$-différentiable et $\partial_xP=\partial_yQ$, $\partial_yP=-\partial_xQ$ ; autrement dit $\partial_{\bar z}f=0$. Alors $P$ et $Q$ sont harmoniques.
+> **Théorème (Cauchy-Riemann).** Écrivons $f=P+iQ$ avec $P,Q$ réelles. $f$ est holomorphe sur $U$ $\iff f$ est $\mathbb R$-différentiable sur $U$ et
+> $$\frac{\partial P}{\partial x}=\frac{\partial Q}{\partial y},\qquad\frac{\partial P}{\partial y}=-\frac{\partial Q}{\partial x},$$
+> c'est-à-dire $\frac{\partial f}{\partial\bar z}=\frac12\left(\frac{\partial f}{\partial x}+i\frac{\partial f}{\partial y}\right)=0$. Dans ce cas, si $P,Q$ sont $C^2$, elles sont harmoniques ($\Delta P=\Delta Q=0$).
 
-Une série entière est holomorphe sur son disque de convergence. **Exponentielle complexe**, $\cos$, $\sin$ ; **logarithmes** : il n'existe pas de logarithme continu sur $\mathbb C^*$, mais il en existe sur $\mathbb C\setminus\mathbb R_-$ (détermination principale).
+> **En clair.** Être dérivable au sens complexe est très contraignant : la différentielle doit être une similitude (une rotation suivie d'une homothétie). $z\mapsto\bar z$ est $\mathbb R$-linéaire mais pas holomorphe.
 
-**Intégrale curviligne** $\int_\gamma f(z)dz=\int_a^bf(\gamma(t))\gamma'(t)dt$. Si $f$ a une primitive holomorphe $F$, $\int_\gamma f=F(\gamma(b))-F(\gamma(a))$ ; donc l'intégrale sur un lacet est nulle. $\int_{|z|=1}\frac{dz}z=2i\pi\ne0$ : $\frac1z$ n'a pas de primitive sur $\mathbb C^*$.
+> **Proposition.** Une série entière $\sum a_nz^n$ de rayon $R>0$ est holomorphe sur $D(0,R)$, de dérivée $\sum na_nz^{n-1}$. Il n'existe pas de logarithme continu sur $\mathbb C^*$, mais il en existe un, holomorphe, sur $\mathbb C\setminus\mathbb R_-$ (détermination principale).
+
+> **Définition et proposition (intégrale curviligne).** Pour $\gamma:[a,b]\to U$ de classe $C^1$ par morceaux et $f$ continue sur $U$, $\int_\gamma f(z)\,dz=\int_a^bf(\gamma(t))\gamma'(t)\,dt$. Si $f$ admet une primitive holomorphe $F$ sur $U$, $\int_\gamma f=F(\gamma(b))-F(\gamma(a))$, donc $\int_\gamma f=0$ sur tout lacet.
+
+> **En clair.** $\int_{|z|=1}\frac{dz}{z}=\int_0^{2\pi}\frac{ie^{it}}{e^{it}}\,dt=2i\pi\neq0$ : $\frac1z$ n'a pas de primitive sur $\mathbb C^*$. Le « trou » en $0$ est détecté par l'intégrale : c'est l'idée des résidus.
 
 @demo $\int_{|z|=r}\frac{dz}z=2i\pi$
 @enonce
@@ -880,19 +1063,29 @@ Non ; il en existe sur $\mathbb C\setminus\mathbb R_-$, ou sur tout ouvert simpl
 @video IVE0GaWeyww holomorphie des fonctions analytiques (Øljen)
 @video uqwhnDRAhyU graphes de fonctions complexes en 3D
 
+@bib analyse/vc/cauchyriemann
+@bib analyse/vc/topo
+
 @sous B8.2 | Formule de Cauchy et conséquences | heures=4
 @cours
-> **Théorème de Cauchy.** Si $f$ est holomorphe sur un ouvert **étoilé** (ou simplement connexe) $U$, $\int_\gamma f=0$ pour tout lacet $\gamma$ de $U$.
+Soit $U$ un ouvert de $\mathbb C$ et $f:U\to\mathbb C$ holomorphe.
 
-> **Formule de Cauchy.** Si $\bar D(a,r)\subset U$, pour $|z-a|<r$ : $f(z)=\frac1{2i\pi}\int_{|w-a|=r}\frac{f(w)}{w-z}dw$.
+> **Théorème (Cauchy).** Si $U$ est **étoilé** (ou plus généralement simplement connexe), alors $\int_\gamma f(z)\,dz=0$ pour tout lacet $\gamma$ de $U$ $C^1$ par morceaux ; $f$ admet une primitive holomorphe sur $U$.
 
-> **Conséquences.**
-> - **Analyticité** : $f$ est développable en série entière sur tout disque inclus dans $U$ ; donc $C^\infty$, et $f'$ est holomorphe.
-> - **Inégalités de Cauchy** : $|a_n|\le\frac{M(r)}{r^n}$.
-> - **Liouville** : une fonction entière bornée est constante. D'où d'Alembert-Gauss.
-> - **Zéros isolés / prolongement analytique** : sur un ouvert **connexe**, si $f$ s'annule sur une partie ayant un point d'accumulation, $f=0$.
-> - **Principe du maximum** : $|f|$ n'a pas de maximum local sur un ouvert connexe, sauf si $f$ est constante.
-> - **Weierstrass** : une limite uniforme sur tout compact de fonctions holomorphes est holomorphe.
+> **Théorème (formule de Cauchy).** Si $\bar D(a,r)\subset U$, alors
+> $$\forall z\in D(a,r),\quad f(z)=\frac1{2i\pi}\int_{|w-a|=r}\frac{f(w)}{w-z}\,dw.$$
+
+> **En clair.** Les valeurs d'une fonction holomorphe à l'intérieur d'un disque sont entièrement déterminées par ses valeurs sur le bord. Rien de tel pour les fonctions réelles, même $C^\infty$.
+
+> **Théorème (conséquences).**
+> - Analyticité : sur tout disque $D(a,r)\subset U$, $f(z)=\sum_{n\ge0}a_n(z-a)^n$ ; donc $f$ est $C^\infty$ et $f'$ est holomorphe.
+> - Inégalités de Cauchy : si $|f|\le M(r)$ sur $|z-a|=r$, alors $|a_n|\le\frac{M(r)}{r^n}$.
+> - Liouville : une fonction holomorphe sur $\mathbb C$ et bornée est constante. (D'où d'Alembert-Gauss : si $P$ n'a pas de racine, $\frac1P$ est entière et bornée.)
+> - Zéros isolés : si $U$ est **connexe** et $f$ s'annule sur une partie de $U$ ayant un point d'accumulation dans $U$, alors $f=0$ sur $U$.
+> - Principe du maximum : si $U$ est connexe et $|f|$ admet un maximum local en un point de $U$, $f$ est constante.
+> - Weierstrass : si $f_n\to f$ uniformément sur tout compact de $U$ et les $f_n$ sont holomorphes, $f$ est holomorphe et $f_n'\to f'$ uniformément sur tout compact.
+
+> **En clair.** Une fonction holomorphe est extrêmement rigide : connaître $f$ sur un petit segment suffit à la connaître partout (prolongement analytique). C'est ce qui rend l'analyse complexe si puissante pour calculer.
 
 @demo Le théorème de Liouville et d'Alembert-Gauss
 @enonce
@@ -933,17 +1126,25 @@ Non (Liouville) : $\sin(iy)=i\sinh y$.
 @video NAIWvdMwyGo
 @video SzBet_NDR5c Liouville (oral X-ENS, Maths*)
 
+@bib analyse/vc/cauchy
+@bib analyse/vc/gdsthms
+@bib analyse/vc/zeros
+@bib analyse/vc/suites
+
 @sous B8.3 | Singularités et théorème des résidus | heures=3
 @cours
-Une **singularité isolée** $a$ de $f$ est : **éliminable** ($f$ bornée près de $a$), un **pôle** ($|f|\to\infty$), ou **essentielle** (sinon ; Casorati-Weierstrass : l'image d'un voisinage épointé est dense). Développement de **Laurent** $f(z)=\sum_{n\in\mathbb Z}a_n(z-a)^n$ ; le **résidu** est $a_{-1}$.
+> **Définition (singularités isolées).** Soit $f$ holomorphe sur $D(a,r)\setminus\{a\}$. Le point $a$ est une singularité **éliminable** si $f$ se prolonge holomorphiquement en $a$ (de façon équivalente : $f$ est bornée près de $a$) ; un **pôle** si $|f(z)|\to+\infty$ quand $z\to a$ ; une singularité **essentielle** sinon. Dans tous les cas, $f(z)=\sum_{n\in\mathbb Z}a_n(z-a)^n$ (série de Laurent) sur $D(a,r)\setminus\{a\}$, et le **résidu** est $\operatorname{Res}(f,a)=a_{-1}$.
 
-Calcul : pôle simple $\operatorname{Res}(f,a)=\lim(z-a)f(z)$ ; pour $f=\frac gh$ avec $h(a)=0$, $h'(a)\ne0$ : $\frac{g(a)}{h'(a)}$.
+> **En clair.** Un pôle est un point où $f$ explose comme $\frac1{(z-a)^k}$ ; une singularité essentielle est bien pire : $e^{1/z}$ en $0$ prend toutes les valeurs non nulles près de $0$ (Casorati-Weierstrass : l'image d'un voisinage épointé est dense).
 
-> **Théorème des résidus.** Si $f$ est holomorphe sur $U$ étoilé privé d'un ensemble fini $S$, et $\gamma$ un lacet de $U\setminus S$ : $\int_\gamma f=2i\pi\sum_{a\in S}\operatorname{Ind}_\gamma(a)\operatorname{Res}(f,a)$.
+> **Proposition (calcul des résidus).** Si $a$ est un pôle simple, $\operatorname{Res}(f,a)=\lim_{z\to a}(z-a)f(z)$. Si $f=\frac gh$ avec $g,h$ holomorphes près de $a$, $h(a)=0$ et $h'(a)\neq0$, alors $\operatorname{Res}(f,a)=\frac{g(a)}{h'(a)}$.
 
-Applications : intégrales $\int_0^{2\pi}R(\cos t,\sin t)dt$, $\int_{\mathbb R}\frac{P}{Q}$, $\int_{\mathbb R}\frac{e^{ix}}{1+x^2}dx=\frac\pi e$, sommes de séries ($\zeta(2)$), **principe de l'argument**, théorème de Rouché.
+> **Théorème (des résidus).** Soient $U$ un ouvert étoilé, $S\subset U$ fini, $f$ holomorphe sur $U\setminus S$, et $\gamma$ un lacet $C^1$ par morceaux de $U\setminus S$. Alors
+> $$\int_\gamma f(z)\,dz=2i\pi\sum_{a\in S}\operatorname{Ind}_\gamma(a)\,\operatorname{Res}(f,a),\qquad\text{où }\operatorname{Ind}_\gamma(a)=\frac1{2i\pi}\int_\gamma\frac{dz}{z-a}\in\mathbb Z.$$
 
-Fonctions spéciales : $\Gamma$ (prolongement méromorphe, **formule des compléments** $\Gamma(z)\Gamma(1-z)=\frac\pi{\sin\pi z}$), $\zeta$.
+> **En clair.** Pour calculer une intégrale sur un contour, il suffit de connaître le coefficient $a_{-1}$ de chaque singularité entourée, compté autant de fois que le contour tourne autour. Applications : $\int_0^{2\pi}R(\cos t,\sin t)\,dt$, $\int_{\mathbb R}\frac{P}{Q}$, $\int_{\mathbb R}\frac{\cos x}{1+x^2}\,dx=\frac\pi e$, sommes de séries, principe de l'argument, théorème de Rouché.
+
+> **Proposition (fonction $\Gamma$).** $\Gamma$ se prolonge en une fonction méromorphe sur $\mathbb C$, avec des pôles simples en $0,-1,-2,\dots$, et vérifie la formule des compléments : $\forall z\in\mathbb C\setminus\mathbb Z,\ \Gamma(z)\Gamma(1-z)=\frac{\pi}{\sin(\pi z)}$.
 
 @demo $\int_{-\infty}^{+\infty}\frac{dx}{1+x^2}=\pi$ par les résidus
 @enonce
@@ -978,3 +1179,7 @@ $\Gamma(z)\Gamma(1-z)=\frac\pi{\sin(\pi z)}$.
 @lb dev:Formule des compléments
 @lb dev:Prolongement de la fonction Zéta
 @lb lecon:265
+
+@bib analyse/vc/singularites
+@bib analyse/vc/residus
+

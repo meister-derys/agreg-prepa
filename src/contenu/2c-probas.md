@@ -4,19 +4,34 @@ Le chapitre décisif pour l'option A. On reprend P1 dans le cadre de la théorie
 
 @sous P2.1 | Variables aléatoires réelles, lois, densités | heures=3
 @cours
-Une **variable aléatoire** est une fonction mesurable $X:(\Omega,\mathcal A)\to(\mathbb R,\mathcal B(\mathbb R))$. Sa **loi** $P_X(B)=P(X\in B)$ est une mesure de probabilité sur $\mathbb R$.
+Soit $(\Omega,\mathcal A,P)$ un espace probabilisé.
 
-> **Fonction de répartition.** $F_X(x)=P(X\le x)$ est croissante, continue à droite, de limites $0$ et $1$, et **caractérise la loi** (unicité des mesures). $P(X=x)=F_X(x)-F_X(x^-)$.
+> **Définition.** Une **variable aléatoire réelle** est une application $X:\Omega\to\mathbb R$ telle que $\forall B\in\mathcal B(\mathbb R),\ X^{-1}(B)=\{X\in B\}\in\mathcal A$. Sa **loi** est la probabilité $P_X$ sur $(\mathbb R,\mathcal B(\mathbb R))$ définie par $P_X(B)=P(X\in B)$.
 
-Une loi est **à densité** $f$ si $P(X\in B)=\int_Bf\,d\lambda$ ; alors $F_X$ est continue et $F_X'=f$ aux points de continuité de $f$.
+> **En clair.** On oublie l'univers $\Omega$ et on ne garde que la façon dont la masse de probabilité se répartit sur la droite réelle.
 
-> **Théorème de transfert.** $E(\varphi(X))=\int_{\mathbb R}\varphi\,dP_X$, soit $\int\varphi(x)f(x)\,dx$ dans le cas à densité (si l'intégrale converge absolument).
+> **Théorème (fonction de répartition).** $F_X(x)=P(X\le x)$ est croissante, continue à droite, de limite $0$ en $-\infty$ et $1$ en $+\infty$, et $\forall x,\ P(X=x)=F_X(x)-F_X(x^-)$. Deux variables ont la même loi $\iff$ elles ont la même fonction de répartition.
 
-**Méthode de la fonction test.** Pour trouver la loi de $Y=g(X)$ : on cherche $f_Y$ telle que $E(h(Y))=\int h(y)f_Y(y)dy$ pour toute $h$ continue bornée, par changement de variable dans $E(h(g(X)))$.
+> **Définition.** $X$ est **à densité** s'il existe $f:\mathbb R\to\mathbb R_+$ intégrable, d'intégrale $1$, telle que $\forall B\in\mathcal B(\mathbb R),\ P(X\in B)=\int_Bf(x)\,dx$. Alors $F_X$ est continue, et $F_X'(x)=f(x)$ en tout point où $f$ est continue.
 
-**Lois usuelles à densité** : uniforme $\mathcal U([a,b])$, exponentielle $\mathcal E(\lambda)$ (sans mémoire), normale $\mathcal N(m,\sigma^2)$, Gamma, Cauchy (sans espérance), loi du $\chi^2$.
+> **En clair.** La densité est une « masse par unité de longueur » : $P(X\in[x,x+h])\approx f(x)h$. Une variable à densité ne charge aucun point : $P(X=x)=0$ pour tout $x$.
 
-**Simulation** : si $U\sim\mathcal U([0,1])$ et $F$ est continue strictement croissante, $F^{-1}(U)$ a pour fonction de répartition $F$ (inversion) ; Box-Müller pour les gaussiennes.
+> **Théorème (transfert).** Pour $\varphi:\mathbb R\to\mathbb R$ borélienne, $\varphi(X)$ est intégrable $\iff\int_{\mathbb R}|\varphi|\,dP_X<+\infty$, et alors $E(\varphi(X))=\int_{\mathbb R}\varphi\,dP_X$, soit $E(\varphi(X))=\int_{\mathbb R}\varphi(x)f(x)\,dx$ si $X$ a pour densité $f$.
+
+> **Méthode (fonction test).** Pour trouver la loi de $Y=g(X)$, on cherche $f_Y$ telle que, pour toute $h$ continue bornée, $E(h(Y))=\int h(y)f_Y(y)\,dy$, en faisant un changement de variable dans $E(h(g(X)))=\int h(g(x))f_X(x)\,dx$.
+
+> **Proposition (lois usuelles à densité).**
+>
+> | Loi | Densité | $E(X)$ | $V(X)$ |
+> |---|---|---|---|
+> | $\mathcal U([a,b])$ | $\frac1{b-a}\mathbf 1_{[a,b]}(x)$ | $\frac{a+b}2$ | $\frac{(b-a)^2}{12}$ |
+> | $\mathcal E(\lambda)$ | $\lambda e^{-\lambda x}\mathbf 1_{x\ge0}$ | $\frac1\lambda$ | $\frac1{\lambda^2}$ |
+> | $\mathcal N(m,\sigma^2)$ | $\frac1{\sigma\sqrt{2\pi}}e^{-\frac{(x-m)^2}{2\sigma^2}}$ | $m$ | $\sigma^2$ |
+> | Cauchy | $\frac1{\pi(1+x^2)}$ | n'existe pas | n'existe pas |
+
+> **En clair.** Exponentielle : durée de vie sans vieillissement ($P(X>s+t\mid X>s)=P(X>t)$). Normale : somme de nombreux petits effets indépendants (TCL). Cauchy : contre-exemple universel, sans espérance.
+
+> **Proposition (simulation par inversion).** Si $U\sim\mathcal U([0,1])$ et $F$ est une fonction de répartition continue strictement croissante, alors $F^{-1}(U)$ a pour fonction de répartition $F$.
 
 @demo Méthode d'inversion
 @enonce
@@ -55,19 +70,30 @@ $P(X>s+t\mid X>s)=P(X>t)$.
 @video vjPh1EBkxCI
 @video WhylrOzOiTE
 
+@bib proba/va4-vacontinue
+@bib proba/va5-vacontinueusuelles
+@bib proba/va1-generale | répartition
+@bib proba/vectalea | continus
+
 @sous P2.2 | Indépendance, fonction caractéristique | heures=3
 @cours
-> **Indépendance.** $X_1,\dots,X_n$ sont indépendantes si $P(X_1\in B_1,\dots,X_n\in B_n)=\prod P(X_i\in B_i)$ pour tous boréliens ; de façon équivalente, la loi du vecteur est le **produit** des lois. À densité : la densité jointe est le produit des densités. Alors $E(\prod g_i(X_i))=\prod E(g_i(X_i))$.
+> **Définition.** Des variables aléatoires réelles $X_1,\dots,X_n$ sont **indépendantes** si
+> $$\forall(B_1,\dots,B_n)\in\mathcal B(\mathbb R)^n,\quad P(X_1\in B_1,\dots,X_n\in B_n)=\prod_{i=1}^nP(X_i\in B_i),$$
+> c'est-à-dire si la loi du vecteur $(X_1,\dots,X_n)$ est le produit $P_{X_1}\otimes\dots\otimes P_{X_n}$.
 
-La loi de $X+Y$ ($X$, $Y$ indépendantes à densité) a pour densité la **convolée** $f_X*f_Y$.
+> **Théorème.** Si $X_1,\dots,X_n$ sont indépendantes et $g_1,\dots,g_n$ boréliennes avec $g_i(X_i)$ intégrables, alors $E\left(\prod_ig_i(X_i)\right)=\prod_iE(g_i(X_i))$. Si $X_i$ a pour densité $f_i$, les $X_i$ sont indépendantes $\iff(X_1,\dots,X_n)$ a pour densité $(x_1,\dots,x_n)\mapsto\prod_if_i(x_i)$. Si $X,Y$ sont indépendantes à densités $f_X,f_Y$, $X+Y$ a pour densité $f_X*f_Y$.
 
-> **Fonction caractéristique.** $\varphi_X(t)=E(e^{itX})$. Elle est continue, $|\varphi_X|\le1$, $\varphi_X(0)=1$, et elle **caractérise la loi**. Si $X$ et $Y$ sont indépendantes, $\varphi_{X+Y}=\varphi_X\varphi_Y$.
+> **En clair.** Indépendantes : connaître la valeur de l'une ne change rien à la loi des autres. Les probabilités et les espérances de produits se factorisent ; la loi d'une somme est une convolution.
 
-> **Moments.** Si $E|X|^n<\infty$, $\varphi_X$ est $C^n$ et $\varphi_X^{(k)}(0)=i^kE(X^k)$. En particulier $\varphi_X(t)=1+itE(X)-\frac{t^2}2E(X^2)+o(t^2)$ si $X\in L^2$.
+> **Définition et théorème (fonction caractéristique).** $\varphi_X(t)=E(e^{itX})$, $t\in\mathbb R$. Elle est continue, $|\varphi_X|\le1$, $\varphi_X(0)=1$, et elle **caractérise la loi** : $\varphi_X=\varphi_Y\iff P_X=P_Y$. Si $X$ et $Y$ sont indépendantes, $\varphi_{X+Y}=\varphi_X\varphi_Y$.
 
-Exemples : $\varphi_{\mathcal N(0,1)}(t)=e^{-t^2/2}$ (voir B7.5), $\varphi_{\mathcal P(\lambda)}(t)=e^{\lambda(e^{it}-1)}$, $\varphi_{\text{Cauchy}}(t)=e^{-|t|}$.
+> **En clair.** C'est la transformée de Fourier de la loi. Comme pour la fonction génératrice, elle transforme la somme de variables indépendantes en produit, mais elle existe pour toute variable.
 
-**Formule d'inversion** : si $\varphi_X$ est intégrable, $X$ a la densité $f(x)=\frac1{2\pi}\int e^{-itx}\varphi_X(t)dt$ (développement de Le Barbenchon).
+> **Théorème (moments).** Si $E(|X|^n)<+\infty$, alors $\varphi_X$ est de classe $C^n$ et $\forall k\le n,\ \varphi_X^{(k)}(0)=i^kE(X^k)$. En particulier, si $E(X^2)<+\infty$, $\varphi_X(t)=1+itE(X)-\frac{t^2}2E(X^2)+o(t^2)$ quand $t\to0$.
+
+> **Proposition (exemples).** $\varphi_{\mathcal N(0,1)}(t)=e^{-t^2/2}$ ; $\varphi_{\mathcal N(m,\sigma^2)}(t)=e^{imt-\sigma^2t^2/2}$ ; $\varphi_{\mathcal P(\lambda)}(t)=e^{\lambda(e^{it}-1)}$ ; Cauchy : $e^{-|t|}$.
+
+> **Théorème (inversion).** Si $\varphi_X$ est intégrable sur $\mathbb R$, $X$ admet la densité continue $f(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}\varphi_X(t)\,dt$.
 
 @demo Somme de gaussiennes indépendantes
 @enonce
@@ -107,21 +133,29 @@ La convolée $f_X*f_Y$.
 @video F959ok2dKTY
 @lb dev:Formule d’inversion de la fonction caractéristique
 
+@bib proba/va1-generale | génératrice
+@bib proba/va1-generale | caractéristique
+
 @sous P2.3 | Modes de convergence, lois des grands nombres | heures=4
 @cours
-Pour une suite $(X_n)$ et $X$ :
-- **presque sûre** : $P(X_n\to X)=1$ ;
-- **dans $L^p$** : $E|X_n-X|^p\to0$ ;
-- **en probabilité** : $\forall\varepsilon>0$, $P(|X_n-X|>\varepsilon)\to0$ ;
-- **en loi** : $E(h(X_n))\to E(h(X))$ pour toute $h$ continue bornée.
+Soient $(X_n)$ et $X$ des variables aléatoires réelles sur $(\Omega,\mathcal A,P)$.
 
-> **Liens.** p.s. $\Rightarrow$ en probabilité $\Rightarrow$ en loi ; $L^p\Rightarrow$ en probabilité. Une suite qui converge en probabilité a une sous-suite qui converge p.s. En loi vers une **constante** $\Rightarrow$ en probabilité. Les autres implications sont fausses.
+> **Définition (modes de convergence).**
+> - Presque sûre : $P\big(\{\omega:X_n(\omega)\to X(\omega)\}\big)=1$.
+> - Dans $L^p$ ($p\ge1$) : $E(|X_n-X|^p)\to0$.
+> - En probabilité : $\forall\varepsilon>0,\ P(|X_n-X|>\varepsilon)\to0$.
+> - En loi : $E(h(X_n))\to E(h(X))$ pour toute $h:\mathbb R\to\mathbb R$ continue bornée.
 
-Outils : Borel-Cantelli (pour montrer une convergence p.s. : $\sum P(|X_n-X|>\varepsilon)<\infty$), Markov, convergence dominée (de p.s. à $L^1$ sous domination ; uniforme intégrabilité).
+> **En clair.** P.s. : presque chaque trajectoire converge. $L^p$ : l'écart moyen tend vers $0$. En probabilité : les grands écarts deviennent rares. En loi : seules les lois se rapprochent ; les variables elles-mêmes peuvent n'avoir rien à voir (on peut même changer d'espace).
 
-> **Loi forte des grands nombres.** Si $(X_n)$ est i.i.d. et $E|X_1|<\infty$, $\bar X_n\to E(X_1)$ presque sûrement (et dans $L^1$).
+> **Théorème (liens).** p.s. $\Rightarrow$ en probabilité ; $L^p\Rightarrow$ en probabilité ; en probabilité $\Rightarrow$ en loi. Si $X_n\to X$ en probabilité, une sous-suite converge presque sûrement. Si $X_n\to c$ en loi avec $c$ constante, alors $X_n\to c$ en probabilité. Les autres implications sont fausses en général.
 
-Preuve facile sous hypothèse $L^4$ (Borel-Cantelli avec $E(\bar X_n-m)^4=O(1/n^2)$) ; le cas $L^1$ est plus difficile (Etemadi, ou martingales). Applications : méthode de Monte-Carlo, estimateurs consistants, théorème de Glivenko-Cantelli, polynômes de Bernstein.
+> **Méthode.** Pour une convergence p.s. : montrer $\forall\varepsilon>0,\ \sum_nP(|X_n-X|>\varepsilon)<+\infty$ et appliquer Borel-Cantelli. Pour passer de p.s. à $L^1$ : convergence dominée (ou uniforme intégrabilité).
+
+> **Théorème (loi forte des grands nombres).** Si $(X_n)_{n\ge1}$ est une suite de variables **indépendantes et de même loi**, avec $E(|X_1|)<+\infty$, alors
+> $$\bar X_n=\frac1n\sum_{k=1}^nX_k\xrightarrow[n\to+\infty]{}E(X_1)\quad\text{presque sûrement et dans }L^1.$$
+
+> **En clair.** La moyenne empirique converge vers l'espérance sur presque toute réalisation, pas seulement « avec grande probabilité ». Sous l'hypothèse plus forte $E(X_1^4)<\infty$, la preuve est courte : $E\big((\bar X_n-m)^4\big)=O(n^{-2})$, Markov, puis Borel-Cantelli. Applications : méthode de Monte-Carlo, consistance des estimateurs, Glivenko-Cantelli.
 
 @demo Convergence en probabilité implique convergence en loi
 @enonce
@@ -161,19 +195,27 @@ Non : $\bar X_n$ suit encore la loi de Cauchy (fonction caractéristique $e^{-|t
 @video 0Y-iy-XIYmo
 @video yo_FK7C9KaE
 
+@bib proba/probalimites | notions
+@bib proba/probalimites | grands nombres
+@bib proba/probalimites | Borel
+
 @sous P2.4 | Convergence en loi, théorème central limite | heures=3
 @cours
-> **Théorème de Lévy.** $X_n\to X$ en loi $\iff\varphi_{X_n}(t)\to\varphi_X(t)$ pour tout $t$. (Et si $\varphi_{X_n}$ converge simplement vers une fonction $\varphi$ **continue en 0**, $\varphi$ est une fonction caractéristique et il y a convergence en loi.)
+> **Théorème (caractérisations de la convergence en loi).** Les assertions suivantes sont équivalentes : (i) $X_n\to X$ en loi ; (ii) $F_{X_n}(x)\to F_X(x)$ en tout point $x$ où $F_X$ est continue ; (iii) (Lévy) $\forall t\in\mathbb R,\ \varphi_{X_n}(t)\to\varphi_X(t)$. Pour des variables à valeurs dans $\mathbb Z$ : $X_n\to X$ en loi $\iff\forall k\in\mathbb Z,\ P(X_n=k)\to P(X=k)$.
 
-Autres caractérisations : $F_{X_n}(x)\to F_X(x)$ en tout point de **continuité** de $F_X$ ; pour des variables entières, $P(X_n=k)\to P(X=k)$ pour tout $k$.
+> **Théorème (Lévy, forme forte).** Si $\varphi_{X_n}$ converge simplement vers une fonction $\varphi$ **continue en $0$**, alors $\varphi$ est la fonction caractéristique d'une variable $X$ et $X_n\to X$ en loi.
 
-> **Théorème central limite.** Si $(X_n)$ est i.i.d. de carré intégrable, $m=E(X_1)$, $\sigma^2=V(X_1)>0$ : $\sqrt n\,\frac{\bar X_n-m}\sigma\to\mathcal N(0,1)$ en loi.
+> **Théorème (central limite).** Soit $(X_n)_{n\ge1}$ une suite i.i.d. avec $E(X_1^2)<+\infty$, $m=E(X_1)$ et $\sigma^2=V(X_1)>0$. Alors
+> $$\sqrt n\,\frac{\bar X_n-m}{\sigma}=\frac{X_1+\dots+X_n-nm}{\sigma\sqrt n}\xrightarrow[n\to+\infty]{\text{loi}}\mathcal N(0,1),$$
+> c'est-à-dire $\forall a<b,\ P\left(a\le\sqrt n\frac{\bar X_n-m}\sigma\le b\right)\to\int_a^b\frac{e^{-x^2/2}}{\sqrt{2\pi}}\,dx$.
 
-Exemples d'approximations : binomiale $\to$ Poisson ($np\to\lambda$), binomiale $\to$ normale (Moivre-Laplace), Poisson $\to$ normale, hypergéométrique $\to$ binomiale, géométrique$/n\to$ exponentielle.
+> **En clair.** La loi des grands nombres dit que $\bar X_n-m\to0$ ; le TCL dit à quelle vitesse et avec quelle forme : les fluctuations sont d'ordre $\frac\sigma{\sqrt n}$ et suivent une gaussienne, **quelle que soit** la loi de départ. Preuve : $\varphi_{\sqrt n(\bar X_n-m)/\sigma}(t)=\left(1-\frac{t^2}{2n}+o\!\left(\frac1n\right)\right)^n\to e^{-t^2/2}$, puis Lévy.
 
-**Lemme de Slutsky** : si $X_n\to X$ en loi et $Y_n\to c$ (constante) en probabilité, $X_n+Y_n\to X+c$ et $X_nY_n\to cX$ en loi. **Méthode delta.**
+> **Proposition (approximations classiques).** $\mathcal B(n,p_n)\to\mathcal P(\lambda)$ en loi si $np_n\to\lambda$ ; Moivre-Laplace : si $S_n\sim\mathcal B(n,p)$, $\frac{S_n-np}{\sqrt{np(1-p)}}\to\mathcal N(0,1)$ ; si $X_n\sim\mathcal G(\frac\lambda n)$, $\frac{X_n}n\to\mathcal E(\lambda)$.
 
-Applications : intervalles de confiance asymptotiques ($\bar X_n\pm1{,}96\frac{\hat\sigma_n}{\sqrt n}$), formule de Stirling par le TCL (développement Alpha Math Agreg).
+> **Lemme (Slutsky).** Si $X_n\to X$ en loi et $Y_n\to c$ en probabilité ($c$ constante), alors $X_n+Y_n\to X+c$ et $X_nY_n\to cX$ en loi.
+
+> **En clair.** On peut remplacer un paramètre inconnu par un estimateur consistant sans changer la loi limite. Intervalle de confiance asymptotique de niveau $95\,\%$ pour $m$ : $\left[\bar X_n-1{,}96\frac{\hat\sigma_n}{\sqrt n},\ \bar X_n+1{,}96\frac{\hat\sigma_n}{\sqrt n}\right]$.
 
 @demo Le théorème central limite par les fonctions caractéristiques
 @enonce
@@ -217,17 +259,28 @@ $\hat p_n\pm1{,}96\sqrt{\hat p_n(1-\hat p_n)/n}$.
 @video q4E71Vk5Plo développement : Stirling avec le TCL (Alpha Math Agreg)
 @lb dev:Théorème Central Limite
 
+@bib proba/probalimites | central
+@bib proba/probalimites | Poisson
+
 @sous P2.5 | Vecteurs gaussiens, espérance conditionnelle | heures=3
 @cours
-> **Vecteur gaussien.** $X=(X_1,\dots,X_d)$ est gaussien si **toute combinaison linéaire** $\langle a,X\rangle$ suit une loi normale (éventuellement dégénérée). Sa loi est déterminée par sa moyenne $m$ et sa matrice de covariance $\Gamma$ : $\varphi_X(t)=e^{i\langle t,m\rangle-\frac12{}^tt\Gamma t}$.
+> **Définition.** Un vecteur aléatoire $X=(X_1,\dots,X_d)$ est **gaussien** si pour tout $a\in\mathbb R^d$, $\langle a,X\rangle=\sum_ia_iX_i$ suit une loi normale (éventuellement dégénérée, c'est-à-dire constante).
 
-> **Indépendance.** Les composantes d'un vecteur gaussien sont indépendantes ssi $\Gamma$ est diagonale. Attention : deux variables gaussiennes ne forment pas forcément un vecteur gaussien ($X$ et $\varepsilon X$ avec $\varepsilon=\pm1$ indépendant).
+> **Théorème.** Si $X$ est gaussien, de moyenne $m=E(X)$ et de matrice de covariance $\Gamma=\big(\operatorname{Cov}(X_i,X_j)\big)_{i,j}$, alors $\forall t\in\mathbb R^d,\ \varphi_X(t)=E\big(e^{i\langle t,X\rangle}\big)=\exp\left(i\langle t,m\rangle-\frac12{}^t\!t\,\Gamma\,t\right)$ ; la loi de $X$ est donc déterminée par $(m,\Gamma)$, notée $\mathcal N_d(m,\Gamma)$. $\Gamma$ est symétrique positive. Si $\Gamma$ est inversible, $X$ a pour densité
+> $$f(x)=\frac{1}{(2\pi)^{d/2}\sqrt{\det\Gamma}}\exp\left(-\frac12{}^t(x-m)\,\Gamma^{-1}(x-m)\right).$$
+> Pour $A\in\mathcal M_{k,d}(\mathbb R)$ et $b\in\mathbb R^k$, $AX+b\sim\mathcal N_k(Am+b,A\Gamma\,{}^t\!A)$.
 
-$\Gamma$ est symétrique positive ; si elle est inversible, $X$ a la densité $\frac{1}{(2\pi)^{d/2}\sqrt{\det\Gamma}}e^{-\frac12{}^t(x-m)\Gamma^{-1}(x-m)}$. Image par $x\mapsto Ax+b$ : gaussien de paramètres $(Am+b,A\Gamma{}^tA)$. **Théorème de Cochran**, lois $\chi^2$ et de Student : base des tests sur les échantillons gaussiens.
+> **Théorème (indépendance).** Si $X$ est un vecteur gaussien, ses composantes $X_1,\dots,X_d$ sont indépendantes $\iff\Gamma$ est diagonale.
 
-> **Espérance conditionnelle.** Pour $X\in L^2$ et une sous-tribu $\mathcal B$, $E(X\mid\mathcal B)$ est la **projection orthogonale** de $X$ sur $L^2(\mathcal B)$ : l'unique variable $\mathcal B$-mesurable $Y$ telle que $E(XZ)=E(YZ)$ pour toute $Z$ $\mathcal B$-mesurable bornée. Elle s'étend à $L^1$.
+> **Attention.** Il faut que le **vecteur** soit gaussien, pas seulement chaque composante. Si $X\sim\mathcal N(0,1)$ et $\varepsilon=\pm1$ (équiprobable) est indépendante de $X$, alors $Y=\varepsilon X\sim\mathcal N(0,1)$ et $\operatorname{Cov}(X,Y)=0$, mais $X$ et $Y$ ne sont pas indépendantes ($|X|=|Y|$), et $X+Y$ n'est pas gaussienne ($P(X+Y=0)=\frac12$).
 
-Propriétés : linéarité, $E(E(X\mid\mathcal B))=E(X)$, $E(X\mid\mathcal B)=E(X)$ si $X$ est indépendante de $\mathcal B$, $E(ZX\mid\mathcal B)=ZE(X\mid\mathcal B)$ si $Z$ est $\mathcal B$-mesurable bornée. Cas discret : $E(X\mid Y)=\sum_y E(X\mid Y=y)\mathbb 1_{Y=y}$.
+> **En clair.** Dans le monde gaussien, « non corrélé » équivaut à « indépendant » : tout est déterminé par les moyennes et les covariances, c'est-à-dire par de la géométrie euclidienne. C'est la base du théorème de Cochran et des tests sur échantillons gaussiens (lois du $\chi^2$ et de Student).
+
+> **Définition et théorème (espérance conditionnelle).** Soit $\mathcal B\subset\mathcal A$ une sous-tribu et $X\in L^2(\Omega,\mathcal A,P)$. $E(X\mid\mathcal B)$ est la projection orthogonale de $X$ sur le sous-espace fermé $L^2(\Omega,\mathcal B,P)$ : c'est l'unique (p.s.) variable $Y$, $\mathcal B$-mesurable et de carré intégrable, telle que $E(XZ)=E(YZ)$ pour toute $Z$ $\mathcal B$-mesurable bornée. La définition s'étend à $X\in L^1$.
+
+> **En clair.** $E(X\mid\mathcal B)$ est la meilleure prédiction de $X$ (au sens des moindres carrés) quand on ne connaît que l'information contenue dans $\mathcal B$.
+
+> **Proposition.** Linéarité ; $E\big(E(X\mid\mathcal B)\big)=E(X)$ ; si $X$ est indépendante de $\mathcal B$, $E(X\mid\mathcal B)=E(X)$ ; si $Z$ est $\mathcal B$-mesurable bornée, $E(ZX\mid\mathcal B)=Z\,E(X\mid\mathcal B)$. Cas discret : si $Y$ prend les valeurs $y$ avec $P(Y=y)>0$, $E(X\mid Y)=\sum_yE(X\mid Y=y)\mathbf 1_{\{Y=y\}}$.
 
 @demo Espérance conditionnelle et meilleure approximation
 @enonce
@@ -271,17 +324,23 @@ Le programme spécifique de l'option A, utile surtout pour l'épreuve de modéli
 
 @sous P3.1 | Estimation | heures=4
 @cours
-**Modèle statistique** $(P_\theta)_{\theta\in\Theta}$ ; échantillon $X_1,\dots,X_n$ i.i.d. de loi $P_\theta$. Un **estimateur** est une fonction mesurable de l'échantillon.
+> **Définition.** Un **modèle statistique** est une famille de lois $(P_\theta)_{\theta\in\Theta}$ ; on observe un échantillon $X_1,\dots,X_n$ i.i.d. de loi $P_\theta$, $\theta$ inconnu. Un **estimateur** de $g(\theta)$ est une variable $\hat\theta_n=T_n(X_1,\dots,X_n)$ avec $T_n$ mesurable (ne dépendant pas de $\theta$).
 
-Qualités : **biais** $E_\theta(\hat\theta_n)-\theta$ ; **consistance** ($\hat\theta_n\to\theta$ en probabilité, ou p.s. : consistance forte) ; **risque quadratique** $E_\theta((\hat\theta_n-\theta)^2)=V(\hat\theta_n)+\text{biais}^2$ ; **normalité asymptotique** $\sqrt n(\hat\theta_n-\theta)\to\mathcal N(0,\sigma^2(\theta))$.
+> **Définition (qualités).** Pour tout $\theta\in\Theta$ :
+> - biais : $b_\theta(\hat\theta_n)=E_\theta(\hat\theta_n)-g(\theta)$ ; sans biais si $b_\theta=0$ ;
+> - consistance : $\hat\theta_n\to g(\theta)$ en probabilité sous $P_\theta$ (forte si p.s.) ;
+> - risque quadratique : $R_\theta(\hat\theta_n)=E_\theta\big((\hat\theta_n-g(\theta))^2\big)=V_\theta(\hat\theta_n)+b_\theta(\hat\theta_n)^2$ ;
+> - normalité asymptotique : $\sqrt n\,(\hat\theta_n-g(\theta))\to\mathcal N(0,\sigma^2(\theta))$ en loi.
 
-> **Méthodes.** Méthode des **moments** (on égale moments théoriques et empiriques, consistance par la LFGN) ; **maximum de vraisemblance** (on maximise $L(\theta)=\prod f_\theta(X_i)$, souvent via $\ln L$).
+> **En clair.** On cherche une fonction des données qui tombe près de la vraie valeur, quelle qu'elle soit. Le risque quadratique sépare deux sources d'erreur : la dispersion (variance) et le décalage systématique (biais).
 
-Exemples : $\bar X_n$ pour $E(X)$ ; $S_n^2=\frac1{n-1}\sum(X_i-\bar X_n)^2$ est sans biais pour $\sigma^2$ ; pour $\mathcal U([0,\theta])$, l'EMV est $\max X_i$, biaisé, de risque $O(1/n^2)$.
+> **Méthodes.** Moments : on résout $E_\theta(X_1^k)=\frac1n\sum_iX_i^k$ en $\theta$ ; la consistance vient de la loi des grands nombres. Maximum de vraisemblance : $\hat\theta_n$ maximise $L_n(\theta)=\prod_{i=1}^nf_\theta(X_i)$ (densité ou probabilité), en pratique $\ln L_n$.
 
-> **Intervalles de confiance.** Exacts dans le modèle gaussien (lois de Student et du $\chi^2$, Cochran), asymptotiques par le TCL et Slutsky, non asymptotiques par Bienaymé-Tchebychev ou Hoeffding.
+> **Exemples.** $\bar X_n$ est sans biais et fortement consistant pour $E_\theta(X_1)$. $S_n^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X_n)^2$ est sans biais pour $V_\theta(X_1)$. Pour $\mathcal U([0,\theta])$, l'EMV est $M_n=\max_iX_i$, avec $E_\theta(M_n)=\frac n{n+1}\theta$ et un risque en $O(n^{-2})$.
 
-**Estimation de la fonction de répartition** : $F_n(x)=\frac1n\sum\mathbb 1_{X_i\le x}$ ; Glivenko-Cantelli : $\sup_x|F_n(x)-F(x)|\to0$ p.s.
+> **Définition (intervalle de confiance).** $[A_n,B_n]$ (bornes calculables à partir des données) est un intervalle de confiance de niveau $1-\alpha$ pour $g(\theta)$ si $\forall\theta,\ P_\theta\big(g(\theta)\in[A_n,B_n]\big)\ge1-\alpha$ ; asymptotique si cela vaut à la limite $n\to\infty$. On les construit exactement dans le modèle gaussien (Student, $\chi^2$), asymptotiquement par le TCL et Slutsky, ou sans asymptotique par Bienaymé-Tchebychev ou Hoeffding.
+
+> **Théorème (Glivenko-Cantelli).** Avec $F_n(x)=\frac1n\sum_{i=1}^n\mathbf 1_{\{X_i\le x\}}$, $\sup_{x\in\mathbb R}|F_n(x)-F(x)|\to0$ presque sûrement.
 
 @demo $S_n^2$ est sans biais
 @enonce
@@ -315,15 +374,21 @@ La fonction de répartition empirique converge uniformément vers $F$ presque s�
 @video lXrd1_oAIBg
 @video cfFcNV6EqwA
 
+@bib proba/statinferentielle
+
 @sous P3.2 | Tests statistiques | heures=3
 @cours
-On teste $H_0$ contre $H_1$ à partir d'une **statistique de test** $T$ et d'une **région de rejet** $R$. **Erreur de première espèce** : rejeter $H_0$ alors qu'elle est vraie (on la contrôle par le **niveau** $\alpha$) ; **de seconde espèce** : ne pas rejeter $H_0$ fausse. **Puissance** : $P_{H_1}(T\in R)$. La **p-valeur** est le plus petit niveau auquel on rejette.
+> **Définition.** On teste une hypothèse $H_0:\theta\in\Theta_0$ contre $H_1:\theta\in\Theta_1$ ($\Theta_0\cap\Theta_1=\varnothing$). Un **test** est une région de rejet $R$ (événement calculable à partir des données) : on rejette $H_0$ si l'on observe $R$. Le **niveau** est $\alpha=\sup_{\theta\in\Theta_0}P_\theta(R)$ ; la **puissance** est $\theta\in\Theta_1\mapsto P_\theta(R)$. Erreur de première espèce : rejeter $H_0$ vraie (probabilité $\le\alpha$) ; de seconde espèce : conserver $H_0$ fausse.
 
-> **Démarche.** 1) Hypothèses. 2) Statistique de test dont on connaît la loi (exacte ou asymptotique) sous $H_0$. 3) Région de rejet de niveau $\alpha$. 4) Conclusion, en rappelant qu'on ne « prouve » jamais $H_0$.
+> **En clair.** Un test est dissymétrique : on contrôle d'abord le risque d'accuser à tort $H_0$, et on espère ensuite détecter $H_1$ quand elle est vraie. Ne pas rejeter $H_0$ ne prouve pas qu'elle est vraie : les données ne permettent simplement pas de la contredire.
 
-Tests classiques : sur une moyenne (Student), comparaison de deux moyennes, de deux proportions ; **$\chi^2$** d'adéquation et d'indépendance (convergence vers $\chi^2(k-1)$, via le TCL multidimensionnel) ; Kolmogorov-Smirnov ; tests non paramétriques (signe, Wilcoxon).
+> **Définition (p-valeur).** Pour une statistique de test $T$ avec rejet quand $T$ est grande, et une observation $t$, la p-valeur est $\sup_{\theta\in\Theta_0}P_\theta(T\ge t)$ : c'est le plus petit niveau auquel on rejetterait $H_0$ au vu des données.
 
-**Lemme de Neyman-Pearson** : pour deux hypothèses simples, le test du rapport de vraisemblance est le plus puissant à niveau donné.
+> **Méthode.** 1) Formuler $H_0$ et $H_1$. 2) Choisir une statistique $T$ dont la loi sous $H_0$ est connue (exactement ou asymptotiquement). 3) Déterminer la région de rejet de niveau $\alpha$. 4) Conclure, avec les précautions ci-dessus.
+
+> **Exemples.** Test de Student sur une moyenne (échantillon gaussien, $\sqrt n\frac{\bar X_n-m_0}{S_n}$ suit la loi de Student à $n-1$ degrés de liberté sous $H_0$) ; comparaison de deux proportions (TCL) ; test du $\chi^2$ d'adéquation : sous $H_0$, $\sum_{j=1}^k\frac{(N_j-np_j)^2}{np_j}\to\chi^2(k-1)$ en loi.
+
+> **Théorème (Neyman-Pearson).** Pour deux hypothèses simples $H_0:\theta=\theta_0$ et $H_1:\theta=\theta_1$, le test qui rejette $H_0$ quand $\frac{L_n(\theta_1)}{L_n(\theta_0)}>k$, avec $k$ choisi pour que le niveau soit exactement $\alpha$, est le plus puissant parmi les tests de niveau $\le\alpha$.
 
 @demo Test sur une moyenne gaussienne de variance connue
 @enonce
@@ -358,15 +423,27 @@ Non : les données ne permettent pas de la rejeter au niveau choisi.
 
 @sous P3.3 | Chaînes de Markov | heures=5
 @cours
-> **Définition.** $(X_n)$ à valeurs dans $E$ dénombrable est une chaîne de Markov de matrice de transition $P$ si $P(X_{n+1}=y\mid X_0=x_0,\dots,X_n=x)=P(x,y)$. $P$ est **stochastique** (coefficients $\ge0$, lignes de somme $1$), et la loi de $X_n$ est $\mu_0P^n$.
+Soit $E$ un ensemble fini ou dénombrable.
 
-**Classification.** $x$ **communique** avec $y$ si chacun mène à l'autre ; chaîne **irréductible** s'il n'y a qu'une classe. $x$ est **récurrent** si la chaîne partie de $x$ y revient p.s., **transient** sinon ; critère : $x$ récurrent ssi $\sum_nP^n(x,x)=+\infty$. **Période** : pgcd des $n$ tels que $P^n(x,x)>0$.
+> **Définition.** Une matrice $P=(P(x,y))_{x,y\in E}$ est **stochastique** si $\forall x,y,\ P(x,y)\ge0$ et $\forall x,\ \sum_yP(x,y)=1$. Une suite $(X_n)$ à valeurs dans $E$ est une **chaîne de Markov** de matrice de transition $P$ si pour tout $n$ et tous $x_0,\dots,x_n,y$ avec $P(X_0=x_0,\dots,X_n=x_n)>0$ :
+> $$P(X_{n+1}=y\mid X_0=x_0,\dots,X_n=x_n)=P(x_n,y).$$
+> Si $\mu_0$ est la loi de $X_0$ (vecteur ligne), la loi de $X_n$ est $\mu_0P^n$.
 
-> **Mesure invariante.** $\pi$ est invariante si $\pi P=\pi$. **Espace fini** : une chaîne irréductible a une unique probabilité invariante, $\pi(x)=\frac1{E_x(T_x)}$ ($T_x$ temps de retour) et $\pi(x)>0$.
+> **En clair.** Le futur ne dépend du passé qu'à travers le présent : la chaîne « oublie » comment elle est arrivée là où elle est. $P^n(x,y)$ est la probabilité d'aller de $x$ à $y$ en $n$ pas.
 
-> **Théorèmes limites.** Irréductible, à espace fini : **théorème ergodique** $\frac1n\sum_{k<n}f(X_k)\to\sum_x\pi(x)f(x)$ p.s. Si de plus elle est **apériodique**, $P^n(x,y)\to\pi(y)$ (convergence à l'équilibre, Perron-Frobenius).
+> **Définition (classification).** $x$ **mène** à $y$ si $\exists n\ge0,\ P^n(x,y)>0$ ; $x$ et $y$ **communiquent** si chacun mène à l'autre. La chaîne est **irréductible** s'il n'y a qu'une classe de communication. Avec $T_x=\inf\{n\ge1:X_n=x\}$, l'état $x$ est **récurrent** si $P_x(T_x<+\infty)=1$, **transient** sinon. La **période** de $x$ est $\operatorname{pgcd}\{n\ge1:P^n(x,x)>0\}$ ; $x$ est apériodique si elle vaut $1$.
 
-**Réversibilité** : $\pi(x)P(x,y)=\pi(y)P(y,x)$ implique l'invariance. Exemples : marche aléatoire simple sur $\mathbb Z$ (récurrente ssi symétrique), ruine du joueur, urne d'Ehrenfest, marches sur des graphes, algorithme de Metropolis.
+> **Théorème.** $x$ est récurrent $\iff\sum_{n\ge0}P^n(x,x)=+\infty$. Dans une classe de communication, tous les états sont de même nature et ont la même période. Une chaîne irréductible sur $E$ fini est récurrente.
+
+> **En clair.** Récurrent : on revient presque sûrement, et donc une infinité de fois. Transient : on finit par partir pour de bon. La marche aléatoire simple sur $\mathbb Z$ est récurrente si elle est symétrique, transiente sinon ; sur $\mathbb Z^d$ symétrique, elle est récurrente pour $d\le2$ et transiente pour $d\ge3$.
+
+> **Définition et théorème (probabilité invariante).** Une probabilité $\pi$ sur $E$ est **invariante** si $\pi P=\pi$. Si $E$ est fini et la chaîne irréductible, il existe une unique probabilité invariante $\pi$, et $\forall x\in E,\ \pi(x)=\frac1{E_x(T_x)}>0$. Si $\pi(x)P(x,y)=\pi(y)P(y,x)$ pour tous $x,y$ (réversibilité), alors $\pi$ est invariante.
+
+> **Théorème (théorèmes limites, $E$ fini, chaîne irréductible).**
+> - Ergodique : pour toute $f:E\to\mathbb R$ et toute loi initiale, $\frac1n\sum_{k=0}^{n-1}f(X_k)\to\sum_{x\in E}\pi(x)f(x)$ presque sûrement.
+> - Si de plus la chaîne est apériodique : $\forall x,y\in E,\ P^n(x,y)\xrightarrow[n\to+\infty]{}\pi(y)$.
+
+> **En clair.** À long terme, la proportion de temps passé en $x$ est $\pi(x)$ : une loi des grands nombres pour des variables qui ne sont pas indépendantes. L'apériodicité évite les oscillations déterministes (la chaîne qui alterne entre deux états). Exemples : ruine du joueur, urne d'Ehrenfest, marches sur des graphes, algorithme de Metropolis.
 
 @demo La loi de $X_n$ est $\mu_0P^n$
 @enonce
@@ -403,3 +480,6 @@ Contre-exemple : la chaîne qui alterne entre deux états, $P^n$ ne converge pas
 
 @video FNtTjho9Q5Y matrice de transition d'une chaîne de Markov (Øljen)
 @video -N4EpSenVrM développement : Perron-Frobenius (Alpha Math Agreg)
+
+@bib proba/marchesaleatoires
+

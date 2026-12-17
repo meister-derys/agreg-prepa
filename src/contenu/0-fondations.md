@@ -71,6 +71,11 @@ $P \Rightarrow Q$.
 @video laGa8gV2Fcc
 @video 3JtXu8OwBu8 un podcast sur ce qu'est une définition
 
+@lire bib mathsup/cours/logique.html | Bases de la logique
+@lire hindry 4 | Chapitre 1 : le langage mathématique
+@bib logique/quantificateurs | Opérateurs logiques
+@bib logique/quantificateurs | Conditions nécessaires
+
 @sous F1.2 | Quantificateurs et négation | heures=2
 @cours
 > **Définition.** Pour un prédicat $P(x)$ portant sur les éléments d'un ensemble $E$ :
@@ -135,6 +140,10 @@ $\exists x\in E,\ \big(P(x) \land \forall y\in E,\ P(y)\Rightarrow y=x\big)$ : e
 @video zdW1Nqsg040
 @video HglbG0vzJM4
 
+@lire bib mathsup/cours/logique.html | Bases de la logique
+@lire hindry 4 | Chapitre 1 : quantificateurs et négation
+@bib logique/quantificateurs | Quantificateurs
+
 @sous F1.3 | Lire et écrire des mathématiques | heures=1.5
 @cours
 Les correcteurs de l'agrégation lisent d'abord la **rédaction**. Quelques règles simples règlent la plupart des problèmes.
@@ -188,6 +197,10 @@ $A\Rightarrow B$ est une assertion (« si $A$ alors $B$ ») qui ne dit pas que $
 @video 6dG6VcKLh7U
 @video iTiTiGTJqVo la méthode d'Øljen pour un exercice
 @video 6fktN9Xr5dU
+
+@exo hindry 7 | Exercice : logique et statistiques (rédiger un raisonnement)
+
+@lire bib mathsup/cours/logique.html | Bases de la logique
 
 @chapitre F2 | Méthodes de démonstration | phase=0 | heures=5
 @intro
@@ -255,6 +268,14 @@ Un seul contre-exemple suffit pour le réfuter. Aucun nombre fini d'exemples ne 
 @video uRyMZBR8hMk un exercice qui mélange cas et récurrence
 @megy 13.3
 
+@bib logique/raisonnement | absurde
+@bib logique/raisonnement | contraposée
+@bib logique/raisonnement | disjonction de cas
+@bib arithm/irrationnels
+@exo pierron 45 | Montrer que √2 n’est pas rationnel
+
+@lire bib mathsup/cours/logique.html | Bases de la logique
+
 @sous F2.2 | Récurrence | heures=1.5
 @cours
 > **Théorème (principe de récurrence).** Soit $P(n)$ un prédicat sur $\mathbb N$ et $n_0\in\mathbb N$. Si $P(n_0)$ est vraie (**initialisation**) et si, pour tout $n\ge n_0$, $P(n)\Rightarrow P(n+1)$ (**hérédité**), alors $P(n)$ est vraie pour tout $n\ge n_0$.
@@ -316,6 +337,16 @@ Quand le cas $n+1$ se ramène à des cas plus petits mais pas forcément à $n$ 
 @video FB3kMk6l3_4
 @video ETbAJAASgPQ deux récurrences pour une divisibilité
 
+@lire bib mathsup/cours/calculalgebrique.html | Calculs algébriques, sommes classiques
+@lire pierron 31 | Chapitre 3 : le principe de récurrence
+@lire hindry 17 | 2.4 Cardinaux et entiers naturels
+@exo pierron 33 | Récurrence sur une somme de fonctions polynomiales de degrés décroissants
+@exo hindry 21 | Exercice : démontrer par récurrence les formules de sommes de carrés et de cubes
+@bib logique/raisonnement | récurrence
+@bib algebre/calculalgebrique | Manipulation des symboles
+@bib algebre/calculalgebrique | Calcul de sommes
+@bib algebre/calculalgebrique | Sommes doubles
+
 @sous F2.3 | Analyse-synthèse, existence et unicité | heures=1.5
 @cours
 **Analyse-synthèse.** Pour déterminer tous les objets vérifiant une propriété :
@@ -361,6 +392,11 @@ Non : l'analyse montre seulement que *si* une solution existe, elle a cette form
 @video QW2DIXNcwG8 une initiation aux équations fonctionnelles
 @video DrIMdLPsmsM
 @best C4:L’équation fonctionnelle de Cauchy
+
+@bib logique/raisonnement | analyse-synthèse
+@bib logique/raisonnement | tiroirs
+
+@lire bib mathsup/cours/logique.html | Bases de la logique
 
 @chapitre F3 | Ensembles | phase=0 | heures=4
 @intro
@@ -441,6 +477,13 @@ $\mathbb 1_A\mathbb 1_B$ et $1-\mathbb 1_A$.
 @video fVNSi-f5qIU
 @video r2vcq1jwcno
 
+@lire bib mathsup/cours/ensembleapplicationrelation.html | Ensembles, applications, relations
+@lire hindry 8 | 2.1 Ensembles
+@lire pierron 21 | 1.1-1.2 Vocabulaire, opérations sur les parties
+@bib logique/ensemble | Différentes écritures
+@bib logique/ensemble | Opérations
+@bib logique/ensemble | Ensemble des parties
+
 @sous F3.2 | Familles, réunions et intersections quelconques | heures=2
 @cours
 Une **famille** $(A_i)_{i\in I}$ de parties de $E$ est la donnée, pour chaque indice $i$ de l'ensemble $I$, d'une partie $A_i\subset E$. $I$ peut être infini ($\mathbb N$, $\mathbb R$…).
@@ -488,6 +531,10 @@ $\bigcap_{n\ge1}\left]-\frac1n,\frac1n\right[=\{0\}$.
 $x\in\bigcup_{N}\bigcap_{n\ge N}A_n$.
 
 @video g_yhOxl6dNY au cœur de la théorie des ensembles
+
+@lire bib mathsup/cours/ensembleapplicationrelation.html | Ensembles, applications, relations
+@lire pierron 22 | 1.2 Opérations sur les parties d’un ensemble
+@bib logique/ensemble | Produit cartésien
 
 @chapitre F4 | Applications | phase=0 | heures=4
 @intro
@@ -539,6 +586,12 @@ Non, seulement l'inclusion $\subset$ ; égalité si $f$ est injective.
 @video ziJtJo-OYNw
 @video bqOpdx7kwis
 @video 2i60P10Trts
+
+@lire bib mathsup/cours/ensembleapplicationrelation.html | Ensembles, applications, relations
+@lire hindry 10 | 2.2 Applications
+@lire pierron 25 | 2.1 Applications : vocabulaire, images directe et réciproque
+@bib logique/applications | Composition
+@bib logique/applications | Image directe
 
 @sous F4.2 | Injections, surjections, bijections | heures=2.5
 @cours
@@ -612,6 +665,12 @@ C'est une bijection (de même pour une surjection).
 @video aAOz41JvwUM à l'aventure, guidés par l'injectivité
 @video tNM0gLE6tyI
 
+@lire bib mathsup/cours/ensembleapplicationrelation.html | Ensembles, applications, relations
+@lire hindry 10 | 2.2 Injections, surjections, bijections
+@lire pierron 28 | 2.2 Injections, surjections, bijections
+@bib logique/applications | injectives
+@bib logique/applications | théoriques
+
 @chapitre F5 | Relations d'équivalence et d'ordre | phase=0 | heures=4
 @intro
 Les relations d'équivalence permettent de **quotienter** : regrouper des objets « égaux à un détail près ». C'est le mécanisme qui construit $\mathbb Z/n\mathbb Z$, les groupes quotients, les espaces $L^p$. Les relations d'ordre donnent la borne supérieure, au cœur de l'analyse.
@@ -627,7 +686,9 @@ Une **relation binaire** $\mathcal R$ sur $E$ est une propriété $x\,\mathcal R
 >
 > La **classe** de $x$ est $\bar x=\{y\in E\mid x\mathcal Ry\}$. L'ensemble des classes est l'**ensemble quotient** $E/\mathcal R$.
 
-> **Théorème.** Les classes d'équivalence forment une **partition** de $E$. Réciproquement, toute partition de $E$ définit une relation d'équivalence (« être dans la même partie »).
+> **Théorème.** Soit $\mathcal R$ une relation d'équivalence sur $E$, et $\bar x=\{y\in E:x\,\mathcal R\,y\}$. Alors : (i) $\forall x\in E,\ x\in\bar x$ ; (ii) $\forall(x,y)\in E^2,\ \bar x=\bar y$ ou $\bar x\cap\bar y=\varnothing$ ; (iii) $E=\bigcup_{x\in E}\bar x$. Les classes forment donc une **partition** de $E$. Réciproquement, toute partition de $E$ définit une relation d'équivalence (« être dans la même partie »).
+
+> **En clair.** Une relation d'équivalence, c'est une façon de décider quels objets on considère comme « les mêmes ». Les classes sont les paquets d'objets indiscernables ; le quotient $E/\mathcal R$ est l'ensemble de ces paquets, chacun devenu un seul objet.
 
 Exemples fondamentaux :
 - congruence modulo $n$ sur $\mathbb Z$ : $a\equiv b\ [n]\iff n\mid a-b$ ; le quotient est $\mathbb Z/n\mathbb Z=\{\bar0,\dots,\overline{n-1}\}$ ;
@@ -673,6 +734,11 @@ Sur les suites qui ne s'annulent pas à partir d'un certain rang, oui (voir la q
 @video 7ppdGv33g3o les ensembles quotients par Øljen
 @video xONb4yPq1f0
 @megy 11.3
+
+@lire bib mathsup/cours/ensembleapplicationrelation.html | Ensembles, applications, relations
+@lire hindry 13 | 2.3 Relations d’ordre et d’équivalence
+@bib logique/relations:1-2
+@bib logique/relations | équivalence
 
 @sous F5.2 | Relations d'ordre, majorants, borne supérieure | heures=1.5
 @cours
@@ -720,6 +786,12 @@ L'inclusion sur $\mathcal P(E)$ (dès que $E$ a deux éléments) ; la divisibili
 
 @video g8Tczd1QhJU
 @megy 10.4
+
+@lire bib mathsup/cours/ensembleapplicationrelation.html | Ensembles, applications, relations
+@lire hindry 13 | 2.3 Relations d’ordre
+@lire pierron 23 | 1.3 Relations d’ordre
+@bib logique/relations | Relations d'ordre
+@bib analyse/topologie/reels | Borne
 
 @chapitre F6 | Ensembles finis, dénombrables, cardinaux | phase=0 | heures=5
 @intro
@@ -794,6 +866,15 @@ $|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$ (formule du crible).
 @megy 1.2
 @megy 13.2
 
+@lire bib mathsup/cours/denombrement.html | Dénombrement
+@lire hindry 17 | 2.4 Cardinaux, dénombrement
+@lire pierron 35 | Chapitre 4 : ensembles finis, analyse combinatoire
+@bib proba/denombrement | listes
+@bib proba/denombrement | tiroirs
+@bib proba/denombrement-theo
+@bib proba/denombrement-binomiaux
+@bib algebre/calculalgebrique | binômiaux
+
 @sous F6.2 | Dénombrabilité et théorème de Cantor | heures=3
 @cours
 > **Définition.** Un ensemble $E$ est **dénombrable** s'il est en bijection avec $\mathbb N$. Il est **au plus dénombrable** s'il est fini ou dénombrable, ce qui revient à dire qu'il existe une injection de $E$ dans $\mathbb N$ (ou une surjection de $\mathbb N$ sur $E$, si $E\ne\varnothing$).
@@ -804,7 +885,9 @@ $|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$ (formule du crible).
 > 3. Une réunion dénombrable d'ensembles au plus dénombrables est au plus dénombrable.
 > 4. $\mathbb Z$ et $\mathbb Q$ sont dénombrables. L'ensemble des parties **finies** de $\mathbb N$ est dénombrable.
 
-> **Théorème (Cantor).** Pour tout ensemble $E$, il n'existe **aucune surjection** de $E$ sur $\mathcal P(E)$. En particulier $\mathcal P(\mathbb N)$ n'est pas dénombrable, et $\mathbb R$ non plus.
+> **Théorème (Cantor).** Pour tout ensemble $E$ et toute application $f:E\to\mathcal P(E)$, $f$ n'est pas surjective : la partie $A=\{x\in E\ :\ x\notin f(x)\}$ vérifie $\forall x\in E,\ f(x)\neq A$. En particulier $\mathcal P(\mathbb N)$ n'est pas dénombrable, et $\mathbb R$ non plus.
+
+> **En clair.** Il y a strictement « plus » de parties de $E$ que d'éléments de $E$, même pour $E$ infini. La partie $A$ est construite pour différer de chaque $f(x)$ au moins en un point : $x$ lui-même. C'est l'argument diagonal.
 
 **Le procédé diagonal.** Si $(x_n)$ est une suite de suites de $0$ et de $1$, la suite $y$ définie par $y_n=1-x_n(n)$ diffère de chaque $x_n$ (au moins à la place $n$). Donc aucune suite de suites ne les énumère toutes : $\{0,1\}^{\mathbb N}$ n'est pas dénombrable. Le théorème de Cantor est la même idée sous forme abstraite.
 
@@ -870,6 +953,9 @@ S'il existe une injection de $E$ dans $F$ et une injection de $F$ dans $E$, alor
 @video aDqVB8iT1Xc pour plus tard : le lemme de Zorn
 @megy 18.1-18.5
 @best C3:Surjectivité universelle de l’ensemble de Cantor
+
+@lire hindry 17 | 2.4 Cardinaux (ensembles infinis)
+@bib analyse/integration/denombrables
 
 @chapitre F7 | Les nombres réels | phase=0 | heures=7
 @intro
@@ -938,6 +1024,15 @@ $|x+y|\le|x|+|y|$ et $\big||x|-|y|\big|\le|x-y|$.
 @video bCbTib7nhWY inégalité triangulaire
 @megy 10.9
 
+@lire bib mathsup/cours/reels.html | Nombres réels
+@lire hindry 33 | 4.1 Nombres réels
+@lire pierron 47 | Chapitre 6 : le corps des réels, borne supérieure
+@exo pierron 49 | Distance à une partie : |d(x,A) − d(y,A)| ≤ |x − y|
+@bib analyse/topologie/reels | majoration
+@bib analyse/topologie/reels | Valeur absolue
+@bib analyse/topologie/reels | Partie entière
+@bib analyse/topologie/reels | Borne
+
 @sous F7.2 | Densité de $\mathbb Q$ | heures=1
 @cours
 > **Définition.** Une partie $D$ de $\mathbb R$ est **dense** dans $\mathbb R$ si tout intervalle ouvert non vide $]a,b[$ contient au moins un élément de $D$. De façon équivalente : tout réel est limite d'une suite d'éléments de $D$.
@@ -984,15 +1079,25 @@ Ce sont les $a\mathbb Z$ ($a\ge0$) et les sous-groupes denses.
 @best C3:Autour des sous-groupes de R
 @comp 6.1
 
+@lire bib mathsup/cours/reels.html | Nombres réels
+@lire hindry 33 | 4.1 Nombres réels (densité)
+@bib analyse/topologie/reels | rationnels
+
 @sous F7.3 | Suites réelles : limites et suites monotones | heures=2
 @cours
 > **Définition.** $(u_n)$ **converge** vers $\ell\in\mathbb R$ si $\forall\varepsilon>0,\ \exists N\in\mathbb N,\ \forall n\ge N,\ |u_n-\ell|\le\varepsilon$. Elle **tend vers $+\infty$** si $\forall A\in\mathbb R,\ \exists N,\ \forall n\ge N,\ u_n\ge A$.
 
 Propriétés de base (toutes à savoir démontrer) : unicité de la limite ; une suite convergente est bornée ; opérations sur les limites ; passage à la limite dans les inégalités **larges** ; théorème des gendarmes.
 
-> **Théorème (limite monotone).** Toute suite croissante et majorée converge, vers $\sup_n u_n$. Une suite croissante non majorée tend vers $+\infty$.
+> **Théorème (limite monotone).** Soit $(u_n)\in\mathbb R^{\mathbb N}$ croissante, c'est-à-dire $\forall n\in\mathbb N,\ u_n\le u_{n+1}$.
+> - Si $\exists M\in\mathbb R,\ \forall n\in\mathbb N,\ u_n\le M$, alors $(u_n)$ converge et $\lim_{n\to+\infty}u_n=\sup\{u_n:n\in\mathbb N\}$.
+> - Sinon, $u_n\xrightarrow[n\to+\infty]{}+\infty$.
 
-> **Théorème (suites adjacentes).** Si $(u_n)$ est croissante, $(v_n)$ décroissante et $v_n-u_n\to0$, alors elles convergent vers une même limite $\ell$, et $u_n\le\ell\le v_n$ pour tout $n$.
+> **En clair.** Une suite qui monte sans jamais dépasser un plafond finit par se tasser contre le plus bas des plafonds possibles, qui est la borne supérieure. C'est une conséquence directe de l'axiome de la borne supérieure : sur $\mathbb Q$, c'est faux (les approximations décimales croissantes de $\sqrt2$).
+
+> **Théorème (suites adjacentes).** Soient $(u_n),(v_n)\in\mathbb R^{\mathbb N}$ telles que $\forall n,\ u_n\le u_{n+1}$, $\forall n,\ v_{n+1}\le v_n$ et $v_n-u_n\xrightarrow[n\to+\infty]{}0$. Alors $\exists\ell\in\mathbb R$, $u_n\to\ell$, $v_n\to\ell$, et $\forall n\in\mathbb N,\ u_n\le\ell\le v_n$.
+
+> **En clair.** Deux suites qui se rapprochent l'une de l'autre, l'une par en dessous et l'autre par au-dessus, emprisonnent un unique réel. C'est le principe de la dichotomie et des encadrements décimaux.
 
 **Comparaison.** $u_n=o(v_n)$, $u_n=O(v_n)$, $u_n\sim v_n$ : on y reviendra en B1. Croissances comparées à connaître : $\ln n\ll n^\alpha\ll a^n\ll n!\ll n^n$ ($\alpha>0$, $a>1$).
 
@@ -1046,19 +1151,35 @@ Oui (même preuve que la limite monotone, avec une borne supérieure ou inférie
 @megy 11.1-11.2
 @megy 10.2
 
+@lire bib mathsup/cours/suites.html | Suites de nombres réels ou complexes
+@lire hindry 109 | 12.1 Propriétés générales des suites
+@lire hindry 111 | 12.2 Suites récurrentes
+@lire pierron 305 | Chapitre 32 : suites (limites, théorèmes d’existence)
+@exo pierron 317 | Convergence de la suite (zⁿ) selon z ∈ ℂ
+@bib analyse/suitesseries/suitenum_prat | Convergentes
+@bib analyse/suitesseries/suitenum_prat | somme
+@bib analyse/suitesseries/suitenum_prat | adjacentes
+@bib analyse/suitesseries/suitenum_theo | Autour de la notion
+@bib analyse/suitesseries/suitenum_theo | monotones
+@bib analyse/suitesseries/suitenum_rec
+
 @sous F7.4 | Sous-suites, Bolzano-Weierstrass, suites de Cauchy | heures=2
 @cours
 > **Définition.** Une **sous-suite** (ou suite extraite) de $(u_n)$ est une suite $(u_{\varphi(n)})$ où $\varphi:\mathbb N\to\mathbb N$ est **strictement croissante**. On a alors $\varphi(n)\ge n$ pour tout $n$.
 
 Si $u_n\to\ell$, toute sous-suite tend vers $\ell$. Utile pour montrer une **divergence** : deux sous-suites de limites différentes (exemple : $(-1)^n$).
 
-> **Théorème (Bolzano-Weierstrass).** De toute suite réelle **bornée**, on peut extraire une sous-suite convergente.
+> **Théorème (Bolzano-Weierstrass).** Soit $(u_n)\in\mathbb R^{\mathbb N}$ telle que $\exists M\ge0,\ \forall n\in\mathbb N,\ |u_n|\le M$. Alors il existe $\varphi:\mathbb N\to\mathbb N$ strictement croissante et $\ell\in[-M,M]$ tels que $u_{\varphi(n)}\xrightarrow[n\to+\infty]{}\ell$.
+
+> **En clair.** Une infinité de termes coincés dans un segment doit s'accumuler quelque part. On le prouve par dichotomie : on coupe le segment en deux, l'une des moitiés contient une infinité de termes, on recommence dedans.
 
 Une **valeur d'adhérence** de $(u_n)$ est la limite d'une sous-suite. Une suite bornée converge si et seulement si elle a une seule valeur d'adhérence.
 
 > **Définition.** $(u_n)$ est **de Cauchy** si $\forall\varepsilon>0,\ \exists N,\ \forall p,q\ge N,\ |u_p-u_q|\le\varepsilon$.
 
-> **Théorème (complétude de $\mathbb R$).** Une suite réelle converge si et seulement si elle est de Cauchy.
+> **Théorème (complétude de $\mathbb R$).** Pour toute $(u_n)\in\mathbb R^{\mathbb N}$ : $\big(\exists\ell\in\mathbb R,\ u_n\to\ell\big)\iff\big(\forall\varepsilon>0,\ \exists N\in\mathbb N,\ \forall(p,q)\in\mathbb N^2,\ p,q\ge N\Rightarrow|u_p-u_q|\le\varepsilon\big)$.
+
+> **En clair.** Une suite de Cauchy est une suite dont les termes finissent par être tous proches **les uns des autres**, sans qu'on ait à nommer la limite. Dans $\mathbb R$, cela suffit à garantir qu'une limite existe : $\mathbb R$ n'a « pas de trous ». Dans $\mathbb Q$, les approximations de $\sqrt2$ sont de Cauchy sans converger.
 
 L'intérêt : prouver la convergence **sans connaître la limite**. En topologie (B4), un espace où toute suite de Cauchy converge s'appellera complet.
 
@@ -1103,3 +1224,10 @@ $\varphi(n)\ge n$ (récurrence immédiate).
 @video YjWw05ik4F8 valeurs d'adhérence
 @lb lecon:223
 @comp 6.2
+
+@lire bib mathsup/cours/suites.html | Suites de nombres réels ou complexes
+@lire pierron 315 | 32.7 Notion de sous-suite
+@bib analyse/suitesseries/suitenum_theo | extraites
+@bib analyse/suitesseries/suitenum_prat | Limites inférieures
+@bib analyse/topologie/complet | Suites de Cauchy
+

@@ -4,17 +4,32 @@ Le chapitre le plus rentable du concours : l'algèbre linéaire intervient dans 
 
 @sous A1.1 | Espaces vectoriels, sous-espaces, sommes | heures=2
 @cours
-> **Définition.** Un $\mathbb K$-espace vectoriel est un ensemble $E$ muni d'une addition qui en fait un groupe commutatif et d'une multiplication par les scalaires vérifiant : $1\cdot x=x$, $\lambda(\mu x)=(\lambda\mu)x$, $(\lambda+\mu)x=\lambda x+\mu x$, $\lambda(x+y)=\lambda x+\lambda y$.
+Dans tout le chapitre, $\mathbb K$ désigne $\mathbb R$ ou $\mathbb C$.
 
-Exemples à avoir en tête : $\mathbb K^n$, $\mathcal M_{n,p}(\mathbb K)$, $\mathbb K[X]$, $\mathbb K_n[X]$, les fonctions $\mathbb R\to\mathbb R$, les suites.
+> **Définition.** Un $\mathbb K$-espace vectoriel est un triplet $(E,+,\cdot)$ où $(E,+)$ est un groupe commutatif (de neutre $0_E$) et $\cdot:\mathbb K\times E\to E$ vérifie, pour tous $\lambda,\mu\in\mathbb K$ et $x,y\in E$ :
+> $$1\cdot x=x,\qquad \lambda\cdot(\mu\cdot x)=(\lambda\mu)\cdot x,\qquad (\lambda+\mu)\cdot x=\lambda\cdot x+\mu\cdot x,\qquad \lambda\cdot(x+y)=\lambda\cdot x+\lambda\cdot y.$$
 
-> **Proposition (sous-espace).** $F\subset E$ est un sous-espace vectoriel si et seulement si $0\in F$ et $\forall x,y\in F,\ \forall\lambda\in\mathbb K,\ \lambda x+y\in F$.
+> **En clair.** Un espace vectoriel est un ensemble où l'on sait faire des **combinaisons linéaires** $\lambda x+\mu y$ avec les règles de calcul habituelles. Les « vecteurs » peuvent être des $n$-uplets, des matrices, des polynômes, des fonctions, des suites : $\mathbb K^n$, $\mathcal M_{n,p}(\mathbb K)$, $\mathbb K[X]$, $\mathbb K_n[X]$, $\mathbb R^{\mathbb R}$, $\mathbb K^{\mathbb N}$.
 
-Une intersection de sous-espaces est un sous-espace ; une réunion **ne l'est pas** en général ($F\cup G$ est un sous-espace ssi $F\subset G$ ou $G\subset F$).
+> **Proposition (caractérisation des sous-espaces).** Soit $F\subset E$. $F$ est un sous-espace vectoriel de $E$ si et seulement si
+> $$0_E\in F\quad\text{et}\quad\forall(x,y)\in F^2,\ \forall\lambda\in\mathbb K,\ \lambda x+y\in F.$$
 
-> **Définition.** $\operatorname{Vect}(A)$ est le plus petit sous-espace contenant $A$ : l'ensemble des combinaisons linéaires **finies** d'éléments de $A$. La somme $F+G=\{x+y\mid x\in F,y\in G\}=\operatorname{Vect}(F\cup G)$. Elle est **directe** ($F\oplus G$) si tout élément de $F+G$ s'écrit de façon unique $x+y$, ce qui équivaut à $F\cap G=\{0\}$. $F$ et $G$ sont **supplémentaires** si $F\oplus G=E$.
+> **En clair.** Un sous-espace est une partie stable par combinaisons linéaires : on ne peut pas en sortir en calculant. Géométriquement dans $\mathbb R^3$ : $\{0\}$, les droites et les plans **passant par l'origine**, et $\mathbb R^3$.
 
-> **Attention.** Pour trois sous-espaces ou plus, « en somme directe » ne se réduit pas aux intersections deux à deux : il faut que $x_1+\dots+x_k=0$ avec $x_i\in F_i$ entraîne $x_i=0$ pour tout $i$.
+> **Proposition.** Toute intersection de sous-espaces de $E$ est un sous-espace. Pour deux sous-espaces $F,G$ : $F\cup G$ est un sous-espace $\iff(F\subset G\text{ ou }G\subset F)$.
+
+> **Définition (sous-espace engendré).** Pour $A\subset E$, $\operatorname{Vect}(A)$ est l'intersection de tous les sous-espaces contenant $A$. C'est l'ensemble des combinaisons linéaires finies d'éléments de $A$ :
+> $$\operatorname{Vect}(A)=\left\{\sum_{i=1}^n\lambda_ia_i\ :\ n\in\mathbb N,\ (\lambda_i)\in\mathbb K^n,\ (a_i)\in A^n\right\}.$$
+
+> **Définition (somme, somme directe).** Pour $F,G$ sous-espaces de $E$, $F+G=\{x+y\ :\ x\in F,\ y\in G\}=\operatorname{Vect}(F\cup G)$. La somme est **directe**, notée $F\oplus G$, si
+> $$\forall z\in F+G,\ \exists!(x,y)\in F\times G,\ z=x+y,$$
+> ce qui équivaut à $F\cap G=\{0_E\}$. $F$ et $G$ sont **supplémentaires** dans $E$ si $F\oplus G=E$, c'est-à-dire $\forall z\in E,\ \exists!(x,y)\in F\times G,\ z=x+y$.
+
+> **En clair.** Supplémentaires : chaque vecteur se décompose d'une seule façon en un morceau dans $F$ et un morceau dans $G$. Dans $\mathbb R^2$, deux droites distinctes passant par $0$. Un supplémentaire n'est **pas** unique, et ce n'est pas le complémentaire ensembliste.
+
+> **Définition (plusieurs sous-espaces).** $F_1,\dots,F_k$ sont en somme directe si $\forall(x_1,\dots,x_k)\in F_1\times\dots\times F_k,\ x_1+\dots+x_k=0\Rightarrow x_1=\dots=x_k=0$.
+
+> **Attention.** Pour $k\ge3$, cela ne se réduit pas à $F_i\cap F_j=\{0\}$ pour $i\neq j$ : trois droites distinctes d'un plan s'intersectent deux à deux en $\{0\}$, mais ne sont pas en somme directe.
 
 @demo Somme directe et intersection
 @enonce
@@ -49,22 +64,41 @@ Les combinaisons linéaires finies d'éléments de $A$ ; c'est le plus petit sou
 @video QIu4EgHlGcI espaces vectoriels par Maths*
 @video 2BMlHEQXjLA
 
+@lire bib mathsup/cours/ev.html | Généralités sur les espaces vectoriels
+@lire hindry 74 | 8.1-8.2 Espaces vectoriels
+@lire pierron 127 | Chapitre 14 : structure d’espace vectoriel, sommes directes
+@exo pierron 132 | F ∪ G est un sous-espace si et seulement si F ⊂ G ou G ⊂ F
+@exo pierron 142 | Si u∘u = Id, alors Ker(u+Id) ⊕ Ker(u−Id) = E
+@bib algebrelineaire/evsevs
+@bib algebrelineaire/evfamilleslibres | Combinaisons
+
 @sous A1.2 | Familles libres, bases, dimension | heures=3
 @cours
-> **Définition.** Une famille $(x_1,\dots,x_n)$ est **libre** si $\lambda_1x_1+\dots+\lambda_nx_n=0\Rightarrow\lambda_1=\dots=\lambda_n=0$ ; **génératrice** si $\operatorname{Vect}(x_1,\dots,x_n)=E$ ; une **base** si elle est libre et génératrice (tout vecteur s'écrit de façon unique dans la base).
+Soit $E$ un $\mathbb K$-espace vectoriel et $(x_1,\dots,x_n)\in E^n$.
 
-> **Lemme fondamental.** Dans un espace engendré par $n$ vecteurs, toute famille de $n+1$ vecteurs est liée.
+> **Définition.**
+> - $(x_1,\dots,x_n)$ est **libre** si $\forall(\lambda_1,\dots,\lambda_n)\in\mathbb K^n,\ \sum_{i=1}^n\lambda_ix_i=0\Rightarrow\lambda_1=\dots=\lambda_n=0$.
+> - Elle est **génératrice** si $\operatorname{Vect}(x_1,\dots,x_n)=E$, c'est-à-dire $\forall x\in E,\ \exists(\lambda_i)\in\mathbb K^n,\ x=\sum\lambda_ix_i$.
+> - C'est une **base** si elle est libre et génératrice, c'est-à-dire $\forall x\in E,\ \exists!(\lambda_i)\in\mathbb K^n,\ x=\sum_{i=1}^n\lambda_ix_i$ (les $\lambda_i$ sont les **coordonnées** de $x$).
 
-> **Théorème.** Si $E$ admet une famille génératrice finie :
-> 1. $E$ admet une base (on peut **extraire** une base de toute famille génératrice) ;
-> 2. toute famille libre se **complète** en une base (théorème de la base incomplète) ;
-> 3. toutes les bases ont le même cardinal, la **dimension** de $E$.
+> **En clair.** Libre : aucun vecteur n'est superflu (aucun n'est combinaison des autres). Génératrice : il y en a assez pour tout atteindre. Base : exactement ce qu'il faut, et chaque vecteur a une « adresse » unique.
 
-**Conséquences en dimension $n$.** Une famille libre a au plus $n$ éléments ; une génératrice au moins $n$. Une famille de **$n$ vecteurs** est une base dès qu'elle est libre **ou** génératrice.
+> **Lemme (fondamental).** Si $E$ est engendré par $n$ vecteurs, alors toute famille de $n+1$ vecteurs de $E$ est liée.
 
-**Sous-espaces.** Si $F\subset E$, alors $\dim F\le\dim E$, avec égalité si et seulement si $F=E$. Tout sous-espace admet un supplémentaire.
+> **Théorème.** Supposons que $E$ admette une famille génératrice finie. Alors :
+> 1. de toute famille génératrice finie de $E$ on peut **extraire** une base ;
+> 2. toute famille libre de $E$ peut être **complétée** en une base (base incomplète) ;
+> 3. toutes les bases de $E$ ont le même cardinal $n$, appelé **dimension** de $E$ et noté $\dim E$.
 
-> **Théorème (formule de Grassmann).** $\dim(F+G)=\dim F+\dim G-\dim(F\cap G)$.
+> **En clair.** La dimension compte les « degrés de liberté » : le nombre de paramètres réels (ou complexes) indépendants qu'il faut pour décrire un vecteur. Le lemme fondamental est le cœur de tout : c'est lui qui empêche deux bases d'avoir des tailles différentes.
+
+> **Corollaire.** Si $\dim E=n$ : toute famille libre a au plus $n$ éléments ; toute famille génératrice a au moins $n$ éléments ; pour une famille $\mathcal F$ de **exactement $n$** vecteurs, $\mathcal F$ libre $\iff\mathcal F$ génératrice $\iff\mathcal F$ base.
+
+> **Proposition (sous-espaces).** Si $\dim E<+\infty$ et $F$ est un sous-espace de $E$, alors $\dim F\le\dim E$, avec $\dim F=\dim E\iff F=E$. Tout sous-espace $F$ admet un supplémentaire $G$, et $\dim F+\dim G=\dim E$.
+
+> **Théorème (formule de Grassmann).** Si $F,G$ sont des sous-espaces de dimension finie : $\dim(F+G)=\dim F+\dim G-\dim(F\cap G)$. En particulier $F\oplus G\iff\dim(F+G)=\dim F+\dim G$.
+
+> **En clair.** C'est le principe d'inclusion-exclusion des cardinaux, version dimension : on retire ce qu'on a compté deux fois. Deux plans de $\mathbb R^3$ distincts : $3=2+2-1$, ils se coupent selon une droite.
 
 @demo Le lemme fondamental
 @enonce
@@ -107,17 +141,41 @@ $F=E$.
 @video CLNllbtFh7c la base incomplète
 @video -R5KgprItiQ la formule de Grassmann
 
+@lire bib mathsup/cours/dimfinie.html | Espaces vectoriels de dimension finie
+@lire hindry 79 | 8.3 Bases et dimension
+@lire pierron 143 | Chapitre 15 : familles de vecteurs, bases
+@lire pierron 169 | Chapitre 17 : sous-espaces en dimension finie
+@exo pierron 170 | Équations cartésiennes d’un sous-espace de ℝ₂[X]
+@exo pierron 171 | Un plan et une droite de ℝ³ sont-ils supplémentaires ?
+@bib algebrelineaire/evfamilleslibres | Familles libres
+@bib algebrelineaire/dimfinieprat
+@bib algebrelineaire/dimfinietheo | sous-espaces
+
 @sous A1.3 | Applications linéaires et théorème du rang | heures=3
 @cours
-> **Définition.** $u:E\to F$ est linéaire si $u(\lambda x+y)=\lambda u(x)+u(y)$. $\ker u=u^{-1}(\{0\})$ et $\operatorname{Im}u=u(E)$ sont des sous-espaces ; $u$ est injective ssi $\ker u=\{0\}$.
+Soient $E,F$ deux $\mathbb K$-espaces vectoriels.
 
-> **Théorème du rang.** Si $E$ est de dimension finie, $\dim E=\dim\ker u+\operatorname{rg}u$, où $\operatorname{rg}u=\dim\operatorname{Im}u$. Plus précisément, tout supplémentaire de $\ker u$ est isomorphe à $\operatorname{Im}u$ par $u$.
+> **Définition.** $u:E\to F$ est **linéaire** si $\forall(x,y)\in E^2,\ \forall\lambda\in\mathbb K,\ u(\lambda x+y)=\lambda u(x)+u(y)$. On note $\mathcal L(E,F)$ leur ensemble, $\ker u=\{x\in E\ :\ u(x)=0\}$ et $\operatorname{Im}u=\{u(x)\ :\ x\in E\}$.
 
-> **Corollaire.** Si $\dim E=\dim F<\infty$ : $u$ injective $\iff$ $u$ surjective $\iff$ $u$ bijective. En particulier, pour un endomorphisme en dimension finie, inversible à gauche $\iff$ inversible.
+> **Proposition.** $\ker u$ est un sous-espace de $E$, $\operatorname{Im}u$ un sous-espace de $F$, et $u$ injective $\iff\ker u=\{0_E\}$.
 
-Une application linéaire est **déterminée par l'image d'une base**, et on peut choisir ces images librement. Deux espaces de dimension finie sont isomorphes ssi ils ont la même dimension.
+> **En clair.** Une application linéaire respecte les combinaisons linéaires : l'image d'une combinaison est la combinaison des images. Le noyau mesure ce qu'elle « écrase » ; injective veut dire qu'elle n'écrase rien d'autre que $0$, car $u(x)=u(y)\iff x-y\in\ker u$.
 
-**Projecteurs et symétries.** $p$ est un projecteur si $p\circ p=p$ ; alors $E=\ker p\oplus\operatorname{Im}p$ et $p$ est la projection sur $\operatorname{Im}p$ parallèlement à $\ker p$. $s$ est une symétrie si $s^2=\mathrm{id}$ ; alors $E=\ker(s-\mathrm{id})\oplus\ker(s+\mathrm{id})$ (en caractéristique $\ne2$).
+> **Proposition (une base suffit).** Si $(e_1,\dots,e_n)$ est une base de $E$, alors pour toute famille $(f_1,\dots,f_n)\in F^n$, $\exists!u\in\mathcal L(E,F),\ \forall i,\ u(e_i)=f_i$.
+
+> **Théorème (du rang).** Si $\dim E<+\infty$ et $u\in\mathcal L(E,F)$, alors $\operatorname{Im}u$ est de dimension finie et
+> $$\dim E=\dim\ker u+\operatorname{rg}u,\qquad\text{où }\operatorname{rg}u=\dim\operatorname{Im}u.$$
+> Plus précisément, si $S$ est un supplémentaire de $\ker u$ dans $E$, alors $u_{|S}:S\to\operatorname{Im}u$ est un isomorphisme.
+
+> **En clair.** Les dimensions de départ se répartissent en deux : celles qui sont écrasées (le noyau) et celles qui survivent (l'image). Rien ne se perd, rien ne se crée.
+
+> **Corollaire.** Si $\dim E=\dim F=n<+\infty$ et $u\in\mathcal L(E,F)$ : $u$ injective $\iff u$ surjective $\iff u$ bijective. En particulier, pour $u\in\mathcal L(E)$ avec $\dim E<+\infty$ : $\big(\exists v\in\mathcal L(E),\ v\circ u=\mathrm{id}_E\big)\iff u$ inversible. Deux espaces de dimension finie sont isomorphes $\iff$ ils ont la même dimension.
+
+> **Attention.** En dimension infinie, c'est faux : sur $\mathbb K[X]$, la dérivation est surjective et non injective ; $P\mapsto XP$ est injective et non surjective.
+
+> **Définition et proposition (projecteurs, symétries).** $p\in\mathcal L(E)$ est un **projecteur** si $p\circ p=p$ ; alors $E=\ker p\oplus\operatorname{Im}p$ et $\operatorname{Im}p=\ker(p-\mathrm{id})$. $s\in\mathcal L(E)$ est une **symétrie** si $s\circ s=\mathrm{id}_E$ ; alors $E=\ker(s-\mathrm{id})\oplus\ker(s+\mathrm{id})$, et $p=\frac12(s+\mathrm{id})$ est le projecteur sur $\ker(s-\mathrm{id})$ parallèlement à $\ker(s+\mathrm{id})$.
+
+> **En clair.** Projeter, c'est décomposer $x=x_1+x_2$ selon deux supplémentaires et garder $x_1$ ; symétriser, c'est renvoyer $x_1+x_2$ sur $x_1-x_2$. Dans les deux cas, l'équation algébrique ($p^2=p$, $s^2=\mathrm{id}$) **fabrique** la décomposition de $E$.
 
 @demo Le théorème du rang
 @enonce
@@ -156,19 +214,43 @@ Montrer que son noyau est réduit à $\{0\}$.
 @video JsIxqVj-RuQ caractérisation des projecteurs (Øljen)
 @video 99j39V5ycPg caractérisation des symétries (Øljen)
 
+@lire bib mathsup/cours/ev.html | Généralités sur les espaces vectoriels
+@lire bib mathsup/cours/dimfinie.html | Espaces vectoriels de dimension finie
+@lire hindry 84 | 9.1 Théorème de la dimension
+@lire pierron 155 | Chapitre 16 : applications linéaires en dimension finie, rang
+@exo pierron 139 | Deux formes linéaires de même noyau sont proportionnelles
+@bib algebrelineaire/evals
+@bib algebrelineaire/als-prat
+@bib algebrelineaire/als-theo
+@bib algebrelineaire/dimfinietheo | applications linéaires
+@bib algebrelineaire/dualite
+
 @sous A1.4 | Matrices, changements de base, rang | heures=2
 @cours
-Une application linéaire $u:E\to F$, avec des bases $\mathcal B$ de $E$ et $\mathcal C$ de $F$, a une matrice $\operatorname{Mat}_{\mathcal B,\mathcal C}(u)$ : la colonne $j$ contient les coordonnées de $u(e_j)$ dans $\mathcal C$. Composer revient à multiplier les matrices.
+Soient $E,F$ de dimensions $p$ et $n$, $\mathcal B=(e_1,\dots,e_p)$ une base de $E$, $\mathcal C=(f_1,\dots,f_n)$ une base de $F$.
 
-> **Changement de base.** Si $P$ est la matrice de passage de $\mathcal B$ à $\mathcal B'$ (colonnes : les vecteurs de $\mathcal B'$ dans $\mathcal B$), un vecteur de coordonnées $X'$ dans $\mathcal B'$ a les coordonnées $X=PX'$ dans $\mathcal B$. Pour un endomorphisme : $A'=P^{-1}AP$.
+> **Définition.** La matrice de $u\in\mathcal L(E,F)$ dans les bases $\mathcal B,\mathcal C$ est $\operatorname{Mat}_{\mathcal B,\mathcal C}(u)=(a_{ij})\in\mathcal M_{n,p}(\mathbb K)$ définie par $\forall j\in[\![1,p]\!],\ u(e_j)=\sum_{i=1}^na_{ij}f_i$.
+> Si $X$ est la colonne des coordonnées de $x$ dans $\mathcal B$, celle de $u(x)$ dans $\mathcal C$ est $AX$. Et $\operatorname{Mat}(v\circ u)=\operatorname{Mat}(v)\operatorname{Mat}(u)$ (bases compatibles).
 
-Deux matrices sont **semblables** si $A'=P^{-1}AP$ (même endomorphisme, deux bases) et **équivalentes** si $A'=QAP$ avec $P,Q$ inversibles.
+> **En clair.** La colonne $j$ est l'image du $j$-ième vecteur de base, écrite en coordonnées. Le produit matriciel est **défini** pour que multiplier les matrices revienne à composer les applications.
 
-> **Théorème.** Deux matrices de $\mathcal M_{n,p}(\mathbb K)$ sont équivalentes si et seulement si elles ont le même rang. Toute matrice de rang $r$ est équivalente à $J_r=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$.
+> **Proposition (changement de base).** Soit $\mathcal B'$ une autre base de $E$ et $P=P_{\mathcal B\to\mathcal B'}$ la matrice dont la colonne $j$ contient les coordonnées du $j$-ième vecteur de $\mathcal B'$ dans $\mathcal B$. Alors $P$ est inversible et :
+> - si $X$, $X'$ sont les coordonnées d'un même vecteur dans $\mathcal B$, $\mathcal B'$ : $X=PX'$ ;
+> - pour $u\in\mathcal L(E)$, avec $A=\operatorname{Mat}_{\mathcal B}(u)$ et $A'=\operatorname{Mat}_{\mathcal B'}(u)$ : $A'=P^{-1}AP$.
 
-Le rang d'une matrice est celui de ses colonnes, et aussi celui de ses lignes : $\operatorname{rg}A={}^t\!\operatorname{rg}A$. Il se calcule par le **pivot de Gauss**, qui ne change pas le rang.
+> **En clair.** $P$ convertit les nouvelles coordonnées en anciennes. Pour calculer $u$ dans la nouvelle base : on convertit en anciennes coordonnées ($P$), on applique $u$ ($A$), on reconvertit ($P^{-1}$).
 
-**Invariants de similitude** élémentaires : trace, déterminant, rang, polynôme caractéristique. La trace vérifie $\operatorname{tr}(AB)=\operatorname{tr}(BA)$.
+> **Définition.** $A,B\in\mathcal M_n(\mathbb K)$ sont **semblables** si $\exists P\in GL_n(\mathbb K),\ B=P^{-1}AP$. $A,B\in\mathcal M_{n,p}(\mathbb K)$ sont **équivalentes** si $\exists(P,Q)\in GL_p(\mathbb K)\times GL_n(\mathbb K),\ B=QAP$.
+
+> **En clair.** Semblables : le même endomorphisme vu dans deux bases (une seule base, au départ et à l'arrivée). Équivalentes : la même application linéaire, avec des bases changées indépendamment au départ et à l'arrivée.
+
+> **Théorème.** Pour $A\in\mathcal M_{n,p}(\mathbb K)$ de rang $r$, $A$ est équivalente à $J_r=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$. Donc deux matrices de $\mathcal M_{n,p}(\mathbb K)$ sont équivalentes $\iff$ elles ont le même rang.
+
+> **Proposition (rang).** $\operatorname{rg}A=\dim\operatorname{Vect}(\text{colonnes de }A)=\operatorname{rg}{}^t\!A$ (rang des lignes). Les opérations élémentaires sur les lignes ou les colonnes (pivot de Gauss) ne changent pas le rang.
+
+> **Proposition (trace et invariants).** Pour $A\in\mathcal M_{n,p}(\mathbb K)$, $B\in\mathcal M_{p,n}(\mathbb K)$ : $\operatorname{tr}(AB)=\operatorname{tr}(BA)$. Deux matrices semblables ont même trace, même déterminant, même rang et même polynôme caractéristique.
+
+> **En clair.** Ce qui ne dépend pas de la base choisie est une propriété de l'endomorphisme lui-même. Ces invariants permettent de prouver que deux matrices ne sont **pas** semblables ; ils ne suffisent pas à prouver qu'elles le sont.
 
 @demo Toute matrice de rang $r$ est équivalente à $J_r$
 @enonce
@@ -206,15 +288,45 @@ Ils sont égaux.
 @video fj115x7ja98 formules de changement de base : d'où viennent-elles ?
 @video b3W_-ux1kwM le pivot de Gauss
 
+@lire bib mathsup/cours/matrices.html | Matrices
+@lire bib mathsup/cours/systemelineaire.html | Systèmes linéaires
+@lire hindry 65 | Chapitre 7 : matrices, pivot
+@lire hindry 86 | 9.2-9.3 Matrice d’une application linéaire, changements de base
+@lire pierron 175 | Chapitre 18 : calcul matriciel
+@exo pierron 182 | Si A n’est pas inversible, il existe B ≠ 0 telle que AB = 0
+@exo pierron 183 | Inverser une matrice 3×3
+@exo pierron 184 | Matrice de passage dans K₂[X]
+@exo pierron 186 | Calculer Mⁿ pour une matrice 2×2
+@exo pierron 188 | Trouver P et Q telles que M = P Jᵣ Q
+@bib algebrelineaire/matrices
+@bib algebrelineaire/matricesaa
+@bib algebrelineaire/matricesal
+@bib algebrelineaire/matricesblocs
+@bib algebrelineaire/matricesab
+@bib algebrelineaire/systemelineaire
+
 @sous A1.5 | Déterminant | heures=2
 @cours
-> **Théorème (définition).** Il existe une unique forme $n$-linéaire alternée $\det_{\mathcal B}$ sur $E$ (de dimension $n$) qui vaut $1$ sur la base $\mathcal B$. Toute forme $n$-linéaire alternée lui est proportionnelle.
+Soit $E$ un $\mathbb K$-espace vectoriel de dimension $n\ge1$ et $\mathcal B=(e_1,\dots,e_n)$ une base.
 
-Pour une matrice : $\det A=\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{i=1}^na_{\sigma(i),i}$.
+> **Définition.** $f:E^n\to\mathbb K$ est une forme $n$-linéaire **alternée** si elle est linéaire par rapport à chacune de ses variables et si $f(x_1,\dots,x_n)=0$ dès que $\exists i\neq j,\ x_i=x_j$.
 
-> **Propriétés.** $\det(AB)=\det A\det B$ ; $\det{}^tA=\det A$ ; $A$ est inversible ssi $\det A\ne0$ ; le déterminant d'une matrice triangulaire est le produit de la diagonale ; développement selon une ligne ou une colonne ; $A\,{}^t\!\operatorname{com}(A)=\det(A)I_n$.
+> **Théorème (définition du déterminant).** Il existe une unique forme $n$-linéaire alternée $\det_{\mathcal B}$ telle que $\det_{\mathcal B}(e_1,\dots,e_n)=1$, et toute forme $n$-linéaire alternée $f$ vérifie $f=f(e_1,\dots,e_n)\det_{\mathcal B}$. Pour $A=(a_{ij})\in\mathcal M_n(\mathbb K)$ :
+> $$\det A=\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{j=1}^na_{\sigma(j),j}.$$
 
-**Calcul.** Opérations élémentaires (ajouter à une ligne un multiple d'une autre ne change rien ; échanger deux lignes change le signe), développement, factorisations. Classiques : **Vandermonde** $\det(x_i^{j-1})=\prod_{i<j}(x_j-x_i)$, matrices circulantes, déterminants tridiagonaux (récurrence linéaire).
+> **En clair.** Dans $\mathbb R^2$ et $\mathbb R^3$, $\det(x_1,\dots,x_n)$ est le **volume orienté** du parallélépipède construit sur les vecteurs : linéaire en chaque arête, nul si deux arêtes sont égales (le solide est aplati), égal à $1$ pour le cube unité.
+
+> **Théorème (propriétés).** Pour $A,B\in\mathcal M_n(\mathbb K)$ :
+> - $\det(AB)=\det A\cdot\det B$ et $\det{}^t\!A=\det A$ ;
+> - $A\in GL_n(\mathbb K)\iff\det A\neq0$, et alors $\det(A^{-1})=(\det A)^{-1}$ ;
+> - si $A$ est triangulaire, $\det A=\prod_{i=1}^na_{ii}$ ;
+> - développement selon la colonne $j$ : $\det A=\sum_{i=1}^n(-1)^{i+j}a_{ij}\Delta_{ij}$, où $\Delta_{ij}$ est le déterminant obtenu en supprimant la ligne $i$ et la colonne $j$ ;
+> - $A\,{}^t\!\operatorname{com}(A)={}^t\!\operatorname{com}(A)\,A=\det(A)\,I_n$.
+
+> **En clair.** $\det A\neq0$ signifie que l'endomorphisme associé n'aplatit pas l'espace : il multiplie les volumes par $|\det A|$. Et le facteur de dilatation d'une composée est le produit des facteurs.
+
+> **Proposition (calcul).** Ajouter à une ligne (ou colonne) une combinaison des autres ne change pas $\det A$ ; échanger deux lignes le change en son opposé ; multiplier une ligne par $\lambda$ le multiplie par $\lambda$. Déterminant de Vandermonde : pour $(x_1,\dots,x_n)\in\mathbb K^n$,
+> $$\det\big(x_i^{\,j-1}\big)_{1\le i,j\le n}=\prod_{1\le i<j\le n}(x_j-x_i).$$
 
 @demo Le déterminant de Vandermonde
 @enonce
@@ -261,23 +373,38 @@ Faux en général. C'est vrai si $C=0$ (déterminant triangulaire par blocs : $\
 @lb lecon:152
 @lb lecon:162
 
+@lire bib mathsup/cours/determinants.html | Groupe symétrique et déterminants
+@lire hindry 90 | Chapitre 10 : introduction aux déterminants
+@lire pierron 191 | Chapitre 19 : déterminant
+@exo pierron 198 | Orientation d’une base de ℝ₂[X]
+@bib algebrelineaire/determinant
+
 @chapitre A2 | Groupes : les bases | phase=1 | heures=8
 @intro
 Les groupes sont partout à l'agrégation : groupes de matrices, de permutations, d'isométries, $\mathbb Z/n\mathbb Z$. Ce chapitre pose les outils de base ; les actions de groupes et les quotients viendront en phase 2 (A5).
 
 @sous A2.1 | Groupes, sous-groupes, morphismes | heures=3
 @cours
-> **Définition.** Un groupe $(G,\cdot)$ est un ensemble muni d'une loi interne **associative**, avec un **neutre** $e$ et dans lequel tout élément a un **inverse**. Il est **abélien** si la loi est commutative.
+> **Définition.** Un **groupe** est un couple $(G,\cdot)$ où $\cdot:G\times G\to G$ vérifie :
+> - associativité : $\forall(x,y,z)\in G^3,\ (xy)z=x(yz)$ ;
+> - neutre : $\exists e\in G,\ \forall x\in G,\ ex=xe=x$ ;
+> - inverse : $\forall x\in G,\ \exists y\in G,\ xy=yx=e$ (on note $y=x^{-1}$).
+>
+> $G$ est **abélien** si $\forall(x,y)\in G^2,\ xy=yx$.
 
-Exemples : $(\mathbb Z,+)$, $(\mathbb R^*,\times)$, $\mathbb U_n$, $GL_n(\mathbb K)$, $\mathfrak S_n$, $\mathbb Z/n\mathbb Z$, $O_n(\mathbb R)$.
+> **En clair.** Un groupe modélise les **symétries** d'un objet : on peut les composer, ne rien faire, et annuler chacune. Exemples : $(\mathbb Z,+)$, $(\mathbb R^*,\times)$, $\mathbb U_n=\{z\in\mathbb C:z^n=1\}$, $GL_n(\mathbb K)$, $\mathfrak S_n$, $\mathbb Z/n\mathbb Z$, $O_n(\mathbb R)$.
 
-> **Proposition (sous-groupe).** $H\subset G$ est un sous-groupe ssi $H\ne\varnothing$ et $\forall x,y\in H,\ xy^{-1}\in H$.
+> **Proposition (sous-groupe).** $H\subset G$ est un sous-groupe de $G$ si et seulement si $H\neq\varnothing$ et $\forall(x,y)\in H^2,\ xy^{-1}\in H$.
 
-Les sous-groupes de $(\mathbb Z,+)$ sont les $n\mathbb Z$. Une intersection de sous-groupes est un sous-groupe ; le **sous-groupe engendré** par $A$, $\langle A\rangle$, est le plus petit qui contient $A$ (produits finis d'éléments de $A$ et de leurs inverses).
+> **Théorème.** Les sous-groupes de $(\mathbb Z,+)$ sont exactement les $n\mathbb Z$, $n\in\mathbb N$.
 
-> **Définition.** $f:G\to G'$ est un **morphisme** si $f(xy)=f(x)f(y)$. Alors $f(e)=e'$, $f(x^{-1})=f(x)^{-1}$, $\ker f=f^{-1}(\{e'\})$ est un sous-groupe de $G$, $\operatorname{Im}f$ un sous-groupe de $G'$, et $f$ est injective ssi $\ker f=\{e\}$.
+> **Définition (sous-groupe engendré).** Pour $A\subset G$, $\langle A\rangle$ est l'intersection des sous-groupes de $G$ contenant $A$ ; c'est l'ensemble des produits finis $a_1^{\pm1}\cdots a_k^{\pm1}$ avec $a_i\in A$ (et $e$).
 
-Exemples : $\det:GL_n\to\mathbb K^*$ (noyau $SL_n$), signature $\varepsilon:\mathfrak S_n\to\{\pm1\}$ (noyau $\mathfrak A_n$), $\exp:(\mathbb R,+)\to(\mathbb R_+^*,\times)$, $t\mapsto e^{it}$ (noyau $2\pi\mathbb Z$).
+> **Définition.** $f:G\to G'$ est un **morphisme de groupes** si $\forall(x,y)\in G^2,\ f(xy)=f(x)f(y)$. On pose $\ker f=\{x\in G\ :\ f(x)=e'\}$ et $\operatorname{Im}f=f(G)$.
+
+> **Proposition.** Si $f$ est un morphisme : $f(e)=e'$, $\forall x,\ f(x^{-1})=f(x)^{-1}$ ; $\ker f$ est un sous-groupe de $G$, $\operatorname{Im}f$ un sous-groupe de $G'$ ; et $f$ injective $\iff\ker f=\{e\}$.
+
+> **En clair.** Un morphisme transporte la structure : il « traduit » les calculs de $G$ en calculs de $G'$. Le noyau mesure l'information perdue. Exemples : $\det:GL_n(\mathbb K)\to\mathbb K^*$ (noyau $SL_n(\mathbb K)$), $\varepsilon:\mathfrak S_n\to\{\pm1\}$ (noyau $\mathfrak A_n$), $t\mapsto e^{it}$ de $(\mathbb R,+)$ dans $(\mathbb U,\times)$ (noyau $2\pi\mathbb Z$).
 
 @demo Les sous-groupes de $\mathbb Z$
 @enonce
@@ -312,19 +439,32 @@ Le déterminant ; noyau $SL_n(\mathbb K)$.
 @video LWGrvRTv30c introduction animée à la théorie des groupes (Øljen)
 @video yvcAilY0oKw
 
+@lire bib mathspe/cours/groupe.html | Groupes
+@lire hindry 23 | 3.1-3.2 Symétries, groupes, exemples
+@lire pierron 111 | Chapitre 12 : lois de composition, groupes, sous-groupes
+@bib algebre/groupe
+
 @sous A2.2 | Ordre, théorème de Lagrange, groupes cycliques | heures=2.5
 @cours
-L'**ordre** d'un groupe fini est son cardinal. L'**ordre d'un élément** $x$ est le plus petit $n\ge1$ tel que $x^n=e$ (s'il existe) ; c'est aussi le cardinal de $\langle x\rangle=\{x^k\mid k\in\mathbb Z\}$. Et $x^k=e\iff\operatorname{ord}(x)\mid k$.
+Soit $G$ un groupe de neutre $e$.
 
-> **Théorème (Lagrange).** Si $H$ est un sous-groupe d'un groupe fini $G$, $|H|$ divise $|G|$. En particulier l'ordre de tout élément divise $|G|$, et $x^{|G|}=e$.
+> **Définition.** Pour $x\in G$, s'il existe $n\ge1$ tel que $x^n=e$, l'**ordre** de $x$ est $\operatorname{ord}(x)=\min\{n\ge1\ :\ x^n=e\}$ ; sinon $x$ est d'ordre infini. Si $G$ est fini, son ordre est $|G|$.
 
-Preuve par les **classes à gauche** $xH$ : elles forment une partition de $G$ (classes de la relation $x\sim y\iff x^{-1}y\in H$) et ont toutes $|H|$ éléments. On note $[G:H]=|G|/|H|$ l'indice.
+> **Proposition.** Si $\operatorname{ord}(x)=d<+\infty$ : $\langle x\rangle=\{e,x,\dots,x^{d-1}\}$ a exactement $d$ éléments, et $\forall k\in\mathbb Z,\ x^k=e\iff d\mid k$.
 
-> **Définition.** $G$ est **monogène** s'il est engendré par un élément, **cyclique** s'il est de plus fini.
+> **En clair.** L'ordre de $x$ est la longueur du cycle qu'on parcourt en itérant $x$ avant de revenir au départ. Une rotation d'angle $\frac{2\pi}{6}$ est d'ordre $6$.
 
-> **Théorème.** Tout groupe monogène est isomorphe à $\mathbb Z$ ou à un $\mathbb Z/n\mathbb Z$. Dans $\mathbb Z/n\mathbb Z$, $\bar k$ est un générateur ssi $k\wedge n=1$ : il y en a $\varphi(n)$. Les sous-groupes d'un groupe cyclique d'ordre $n$ sont cycliques, et il y en a exactement un d'ordre $d$ pour chaque diviseur $d$ de $n$.
+> **Théorème (Lagrange).** Si $G$ est fini et $H$ est un sous-groupe de $G$, alors $|H|$ divise $|G|$. En particulier, $\forall x\in G,\ \operatorname{ord}(x)\mid|G|$, donc $x^{|G|}=e$.
 
-Conséquences arithmétiques : petit théorème de Fermat ($a^{p-1}\equiv1\ [p]$ si $p\nmid a$) et théorème d'Euler ($a^{\varphi(n)}\equiv1\ [n]$ si $a\wedge n=1$), par Lagrange appliqué à $(\mathbb Z/n\mathbb Z)^\times$.
+> **En clair.** Les translatés $xH$ découpent $G$ en paquets disjoints de même taille $|H|$ : la relation $x\sim y\iff x^{-1}y\in H$ est une relation d'équivalence dont les classes sont les $xH$, et $h\mapsto xh$ est une bijection $H\to xH$. Le nombre de paquets est l'indice $[G:H]=\frac{|G|}{|H|}$.
+
+> **Définition.** $G$ est **monogène** si $\exists x\in G,\ G=\langle x\rangle$ ; **cyclique** s'il est de plus fini.
+
+> **Théorème.** Tout groupe monogène infini est isomorphe à $(\mathbb Z,+)$ ; tout groupe cyclique d'ordre $n$ est isomorphe à $(\mathbb Z/n\mathbb Z,+)$. Dans $\mathbb Z/n\mathbb Z$, $\bar k$ engendre le groupe $\iff k\wedge n=1$ : il y a $\varphi(n)$ générateurs. Si $G$ est cyclique d'ordre $n$, alors pour tout diviseur $d$ de $n$, $G$ a **un unique** sous-groupe d'ordre $d$, et il est cyclique.
+
+> **Corollaire (Fermat, Euler).** Pour $n\ge2$ et $a\in\mathbb Z$ avec $a\wedge n=1$ : $a^{\varphi(n)}\equiv1\pmod n$. Pour $p$ premier et $p\nmid a$ : $a^{p-1}\equiv1\pmod p$.
+
+> **En clair.** C'est Lagrange appliqué au groupe $(\mathbb Z/n\mathbb Z)^\times$, qui a $\varphi(n)$ éléments : un résultat d'arithmétique obtenu par un simple argument de cardinal.
 
 @demo Le théorème de Lagrange
 @enonce
@@ -357,17 +497,27 @@ Oui : tout élément $\ne e$ a un ordre qui divise $p$, donc égal à $p$, et l'
 @video Y2m3rQncEJM
 @video H8deyhiDgz0 groupes quotients : pourquoi « normal » ? (pour plus tard)
 
+@lire bib mathspe/cours/groupe.html | Groupes
+@lire hindry 24 | 3.2 Groupes, exemples
+@bib algebre/groupe1
+
 @sous A2.3 | Le groupe symétrique | heures=2.5
 @cours
-$\mathfrak S_n$ est le groupe des bijections de $[\![1,n]\!]$ ; $|\mathfrak S_n|=n!$.
+> **Définition.** $\mathfrak S_n$ est le groupe des bijections de $[\![1,n]\!]$ dans lui-même, muni de la composition ; $|\mathfrak S_n|=n!$. Pour $k\ge2$ et $a_1,\dots,a_k$ distincts, le **$k$-cycle** $(a_1\ a_2\ \cdots\ a_k)$ envoie $a_i$ sur $a_{i+1}$ ($i<k$), $a_k$ sur $a_1$, et fixe les autres points. Un $2$-cycle est une **transposition**.
 
-> **Théorème.** Toute permutation se décompose en produit de **cycles à supports disjoints**, de façon unique à l'ordre près. Ces cycles commutent.
+> **Théorème (décomposition en cycles).** Toute $\sigma\in\mathfrak S_n$ s'écrit $\sigma=c_1\circ\dots\circ c_r$ où les $c_i$ sont des cycles à supports deux à deux disjoints ; cette écriture est unique à l'ordre près, et les $c_i$ commutent. Alors $\operatorname{ord}(\sigma)=\operatorname{ppcm}(\text{longueurs des }c_i)$.
 
-L'ordre d'une permutation est le ppcm des longueurs de ses cycles. Deux permutations sont **conjuguées** dans $\mathfrak S_n$ ssi elles ont le même type (mêmes longueurs de cycles).
+> **En clair.** On suit chaque point : $1\to\sigma(1)\to\sigma^2(1)\to\dots$ jusqu'à revenir à $1$ ; c'est un cycle. On recommence avec un point non encore vu. Les orbites de $\langle\sigma\rangle$ sont les supports des cycles.
 
-> **Théorème (générateurs).** $\mathfrak S_n$ est engendré par les transpositions ; et même par les $(1\ i)$, ou par les $(i\ i+1)$, ou par $(1\ 2)$ et $(1\ 2\ \cdots\ n)$.
+> **Proposition (conjugaison).** Pour $\tau\in\mathfrak S_n$, $\tau\circ(a_1\ \cdots\ a_k)\circ\tau^{-1}=(\tau(a_1)\ \cdots\ \tau(a_k))$. Deux permutations sont conjuguées dans $\mathfrak S_n$ $\iff$ leurs décompositions ont les mêmes longueurs de cycles.
 
-> **Signature.** Il existe un unique morphisme non trivial $\varepsilon:\mathfrak S_n\to\{\pm1\}$ ($n\ge2$) ; il vaut $-1$ sur les transpositions. $\varepsilon(\sigma)=(-1)^{\text{nombre d'inversions}}=\prod_{i<j}\frac{\sigma(j)-\sigma(i)}{j-i}$. Un $k$-cycle a pour signature $(-1)^{k-1}$. $\mathfrak A_n=\ker\varepsilon$ a pour ordre $n!/2$.
+> **Théorème (générateurs).** $\mathfrak S_n$ est engendré par les transpositions ; et aussi par $\{(1\ i):2\le i\le n\}$, par $\{(i\ i+1):1\le i<n\}$, ou par $\{(1\ 2),(1\ 2\ \cdots\ n)\}$.
+
+> **Théorème (signature).** Pour $n\ge2$, il existe un unique morphisme $\varepsilon:\mathfrak S_n\to(\{-1,1\},\times)$ non trivial. Il vérifie $\varepsilon(\tau)=-1$ pour toute transposition $\tau$, et
+> $$\forall\sigma\in\mathfrak S_n,\quad\varepsilon(\sigma)=\prod_{1\le i<j\le n}\frac{\sigma(j)-\sigma(i)}{j-i}=(-1)^{\#\{(i,j):i<j,\ \sigma(i)>\sigma(j)\}}.$$
+> Un $k$-cycle a pour signature $(-1)^{k-1}$. $\mathfrak A_n=\ker\varepsilon$ est un sous-groupe d'ordre $\frac{n!}{2}$.
+
+> **En clair.** Une permutation s'écrit de bien des façons comme produit de transpositions, mais la **parité** du nombre de transpositions est toujours la même. C'est ce signe qui apparaît dans la formule du déterminant.
 
 @demo Les transpositions engendrent $\mathfrak S_n$
 @enonce
@@ -407,23 +557,33 @@ Les transpositions ; $\{(1\ 2),(1\ 2\ \cdots\ n)\}$.
 @lb lecon:105
 @lb lecon:108
 
+@lire bib mathsup/cours/determinants.html | Groupe symétrique et déterminants
+@lire hindry 27 | 3.3 Le groupe Sₙ
+@lire pierron 191 | 19.1 Le groupe des permutations
+@bib algebre/groupesym
+
 @chapitre A3 | Arithmétique, anneaux, polynômes | phase=1 | heures=10
 @intro
 Les entiers et les polynômes se ressemblent : division euclidienne, pgcd, Bézout, Gauss, décomposition en irréductibles. Le langage des anneaux et des idéaux explique pourquoi. C'est aussi le socle de $\mathbb Z/n\mathbb Z$ et des corps finis.
 
 @sous A3.1 | Arithmétique dans $\mathbb Z$ | heures=3
 @cours
-> **Division euclidienne.** Pour $a\in\mathbb Z$, $b\in\mathbb N^*$, il existe un unique $(q,r)$ tel que $a=bq+r$ et $0\le r<b$.
+> **Théorème (division euclidienne).** $\forall a\in\mathbb Z,\ \forall b\in\mathbb N^*,\ \exists!(q,r)\in\mathbb Z^2,\ a=bq+r\text{ et }0\le r<b$.
 
-> **Théorème (Bézout).** $a\mathbb Z+b\mathbb Z=d\mathbb Z$ où $d=a\wedge b$. Donc il existe $u,v\in\mathbb Z$ avec $au+bv=a\wedge b$. En particulier $a\wedge b=1\iff\exists u,v,\ au+bv=1$.
+> **Définition.** Pour $(a,b)\in\mathbb Z^2$ non tous deux nuls, $a\wedge b$ est le plus grand entier naturel divisant $a$ et $b$. $a$ et $b$ sont **premiers entre eux** si $a\wedge b=1$.
 
-L'**algorithme d'Euclide** (étendu) calcule $d$, $u$ et $v$ : $a\wedge b=b\wedge r$.
+> **Théorème (Bézout).** Pour $(a,b)\in\mathbb Z^2\setminus\{(0,0)\}$, $a\mathbb Z+b\mathbb Z=(a\wedge b)\mathbb Z$. En particulier $\exists(u,v)\in\mathbb Z^2,\ au+bv=a\wedge b$, et
+> $$a\wedge b=1\iff\exists(u,v)\in\mathbb Z^2,\ au+bv=1.$$
 
-> **Lemme de Gauss.** Si $a\mid bc$ et $a\wedge b=1$, alors $a\mid c$. **Lemme d'Euclide** : si $p$ premier divise $bc$, il divise $b$ ou $c$.
+> **En clair.** Les entiers qu'on peut fabriquer en combinant $a$ et $b$ (avec des coefficients entiers) sont exactement les multiples de leur pgcd. L'algorithme d'Euclide étendu, basé sur $a\wedge b=b\wedge r$, fournit $u$ et $v$.
 
-> **Théorème fondamental de l'arithmétique.** Tout entier $n\ge2$ s'écrit de manière unique (à l'ordre près) comme produit de nombres premiers : $n=\prod p^{v_p(n)}$.
+> **Théorème (lemme de Gauss).** $\forall(a,b,c)\in\mathbb Z^3,\ \big(a\mid bc\text{ et }a\wedge b=1\big)\Rightarrow a\mid c$. **Lemme d'Euclide** : si $p$ est premier et $p\mid bc$, alors $p\mid b$ ou $p\mid c$.
 
-Conséquences : $a\wedge b=\prod p^{\min(v_p(a),v_p(b))}$, $a\vee b=\prod p^{\max}$, $(a\wedge b)(a\vee b)=|ab|$ ; nombre de diviseurs $\prod(v_p+1)$.
+> **Théorème (fondamental de l'arithmétique).** Tout entier $n\ge2$ s'écrit $n=\prod_{p\in\mathcal P}p^{v_p(n)}$, où $\mathcal P$ est l'ensemble des nombres premiers et $(v_p(n))_p$ une famille d'entiers naturels presque tous nuls ; cette famille est unique.
+
+> **En clair.** Les nombres premiers sont les « atomes » de la multiplication. Existence : par récurrence forte. Unicité : c'est le lemme d'Euclide.
+
+> **Corollaire.** Pour $a,b\ge1$ : $a\mid b\iff\forall p,\ v_p(a)\le v_p(b)$ ; $a\wedge b=\prod_pp^{\min(v_p(a),v_p(b))}$ ; $a\vee b=\prod_pp^{\max(v_p(a),v_p(b))}$ ; $(a\wedge b)(a\vee b)=ab$ ; le nombre de diviseurs positifs de $n$ est $\prod_p(v_p(n)+1)$.
 
 @demo Le théorème de Bézout
 @enonce
@@ -466,19 +626,32 @@ $(a\wedge b)(a\vee b)=|ab|$.
 @video lQbtamVHDD4 infinité des nombres premiers (Øljen)
 @video yimrl2X-rcI
 
+@lire bib mathsup/cours/arithm.html | Arithmétique
+@lire hindry 46 | 5.1 Arithmétique
+@lire pierron 39 | Chapitre 5 : arithmétique dans ℤ
+@bib arithm/pgcd
+@bib arithm/premiers
+@bib arithm/congruence | Divisibilité
+
 @sous A3.2 | Congruences et $\mathbb Z/n\mathbb Z$ | heures=2.5
 @cours
-$\mathbb Z/n\mathbb Z$ est un anneau commutatif (F5.1). Ses éléments inversibles :
+Soit $n\ge2$.
 
-> **Proposition.** $\bar a$ est inversible dans $\mathbb Z/n\mathbb Z$ ssi $a\wedge n=1$. L'inverse se calcule par Bézout. Donc $\mathbb Z/n\mathbb Z$ est un corps ssi $n$ est premier ; on le note alors $\mathbb F_p$.
+> **Définition.** $a\equiv b\pmod n$ si $n\mid b-a$. C'est une relation d'équivalence compatible avec $+$ et $\times$ ; $\mathbb Z/n\mathbb Z$ est l'ensemble des classes $\bar a$, et c'est un anneau commutatif pour $\bar a+\bar b=\overline{a+b}$, $\bar a\,\bar b=\overline{ab}$.
 
-$|(\mathbb Z/n\mathbb Z)^\times|=\varphi(n)$ (indicatrice d'Euler), avec $\varphi(p^k)=p^k-p^{k-1}$ et $\varphi(mn)=\varphi(m)\varphi(n)$ si $m\wedge n=1$.
+> **En clair.** On calcule « sur une horloge à $n$ heures » : on ne garde que le reste de la division par $n$. La compatibilité garantit que le résultat ne dépend pas du représentant choisi.
 
-> **Théorème chinois.** Si $m\wedge n=1$, l'application $\mathbb Z/mn\mathbb Z\to\mathbb Z/m\mathbb Z\times\mathbb Z/n\mathbb Z$, $\bar x\mapsto(\tilde x,\hat x)$ est un isomorphisme d'anneaux.
+> **Proposition.** $\bar a$ est inversible dans $\mathbb Z/n\mathbb Z$ $\iff a\wedge n=1$ ; l'inverse est $\bar u$ si $au+nv=1$. Donc $\mathbb Z/n\mathbb Z$ est un corps $\iff n$ est premier ; on note alors $\mathbb F_p=\mathbb Z/p\mathbb Z$.
 
-> **Euler et Fermat.** Si $a\wedge n=1$, $a^{\varphi(n)}\equiv1\ [n]$. Si $p$ est premier, $a^p\equiv a\ [p]$ pour tout $a$.
+> **Définition et proposition (indicatrice d'Euler).** $\varphi(n)=\#\{k\in[\![1,n]\!]\ :\ k\wedge n=1\}=|(\mathbb Z/n\mathbb Z)^\times|$. Pour $p$ premier et $k\ge1$, $\varphi(p^k)=p^k-p^{k-1}$ ; si $m\wedge n=1$, $\varphi(mn)=\varphi(m)\varphi(n)$.
 
-Applications : résoudre $ax\equiv b\ [n]$, systèmes de congruences, chiffrement RSA, tests de primalité.
+> **Théorème (chinois).** Si $m\wedge n=1$, l'application
+> $$\mathbb Z/mn\mathbb Z\to\mathbb Z/m\mathbb Z\times\mathbb Z/n\mathbb Z,\qquad x\bmod mn\ \mapsto\ (x\bmod m,\ x\bmod n)$$
+> est un isomorphisme d'anneaux.
+
+> **En clair.** Connaître un entier modulo $mn$, c'est exactement connaître ses restes modulo $m$ et modulo $n$, quand ceux-ci sont premiers entre eux. On résout un système de congruences en remontant avec Bézout.
+
+> **Théorème (Euler, Fermat).** $\forall a\in\mathbb Z,\ a\wedge n=1\Rightarrow a^{\varphi(n)}\equiv1\pmod n$. Pour $p$ premier : $\forall a\in\mathbb Z,\ a^p\equiv a\pmod p$.
 
 @demo Inversibles de $\mathbb Z/n\mathbb Z$
 @enonce
@@ -525,17 +698,28 @@ Si $a\wedge n=1$, $a^{\varphi(n)}\equiv1\ [n]$.
 @lb lecon:120
 @lb lecon:121
 
+@lire bib mathsup/cours/arithm.html | Arithmétique
+@lire hindry 50 | 5.2 Congruences
+@bib arithm/congruence | Congruences
+@bib arithm/znz
+
 @sous A3.3 | Anneaux et idéaux | heures=2
 @cours
-> **Définition.** Un anneau $(A,+,\times)$ : groupe abélien pour $+$, $\times$ associative, distributive, avec un neutre $1$. **Intègre** : commutatif, $1\ne0$ et $ab=0\Rightarrow a=0$ ou $b=0$. **Corps** : commutatif, tout élément non nul inversible.
+> **Définition.** Un **anneau** est un triplet $(A,+,\times)$ où $(A,+)$ est un groupe abélien (neutre $0$), $\times$ est associative, admet un neutre $1$, et est distributive sur $+$ des deux côtés. $A$ est **intègre** s'il est commutatif, $1\neq0$, et $\forall(a,b)\in A^2,\ ab=0\Rightarrow(a=0\text{ ou }b=0)$. $A$ est un **corps** s'il est commutatif, $1\neq0$, et $\forall a\in A\setminus\{0\},\ \exists b\in A,\ ab=1$.
 
-> **Définition.** Un **idéal** $I$ d'un anneau commutatif $A$ est un sous-groupe additif tel que $\forall a\in A,\ \forall x\in I,\ ax\in I$. L'idéal engendré par $x$ est $xA$ (idéal **principal**). Un anneau intègre dont tous les idéaux sont principaux est **principal** : $\mathbb Z$, $\mathbb K[X]$.
+> **En clair.** Un anneau est un endroit où l'on additionne et multiplie comme dans $\mathbb Z$. Intègre : on peut simplifier ($ab=ac$ et $a\neq0\Rightarrow b=c$). Corps : on peut diviser. $\mathbb Z/6\mathbb Z$ n'est pas intègre : $\bar2\cdot\bar3=\bar0$.
 
-Les noyaux de morphismes d'anneaux sont des idéaux. Réciproquement, pour un idéal $I$, l'anneau quotient $A/I$ existe et $A\to A/I$ est un morphisme de noyau $I$.
+> **Définition.** Soit $A$ commutatif. Un **idéal** de $A$ est un sous-groupe $(I,+)$ de $(A,+)$ tel que $\forall a\in A,\ \forall x\in I,\ ax\in I$. Pour $x\in A$, $xA=\{xa:a\in A\}$ est l'**idéal principal** engendré par $x$. $A$ est **principal** s'il est intègre et si tous ses idéaux sont principaux.
 
-**Idéaux premiers et maximaux.** $I$ est maximal ssi $A/I$ est un corps ; premier ssi $A/I$ est intègre. Dans $\mathbb Z$ : $p\mathbb Z$ avec $p$ premier. Dans $\mathbb K[X]$ : $(P)$ avec $P$ irréductible, et $\mathbb K[X]/(P)$ est un corps (le corps de rupture de $P$).
+> **En clair.** Un idéal est l'ensemble des « multiples » de quelque chose, au sens large ; il absorbe la multiplication. Dans un anneau principal, chaque idéal est formé des multiples d'un seul élément. $\mathbb Z$ et $\mathbb K[X]$ sont principaux, grâce à la division euclidienne ; $\mathbb Z[X]$ ne l'est pas (l'idéal $(2,X)$).
 
-**Corps des fractions.** Tout anneau intègre se plonge dans un corps de fractions : $\mathbb Z\subset\mathbb Q$, $\mathbb K[X]\subset\mathbb K(X)$.
+> **Proposition.** Le noyau d'un morphisme d'anneaux $f:A\to B$ est un idéal de $A$. Réciproquement, si $I$ est un idéal de $A$, il existe un anneau quotient $A/I$ et un morphisme surjectif $\pi:A\to A/I$ de noyau $I$.
+
+> **Définition et théorème (idéaux premiers, maximaux).** Un idéal $I\neq A$ est **premier** si $\forall(a,b),\ ab\in I\Rightarrow(a\in I\text{ ou }b\in I)$, **maximal** s'il n'est contenu strictement dans aucun idéal autre que $A$. Alors : $I$ premier $\iff A/I$ intègre ; $I$ maximal $\iff A/I$ est un corps.
+
+> **Exemple.** Dans $\mathbb Z$, les idéaux maximaux sont les $p\mathbb Z$, $p$ premier ($\mathbb Z/p\mathbb Z=\mathbb F_p$). Dans $\mathbb K[X]$, ce sont les $(P)$ avec $P$ irréductible, et $\mathbb K[X]/(P)$ est un corps : le corps de rupture de $P$.
+
+> **Proposition (corps des fractions).** Tout anneau intègre $A$ se plonge dans un corps $\operatorname{Frac}(A)$, le plus petit corps le contenant : $\operatorname{Frac}(\mathbb Z)=\mathbb Q$, $\operatorname{Frac}(\mathbb K[X])=\mathbb K(X)$.
 
 @demo Un corps est intègre ; un anneau intègre fini est un corps
 @enonce
@@ -572,19 +756,38 @@ Oui (multiplication par $a\ne0$ injective, donc bijective).
 @video FVSHM18rLN0 inversibilité dans un anneau (Maths*)
 @megy 5@1
 
+@lire bib mathspe/cours/anneau.html | Anneaux et arithmétique
+@lire hindry 30 | 3.4 Structures d’anneau et de corps
+@lire pierron 117 | 12.4 Structure d’anneau et de corps
+@bib algebre/anneaux | Exemples
+@bib algebre/anneaux | Structure
+@bib algebre/anneaux | Idéaux
+@bib algebre/corps | Structure de corps
+
 @sous A3.4 | Polynômes à une indéterminée | heures=2.5
 @cours
-$\mathbb K[X]$ : degré, $\deg(PQ)=\deg P+\deg Q$ (donc $\mathbb K[X]$ est intègre, ses inversibles sont les constantes non nulles).
+Soit $\mathbb K$ un corps.
 
-> **Division euclidienne.** Pour $B\ne0$, il existe un unique $(Q,R)$ avec $A=BQ+R$, $\deg R<\deg B$.
+> **Proposition (degré).** Pour $P,Q\in\mathbb K[X]$ : $\deg(PQ)=\deg P+\deg Q$ (avec $\deg0=-\infty$) et $\deg(P+Q)\le\max(\deg P,\deg Q)$. Donc $\mathbb K[X]$ est intègre et $\mathbb K[X]^\times=\mathbb K^*$.
 
-> **Racines.** $a$ est racine de $P$ ssi $(X-a)\mid P$. Un polynôme non nul de degré $n$ a au plus $n$ racines (comptées avec multiplicité). $a$ est racine de multiplicité $\ge m$ ssi $P(a)=P'(a)=\dots=P^{(m-1)}(a)=0$ (en caractéristique $0$).
+> **Théorème (division euclidienne).** $\forall(A,B)\in\mathbb K[X]\times(\mathbb K[X]\setminus\{0\}),\ \exists!(Q,R)\in\mathbb K[X]^2,\ A=BQ+R\text{ et }\deg R<\deg B$.
 
-Conséquence très utilisée : un polynôme qui a une infinité de racines est nul ; deux polynômes de degré $\le n$ qui coïncident en $n+1$ points sont égaux (**interpolation de Lagrange** : existence et unicité du polynôme de degré $\le n$ prenant des valeurs données en $n+1$ points).
+> **Définition et proposition (racines).** $a\in\mathbb K$ est **racine** de $P$ si $P(a)=0$ ; cela équivaut à $(X-a)\mid P$. $a$ est racine de multiplicité $m\ge1$ si $(X-a)^m\mid P$ et $(X-a)^{m+1}\nmid P$. Si $\mathbb K\subset\mathbb C$ :
+> $$a\text{ racine de multiplicité}\ge m\iff P(a)=P'(a)=\dots=P^{(m-1)}(a)=0.$$
 
-> **Théorème (d'Alembert-Gauss).** Tout polynôme non constant de $\mathbb C[X]$ a une racine. Les irréductibles de $\mathbb C[X]$ sont les polynômes de degré $1$ ; ceux de $\mathbb R[X]$ sont ceux de degré $1$ et ceux de degré $2$ de discriminant $<0$.
+> **Théorème.** Un polynôme non nul de degré $n$ a au plus $n$ racines comptées avec multiplicité. En conséquence : un polynôme ayant une infinité de racines est nul ; si $\deg P,\deg Q\le n$ et $P,Q$ coïncident en $n+1$ points distincts, alors $P=Q$.
 
-Arithmétique de $\mathbb K[X]$ : pgcd, Bézout, Gauss, décomposition en irréductibles, comme dans $\mathbb Z$. **Relations coefficients-racines** : si $P=a_n\prod(X-x_i)$, $\sum x_i=-\frac{a_{n-1}}{a_n}$ et $\prod x_i=(-1)^n\frac{a_0}{a_n}$.
+> **Théorème (interpolation de Lagrange).** Pour $x_0,\dots,x_n\in\mathbb K$ distincts et $y_0,\dots,y_n\in\mathbb K$, $\exists!P\in\mathbb K_n[X],\ \forall i,\ P(x_i)=y_i$, à savoir $P=\sum_{i=0}^ny_iL_i$ avec $L_i=\prod_{j\neq i}\frac{X-x_j}{x_i-x_j}$.
+
+> **En clair.** $n+1$ valeurs déterminent un polynôme de degré $\le n$ : deux points déterminent une droite, trois une parabole. Les $L_i$ valent $1$ en $x_i$ et $0$ aux autres points ; ils forment une base de $\mathbb K_n[X]$.
+
+> **Théorème (d'Alembert-Gauss).** Tout $P\in\mathbb C[X]$ non constant admet une racine dans $\mathbb C$. En conséquence, les irréductibles de $\mathbb C[X]$ sont les polynômes de degré $1$ ; ceux de $\mathbb R[X]$ sont ceux de degré $1$ et ceux de degré $2$ de discriminant strictement négatif.
+
+> **En clair.** Dans $\mathbb C$, tout polynôme se factorise complètement. Dans $\mathbb R$, les racines non réelles vont par paires conjuguées $z,\bar z$, et $(X-z)(X-\bar z)$ est un trinôme réel sans racine réelle.
+
+> **Proposition (relations coefficients-racines).** Si $P=\sum_{k=0}^na_kX^k=a_n\prod_{i=1}^n(X-x_i)$ avec $a_n\neq0$, alors pour $1\le k\le n$, $\sigma_k=\sum_{i_1<\dots<i_k}x_{i_1}\cdots x_{i_k}=(-1)^k\frac{a_{n-k}}{a_n}$. En particulier $\sum_ix_i=-\frac{a_{n-1}}{a_n}$ et $\prod_ix_i=(-1)^n\frac{a_0}{a_n}$.
+
+L'arithmétique de $\mathbb K[X]$ (pgcd, Bézout, Gauss, décomposition unique en irréductibles unitaires) se démontre exactement comme dans $\mathbb Z$, en remplaçant la valeur absolue par le degré.
 
 @demo Nombre de racines d'un polynôme
 @enonce
@@ -628,3 +831,16 @@ Somme $-a$, produit $-c$.
 @best P2:Trois exercices sur les polynômes
 @best P2:Polynômes dans Z[X]
 @best P2:Le théorème de Gauss-Lucas
+
+@lire bib mathsup/cours/polynome.html | Polynômes à une indéterminée
+@lire bib mathsup/cours/fracrat.html | Fractions rationnelles
+@lire hindry 53 | Chapitre 6 : polynômes, racines, fractions rationnelles
+@lire pierron 247 | Chapitres 24-26 : polynômes, arithmétique, racines
+@exo pierron 263 | Les racines de X⁷ + X + 1 sont simples
+@exo pierron 264 | Une application linéaire sur K[X]
+@exo pierron 265 | X³² + X¹⁶ + 1 divise X⁶⁴ + X³² + 1
+@exo pierron 268 | Sommes de Newton pour X³ − 2X² + X − π
+@bib algebre/polynome
+@bib algebre/polynome1
+@bib algebre/fracrat
+

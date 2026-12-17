@@ -35,6 +35,12 @@ Les questions de Mégy rangées hors des domaines du programme : questions trans
 @megy 21@*
 @megy 22@*
 
+@bib oraux/oralxensmp
+@bib oraux/oralminesmp
+@bib oraux/oralcentralemp
+@bib oraux/oralccinpmp
+@bib analyse/suitesseries/seriefour | agrégation
+
 @chapitre X2 | Les leçons d'oral | phase=3 | heures=60
 @intro
 À l'oral, vous tirez deux sujets de leçon et en choisissez un. Préparation de 3 heures, puis exposé du plan (6 minutes environ), développement (15 minutes), questions du jury. Les plans de Pierre Le Barbenchon sont une base de travail : il faut les refaire à sa main pour les maîtriser.
